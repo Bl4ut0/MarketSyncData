@@ -6684,10 +6684,10 @@
       "path": "datasets/forever/2026-11-29/07-00.json",
       "items": 114150,
       "volume": 14283140,
-      "timestamp": 1795935966,
+      "timestamp": 1795936447,
       "simulated": false,
       "analytics": {
-        "revision": "0d8db6f906cb94fc90ff9949",
+        "revision": "a2f774d6fbfb15e03767a9b8",
         "partitions": [
           {
             "key": "pvp",
@@ -6739,10 +6739,10 @@
       "path": "datasets/classic/2026-11-29/07-00.json",
       "items": 6334,
       "volume": 16723,
-      "timestamp": 1795935966,
+      "timestamp": 1795936447,
       "simulated": false,
       "analytics": {
-        "revision": "c8c5c1cc3964adae3ea1e967",
+        "revision": "43779508e3a2547b814eb528",
         "partitions": [
           {
             "key": "atiesh",
@@ -6908,10 +6908,10 @@
       "path": "datasets/retail/2026-11-29/07-00.json",
       "items": 9700,
       "volume": 35189771,
-      "timestamp": 1795935966,
+      "timestamp": 1795936447,
       "simulated": false,
       "analytics": {
-        "revision": "8390dd3bd3cebe316575f0ef",
+        "revision": "23c24a334666bfdea0bd7a72",
         "partitions": [
           {
             "key": "region",
@@ -6925,5 +6925,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-11-29T07:06:06.819Z"
+  "lastUpdated": "2026-11-29T07:14:07.474Z"
 }
