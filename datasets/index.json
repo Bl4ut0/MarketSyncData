@@ -6950,17 +6950,17 @@
       "date": "2026-11-29",
       "hour": "16",
       "path": "datasets/forever/2026-11-29/16-00.json",
-      "items": 102075,
-      "volume": 11888670,
-      "timestamp": 1795968359,
+      "items": 102546,
+      "volume": 12202893,
+      "timestamp": 1795969814,
       "simulated": false,
       "analytics": {
-        "revision": "636836418f22c2cad0644e1c",
+        "revision": "eccc735e6a144e9dc239098e",
         "partitions": [
           {
             "key": "pvp",
             "label": "PvP",
-            "entryCount": 34114,
+            "entryCount": 34277,
             "factions": [
               "Alliance",
               "Horde",
@@ -6970,7 +6970,7 @@
           {
             "key": "roleplaypvp",
             "label": "Roleplay PvP",
-            "entryCount": 17565,
+            "entryCount": 17703,
             "factions": [
               "Alliance",
               "Horde",
@@ -6980,7 +6980,7 @@
           {
             "key": "roleplay",
             "label": "Roleplay",
-            "entryCount": 16252,
+            "entryCount": 16366,
             "factions": [
               "Alliance",
               "Horde",
@@ -6990,7 +6990,7 @@
           {
             "key": "normal",
             "label": "Normal",
-            "entryCount": 34144,
+            "entryCount": 34200,
             "factions": [
               "Alliance",
               "Horde",
@@ -7005,17 +7005,17 @@
       "date": "2026-11-29",
       "hour": "16",
       "path": "datasets/classic/2026-11-29/16-00.json",
-      "items": 6443,
-      "volume": 16772,
-      "timestamp": 1795968359,
+      "items": 6551,
+      "volume": 17084,
+      "timestamp": 1795969814,
       "simulated": false,
       "analytics": {
-        "revision": "e5f8c7da87d3eb673f6014d5",
+        "revision": "14909381c2c80510ee6c902b",
         "partitions": [
           {
             "key": "atiesh",
             "label": "Atiesh",
-            "entryCount": 464,
+            "entryCount": 477,
             "factions": [
               "CrossFaction"
             ]
@@ -7035,8 +7035,10 @@
           {
             "key": "azuresong",
             "label": "Azuresong",
-            "entryCount": 0,
-            "factions": []
+            "entryCount": 16,
+            "factions": [
+              "CrossFaction"
+            ]
           },
           {
             "key": "mankrik",
@@ -7049,7 +7051,7 @@
           {
             "key": "pagle",
             "label": "Pagle",
-            "entryCount": 5182,
+            "entryCount": 5231,
             "factions": [
               "CrossFaction"
             ]
@@ -7089,13 +7091,15 @@
           {
             "key": "bloodsail-buccaneers",
             "label": "Bloodsail Buccaneers",
-            "entryCount": 0,
-            "factions": []
+            "entryCount": 109,
+            "factions": [
+              "CrossFaction"
+            ]
           },
           {
             "key": "remulos-au",
             "label": "Remulos (AU)",
-            "entryCount": 31,
+            "entryCount": 8,
             "factions": [
               "CrossFaction"
             ]
@@ -7103,7 +7107,7 @@
           {
             "key": "arugal-au",
             "label": "Arugal (AU)",
-            "entryCount": 478,
+            "entryCount": 513,
             "factions": [
               "CrossFaction"
             ]
@@ -7129,10 +7133,8 @@
           {
             "key": "windseeker",
             "label": "Windseeker",
-            "entryCount": 91,
-            "factions": [
-              "CrossFaction"
-            ]
+            "entryCount": 0,
+            "factions": []
           },
           {
             "key": "benediction",
@@ -7172,17 +7174,17 @@
       "date": "2026-11-29",
       "hour": "16",
       "path": "datasets/retail/2026-11-29/16-00.json",
-      "items": 9832,
-      "volume": 32468965,
-      "timestamp": 1795968359,
+      "items": 9837,
+      "volume": 33256004,
+      "timestamp": 1795969814,
       "simulated": false,
       "analytics": {
-        "revision": "08f8d5b48530d5c9d55ac4cb",
+        "revision": "b1ff22e10991ead1f667262d",
         "partitions": [
           {
             "key": "region",
             "label": "Region-Wide",
-            "entryCount": 9832,
+            "entryCount": 9837,
             "factions": [
               "Commodities"
             ]
@@ -7191,5 +7193,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-11-29T16:05:59.750Z"
+  "lastUpdated": "2026-11-29T16:30:14.598Z"
 }
