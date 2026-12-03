@@ -1,0 +1,58 @@
+// Upload planning for scripts/upload-packs.js, without calling CurseForge.
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { resolveVersionIds, planUploads } = require('../scripts/upload-packs');
+
+const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../scripts/curseforge-packs.json'), 'utf8'));
+let passed = 0;
+const test = (name, fn) => { fn(); console.log(`PASS ${name}`); passed++; };
+
+test('every pack name is unique and every flavor has game versions', () => {
+  const names = manifest.projects.map((p) => p.pack);
+  assert.strictEqual(new Set(names).size, names.length);
+  for (const p of manifest.projects) assert.ok(manifest.gameVersions[p.flavor], p.pack);
+  for (const flavor of Object.keys(manifest.core.archives)) assert.ok(manifest.gameVersions[flavor], flavor);
+});
+
+test('the existing Forever projects keep their IDs; new projects wait for one', () => {
+  const ids = Object.fromEntries(manifest.projects.map((p) => [p.pack, p.curseforgeProjectId]));
+  assert.strictEqual(ids.MarketSyncData_Forever_pvp_Horde, 1832307);
+  assert.strictEqual(ids.MarketSyncData_Forever_hardcore_Horde, null);
+  assert.strictEqual(ids['MarketSyncData_Classic_old-blanchy'], null);
+  assert.strictEqual(ids.MarketSyncData_Retail_us, null);
+  assert.strictEqual(manifest.core.curseforgeProjectId, 1824426);
+});
+
+test('version names resolve to IDs, narrowed by game type where needed', () => {
+  const catalog = [
+    { id: 1, name: '1.60.1', gameVersionTypeID: 88568 }, { id: 2, name: '1.60.1', gameVersionTypeID: 5 },
+    { id: 3, name: '5.5.3', gameVersionTypeID: 9 }, { id: 4, name: '12.0.1', gameVersionTypeID: 1 },
+  ];
+  assert.deepStrictEqual(resolveVersionIds(catalog, manifest.gameVersions.forever), [1]);
+  assert.deepStrictEqual(resolveVersionIds(catalog, manifest.gameVersions.classic), [3]);
+  assert.deepStrictEqual(resolveVersionIds(catalog, manifest.gameVersions.retail), [4]);
+  assert.throws(() => resolveVersionIds(catalog, { names: ['1.60.1'] }), /ambiguous/);
+  assert.throws(() => resolveVersionIds(catalog, { names: ['9.9.9'] }), /no CurseForge versions/);
+});
+
+test('the plan uploads what exists and says why everything else is skipped', () => {
+  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'msd-upload-'));
+  const date = '2026-12-03';
+  for (const f of ['MSData-Forever', 'MSData-Classic', 'MSData-Anniversary', 'MarketSyncData_Forever_pvp_Horde', 'MarketSyncData_Classic_pagle']) {
+    fs.writeFileSync(path.join(dist, `${f}-${date}.zip`), 'x');
+  }
+  const summary = { flavors: { forever: { totalUniqueItems: 5 }, classic: { totalUniqueItems: 5 }, anniversary: { totalUniqueItems: 0 } } };
+  const plan = Object.fromEntries(planUploads(manifest, dist, date, summary).map((r) => [r.name, r]));
+  assert.strictEqual(plan['MarketSyncData (Forever)'].skip, null);
+  assert.strictEqual(plan['MarketSyncData (Classic)'].skip, null);
+  assert.strictEqual(plan['MarketSyncData (Anniversary)'].skip, 'no data in this build');
+  assert.strictEqual(plan['MarketSyncData (Retail)'].skip, 'no data in this build');
+  assert.strictEqual(plan.MarketSyncData_Forever_pvp_Horde.skip, null);
+  assert.strictEqual(plan.MarketSyncData_Forever_pvp_Alliance.skip, 'no archive for this date');
+  assert.match(plan.MarketSyncData_Classic_pagle.skip, /no CurseForge project ID/);
+  fs.rmSync(dist, { recursive: true, force: true });
+});
+
+console.log(`All ${passed} upload plan tests passed.`);

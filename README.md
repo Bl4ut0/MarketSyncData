@@ -24,7 +24,7 @@ This repository automates ingestion, long-term archival, and compilation of Auct
 
 - **Hourly Multi-Flavor Harvesting**: [`hourly-harvest.yml`](.github/workflows/hourly-harvest.yml) runs hourly at `:12` past the hour (with a `:42` automatic retry if GitHub queues/drops `:12`) to snapshot all 5 flavors across Alliance, Horde, Neutral/Blackwater, CrossFaction, and Commodities.
 - **Permanent GitHub Historical Archive**: All hourly blocks are retained indefinitely in `datasets/<flavor>/YYYY-MM-DD/HH-00.json` and indexed in `datasets/index.json` for `MarketSyncWeb` long-term price history without requiring an external database.
-- **90-Day Per-Flavor Daily Compiler**: [`daily-compile.yml`](.github/workflows/daily-compile.yml) runs daily at `06:20 UTC`, filters each flavor strictly to the latest **90 days** of JSON blocks (`RETENTION_DAYS = 90`), generates flavor-scoped `MarketSyncData.lua` + `MarketSyncData.toc` builds under `dist/builds/<Flavor>/`, and publishes separate `MSData-<Flavor>-YYYY-MM-DD.zip` packages to GitHub Releases and CurseForge.
+- **Daily Data Packs**: [`data-packs.yml`](.github/workflows/data-packs.yml) runs daily at `07:10 UTC`, compiles the latest **90 days** of JSON blocks (`RETENTION_DAYS = 90`, skipping `scripts/excluded-blocks.json`), builds the core `MarketSyncData` addon per game version plus one LoadOnDemand pack per market (Forever ruleset and faction, Classic connected realm, Retail region), and publishes them to GitHub Releases and CurseForge.
 - **Non-Destructive In-Game Sync**: On login, `MarketSyncData/Core.lua` seeds `MarketSync` with baseline observations without overwriting fresher in-game local or guild scans.
 
 ---
@@ -59,7 +59,7 @@ powershell -ExecutionPolicy Bypass -File scripts/deploy_local.ps1 -Product all
 MarketSyncData/
 ├── .github/workflows/
 │   ├── hourly-harvest.yml     # Cron (12,42 * * * *): harvests all 5 flavors & commits hourly block
-│   └── daily-compile.yml      # Cron (20 6 * * *): compiles 90-day per-flavor packs & publishes releases
+│   └── data-packs.yml         # Cron (10 7 * * *): builds the core addon and every market pack, releases & uploads
 ├── MarketSyncData/            # Core Lua addon loader + default manifest
 │   ├── MarketSyncData.toc     # Client interface manifest
 │   ├── MarketSyncData.lua     # Compiled Lua pricing table

@@ -43,29 +43,50 @@ local function IsClientFlavorCompatible(packFlavor)
     return false, interface
 end
 
+-- Realm names are compared as lowercase letters and digits only, the same form
+-- Index.lua uses ("Old Blanchy", "OldBlanchy" and "old-blanchy" all match).
+function MSD.NormalizeRealm(name)
+    return (string.lower(tostring(name or "")):gsub("[^%w]", ""))
+end
+
 -- Each Forever pack is its own LoadOnDemand addon named MarketSyncData_Forever_<ruleset>_<faction>.
 -- Loading one is one-way until /reload, so only the character's own pack is loaded by default.
 function MSD.PackAddonName(ruleset, faction)
     return "MarketSyncData_Forever_" .. tostring(ruleset) .. "_" .. tostring(faction)
 end
 
--- Loads the pack for a ruleset and faction. Returns true when its data is available.
-function MSD.EnsureForeverPack(ruleset, faction)
-    if not ruleset or not faction then return false end
-    local name = MSD.PackAddonName(ruleset, faction)
+local function LoadAddonByName(name)
+    if type(name) ~= "string" or name == "" then return false end
     local api = C_AddOns or {}
-    if api.IsAddOnLoaded and api.IsAddOnLoaded(name) then return true end
+    local isLoaded = api.IsAddOnLoaded or IsAddOnLoaded
+    if type(isLoaded) == "function" and isLoaded(name) then return true end
     local load = api.LoadAddOn or LoadAddOn
     if type(load) ~= "function" then return false end
     pcall(load, name)
-    return api.IsAddOnLoaded and api.IsAddOnLoaded(name) == true or false
+    return type(isLoaded) == "function" and isLoaded(name) == true or false
 end
 
-function MSD.GetCurrentMarketPrices()
-    local compat, iface = IsClientFlavorCompatible(MSD.flavor)
-    if not compat then
-        return nil, nil, string.format("DataPack flavor '%s' does not match client interface %s", tostring(MSD.flavor), tostring(iface))
+-- Loads the pack that holds a partition, using Index.lua (written by the build).
+-- Returns true when the pack is loaded. Unsplit builds have no Index and need no load.
+function MSD.LoadPackFor(partition)
+    local entry = type(MSD.Index) == "table" and MSD.Index[partition]
+    local addon = type(entry) == "table" and entry.addon or entry
+    if not addon and MSD.flavor == "forever" and partition then
+        local ruleset, faction = tostring(partition):match("^(.-)@(.+)$")
+        if ruleset then addon = MSD.PackAddonName(ruleset, faction) end
     end
+    return LoadAddonByName(addon)
+end
+
+-- Loads the pack for a ruleset and faction. Returns true when its data is available.
+function MSD.EnsureForeverPack(ruleset, faction)
+    if not ruleset or not faction then return false end
+    return MSD.LoadPackFor(ruleset .. "@" .. faction)
+end
+
+-- This character's market: the partition key that holds its prices, a label, and
+-- a fallback key for older unsplit builds. Returns nil and a reason when unknown.
+function MSD.ResolveMarket()
     local realm = MarketSync and MarketSync.GetAuctionRealm and MarketSync.GetAuctionRealm()
         or (GetNormalizedRealmName and GetNormalizedRealmName())
     if not realm or realm == "" then
@@ -75,22 +96,43 @@ function MSD.GetCurrentMarketPrices()
     if MSD.flavor == "forever" and MarketSync and MarketSync.GetForeverAuctionRuleset then
         realm = MarketSync.GetForeverAuctionRuleset() or realm
     elseif MSD.flavor == "retail" then
-        realm, faction = "region", "Commodities"
+        return "region@Commodities", "region / Commodities"
     elseif MSD.flavor == "classic" then
         faction = "CrossFaction"
     end
-    if not realm or realm == "" or (faction ~= "Alliance" and faction ~= "Horde"
-        and faction ~= "CrossFaction" and faction ~= "Commodities") then
-        return nil, nil, "The current auction market is unavailable"
+    if not realm or realm == "" or (faction ~= "Alliance" and faction ~= "Horde" and faction ~= "CrossFaction") then
+        return nil, nil, nil, "The current auction market is unavailable"
     end
     local suffix = "@" .. faction
-    local slug = realm:lower():gsub("[%s']", "")
-    if MSD.flavor == "forever" then
-        -- Forever packs are split per ruleset and faction. Load this character's pack first.
-        MSD.EnsureForeverPack(realm, faction)
+    if MSD.flavor == "classic" then
+        -- Connected realms share one auction house, stored under its first realm.
+        local partition = type(MSD.RealmPartitions) == "table" and MSD.RealmPartitions[MSD.NormalizeRealm(realm)]
+        if partition then return partition, realm .. " / CrossFaction" end
     end
-    local prices = MarketSyncDataDB[realm .. suffix] or MarketSyncDataDB[slug .. suffix]
-    return prices, realm .. " / " .. faction
+    local slug = realm:lower():gsub("[%s']", "")
+    return realm .. suffix, realm .. " / " .. faction, slug .. suffix
+end
+
+-- Loads this character's pack. MarketSync calls this before reading prices.
+function MSD.EnsurePack()
+    local partition = MSD.ResolveMarket()
+    if not partition then return false end
+    if type(MSD.Index) ~= "table" and MSD.flavor ~= "forever" then return true end
+    return MSD.LoadPackFor(partition)
+end
+
+function MSD.GetCurrentMarketPrices()
+    local compat, iface = IsClientFlavorCompatible(MSD.flavor)
+    if not compat then
+        return nil, nil, string.format("DataPack flavor '%s' does not match client interface %s", tostring(MSD.flavor), tostring(iface))
+    end
+    local partition, label, fallback, reason = MSD.ResolveMarket()
+    if not partition then return nil, nil, reason end
+    if type(MSD.Index) == "table" or MSD.flavor == "forever" then
+        MSD.LoadPackFor(partition)
+    end
+    local prices = MarketSyncDataDB[partition] or (fallback and MarketSyncDataDB[fallback])
+    return prices, label
 end
 
 -- Price record for one item in this character's market, or nil. Loads this

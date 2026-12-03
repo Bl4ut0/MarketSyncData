@@ -1,0 +1,122 @@
+name: Data packs
+
+# Daily build of every MarketSyncData archive: the core addon for each game version and one
+# LoadOnDemand pack per market (Forever ruleset and faction, Classic connected realm, Retail
+# region). Publishes them as a GitHub release and uploads them to CurseForge.
+# Replaces the old "Daily Dataset Compile & Release" and "Forever data packs" workflows.
+on:
+  schedule:
+    # Off the hourly harvest minutes (:12, :42).
+    - cron: '10 7 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: data-packs
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build data packs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      pack_date: ${{ steps.vars.outputs.iso_date }}
+      tag: ${{ steps.vars.outputs.tag }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        run: npm ci || npm install
+
+      - name: Run Pipeline Tests
+        run: npm test
+
+      - name: Compile Packs
+        run: npm run compile
+
+      - name: Set Pack Date
+        id: vars
+        run: |
+          echo "iso_date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          echo "tag=v$(date -u +%Y.%m.%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Package Archives
+        run: node scripts/package.js "${{ steps.vars.outputs.iso_date }}"
+
+      - name: Save Archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-packs-${{ steps.vars.outputs.iso_date }}
+          path: |
+            dist/*.zip
+            dist/compile-summary.json
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Archives
+        uses: actions/download-artifact@v4
+        with:
+          name: data-packs-${{ needs.build.outputs.pack_date }}
+          path: dist
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.build.outputs.tag }}
+          name: MarketSyncData ${{ needs.build.outputs.pack_date }}
+          body: |
+            Daily MarketSyncData build (${{ needs.build.outputs.pack_date }}), compiled from the hourly captures in `datasets/` (90-day window).
+
+            - `MSData-<Version>-<date>.zip`: the core MarketSyncData addon for each game version. For Forever, Classic and Retail it is the loader; the data ships in packs.
+            - `MarketSyncData_Forever_<ruleset>_<faction>-<date>.zip`: one Forever market, with its ruleset's Neutral data.
+            - `MarketSyncData_Classic_<realm>-<date>.zip`: one Mists of Pandaria Classic connected realm, both factions.
+            - `MarketSyncData_Retail_us-<date>.zip`: US region commodities.
+
+            Install the core addon and the pack for your market into `Interface/AddOns/` alongside MarketSync.
+          files: |
+            dist/*.zip
+            dist/compile-summary.json
+
+  upload-curseforge:
+    name: Upload to CurseForge
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download Archives
+        uses: actions/download-artifact@v4
+        with:
+          name: data-packs-${{ needs.build.outputs.pack_date }}
+          path: dist
+
+      - name: Upload Archives
+        # Packs without a CurseForge project ID in scripts/curseforge-packs.json are skipped.
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: node scripts/upload-packs.js "${{ needs.build.outputs.pack_date }}"
