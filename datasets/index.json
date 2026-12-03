@@ -9108,14 +9108,104 @@
       "items": 106142,
       "volume": 13708803,
       "timestamp": 1796252782,
+      "simulated": false
+    },
+    {
+      "flavor": "classic",
+      "date": "2026-12-02",
+      "hour": "23",
+      "path": "datasets/classic/2026-12-02/23-00.json",
+      "items": 5938,
+      "volume": 16214,
+      "timestamp": 1796252782,
+      "simulated": false
+    },
+    {
+      "flavor": "retail",
+      "date": "2026-12-02",
+      "hour": "23",
+      "path": "datasets/retail/2026-12-02/23-00.json",
+      "items": 9291,
+      "volume": 38012277,
+      "timestamp": 1796252782,
+      "simulated": false
+    },
+    {
+      "flavor": "forever",
+      "date": "2026-12-03",
+      "hour": "00",
+      "path": "datasets/forever/2026-12-03/00-00.json",
+      "items": 107394,
+      "volume": 13877576,
+      "timestamp": 1796257274,
+      "simulated": false
+    },
+    {
+      "flavor": "classic",
+      "date": "2026-12-03",
+      "hour": "00",
+      "path": "datasets/classic/2026-12-03/00-00.json",
+      "items": 5985,
+      "volume": 16267,
+      "timestamp": 1796257274,
+      "simulated": false
+    },
+    {
+      "flavor": "retail",
+      "date": "2026-12-03",
+      "hour": "00",
+      "path": "datasets/retail/2026-12-03/00-00.json",
+      "items": 9285,
+      "volume": 37234861,
+      "timestamp": 1796257274,
+      "simulated": false
+    },
+    {
+      "flavor": "forever",
+      "date": "2026-12-03",
+      "hour": "01",
+      "path": "datasets/forever/2026-12-03/01-00.json",
+      "items": 108606,
+      "volume": 14236546,
+      "timestamp": 1796259985,
+      "simulated": false
+    },
+    {
+      "flavor": "classic",
+      "date": "2026-12-03",
+      "hour": "01",
+      "path": "datasets/classic/2026-12-03/01-00.json",
+      "items": 5985,
+      "volume": 16267,
+      "timestamp": 1796259985,
+      "simulated": false
+    },
+    {
+      "flavor": "retail",
+      "date": "2026-12-03",
+      "hour": "01",
+      "path": "datasets/retail/2026-12-03/01-00.json",
+      "items": 9285,
+      "volume": 37234861,
+      "timestamp": 1796259985,
+      "simulated": false
+    },
+    {
+      "flavor": "forever",
+      "date": "2026-12-03",
+      "hour": "02",
+      "path": "datasets/forever/2026-12-03/02-00.json",
+      "items": 110034,
+      "volume": 14715481,
+      "timestamp": 1796263582,
       "simulated": false,
       "analytics": {
-        "revision": "6011de5ad89d969c00d1ea30",
+        "revision": "cd57e53d77235465e29b1ab8",
         "partitions": [
           {
             "key": "pvp",
             "label": "PvP",
-            "entryCount": 35470,
+            "entryCount": 36477,
             "factions": [
               "Alliance",
               "Horde",
@@ -9125,7 +9215,7 @@
           {
             "key": "roleplaypvp",
             "label": "Roleplay PvP",
-            "entryCount": 18693,
+            "entryCount": 19681,
             "factions": [
               "Alliance",
               "Horde",
@@ -9135,7 +9225,7 @@
           {
             "key": "roleplay",
             "label": "Roleplay",
-            "entryCount": 16694,
+            "entryCount": 17313,
             "factions": [
               "Alliance",
               "Horde",
@@ -9145,7 +9235,7 @@
           {
             "key": "normal",
             "label": "Normal",
-            "entryCount": 35285,
+            "entryCount": 36563,
             "factions": [
               "Alliance",
               "Horde",
@@ -9157,20 +9247,263 @@
     },
     {
       "flavor": "classic",
-      "date": "2026-12-02",
-      "hour": "23",
-      "path": "datasets/classic/2026-12-02/23-00.json",
-      "items": 5938,
-      "volume": 16214,
-      "timestamp": 1796252782,
+      "date": "2026-12-03",
+      "hour": "02",
+      "path": "datasets/classic/2026-12-03/02-00.json",
+      "items": 6084,
+      "volume": 16455,
+      "timestamp": 1796263582,
       "simulated": false,
       "analytics": {
-        "revision": "8c34e692a86c193ae606e65b",
+        "revision": "a855b4d5fa2cfca5acef5a44",
         "partitions": [
           {
             "key": "atiesh",
             "label": "Atiesh",
-            "entryCount": 481,
+            "entryCount": 523,
+            "factions": [
+              "CrossFaction"
+            ]
+          },
+          {
+            "key": "myzrael",
+            "label": "Myzrael",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "old-blanchy",
+            "label": "Old Blanchy",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "azuresong",
+            "label": "Azuresong",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "mankrik",
+            "label": "Mankrik",
+            "entryCount": 61,
+            "factions": [
+              "CrossFaction"
+            ]
+          },
+          {
+            "key": "pagle",
+            "label": "Pagle",
+            "entryCount": 5101,
+            "factions": [
+              "CrossFaction"
+            ]
+          },
+          {
+            "key": "ashkandi",
+            "label": "Ashkandi",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "westfall",
+            "label": "Westfall",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "whitemane",
+            "label": "Whitemane",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "faerlina",
+            "label": "Faerlina",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "grobbulus",
+            "label": "Grobbulus",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "bloodsail-buccaneers",
+            "label": "Bloodsail Buccaneers",
+            "entryCount": 152,
+            "factions": [
+              "CrossFaction"
+            ]
+          },
+          {
+            "key": "remulos-au",
+            "label": "Remulos (AU)",
+            "entryCount": 9,
+            "factions": [
+              "CrossFaction"
+            ]
+          },
+          {
+            "key": "arugal-au",
+            "label": "Arugal (AU)",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "yojamba-au",
+            "label": "Yojamba (AU)",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "skyfury",
+            "label": "Skyfury",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "sulfuras",
+            "label": "Sulfuras",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "windseeker",
+            "label": "Windseeker",
+            "entryCount": 238,
+            "factions": [
+              "CrossFaction"
+            ]
+          },
+          {
+            "key": "benediction",
+            "label": "Benediction",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "earthfury",
+            "label": "Earthfury",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "maladath",
+            "label": "Maladath",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "angerforge",
+            "label": "Angerforge",
+            "entryCount": 0,
+            "factions": []
+          },
+          {
+            "key": "eranikus",
+            "label": "Eranikus",
+            "entryCount": 0,
+            "factions": []
+          }
+        ]
+      }
+    },
+    {
+      "flavor": "retail",
+      "date": "2026-12-03",
+      "hour": "02",
+      "path": "datasets/retail/2026-12-03/02-00.json",
+      "items": 9300,
+      "volume": 37744765,
+      "timestamp": 1796263582,
+      "simulated": false,
+      "analytics": {
+        "revision": "0d8d561b6ce009e4d5103972",
+        "partitions": [
+          {
+            "key": "region",
+            "label": "Region-Wide",
+            "entryCount": 9300,
+            "factions": [
+              "Commodities"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "flavor": "forever",
+      "date": "2026-12-03",
+      "hour": "03",
+      "path": "datasets/forever/2026-12-03/03-00.json",
+      "items": 111517,
+      "volume": 14849527,
+      "timestamp": 1796267172,
+      "simulated": false,
+      "analytics": {
+        "revision": "1e0b6114f498bd3df5741abc",
+        "partitions": [
+          {
+            "key": "pvp",
+            "label": "PvP",
+            "entryCount": 36946,
+            "factions": [
+              "Alliance",
+              "Horde",
+              "Neutral"
+            ]
+          },
+          {
+            "key": "roleplaypvp",
+            "label": "Roleplay PvP",
+            "entryCount": 19796,
+            "factions": [
+              "Alliance",
+              "Horde",
+              "Neutral"
+            ]
+          },
+          {
+            "key": "roleplay",
+            "label": "Roleplay",
+            "entryCount": 17609,
+            "factions": [
+              "Alliance",
+              "Horde",
+              "Neutral"
+            ]
+          },
+          {
+            "key": "normal",
+            "label": "Normal",
+            "entryCount": 37166,
+            "factions": [
+              "Alliance",
+              "Horde",
+              "Neutral"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "flavor": "classic",
+      "date": "2026-12-03",
+      "hour": "03",
+      "path": "datasets/classic/2026-12-03/03-00.json",
+      "items": 6241,
+      "volume": 16676,
+      "timestamp": 1796267172,
+      "simulated": false,
+      "analytics": {
+        "revision": "4899bce4b9eed55d9051f8c0",
+        "partitions": [
+          {
+            "key": "atiesh",
+            "label": "Atiesh",
+            "entryCount": 518,
             "factions": [
               "CrossFaction"
             ]
@@ -9198,7 +9531,7 @@
           {
             "key": "mankrik",
             "label": "Mankrik",
-            "entryCount": 46,
+            "entryCount": 61,
             "factions": [
               "CrossFaction"
             ]
@@ -9206,7 +9539,7 @@
           {
             "key": "pagle",
             "label": "Pagle",
-            "entryCount": 5049,
+            "entryCount": 5126,
             "factions": [
               "CrossFaction"
             ]
@@ -9244,7 +9577,7 @@
           {
             "key": "bloodsail-buccaneers",
             "label": "Bloodsail Buccaneers",
-            "entryCount": 113,
+            "entryCount": 152,
             "factions": [
               "CrossFaction"
             ]
@@ -9252,253 +9585,18 @@
           {
             "key": "remulos-au",
             "label": "Remulos (AU)",
-            "entryCount": 0,
-            "factions": []
+            "entryCount": 9,
+            "factions": [
+              "CrossFaction"
+            ]
           },
           {
             "key": "arugal-au",
             "label": "Arugal (AU)",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "yojamba-au",
-            "label": "Yojamba (AU)",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "skyfury",
-            "label": "Skyfury",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "sulfuras",
-            "label": "Sulfuras",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "windseeker",
-            "label": "Windseeker",
-            "entryCount": 238,
+            "entryCount": 126,
             "factions": [
               "CrossFaction"
             ]
-          },
-          {
-            "key": "benediction",
-            "label": "Benediction",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "earthfury",
-            "label": "Earthfury",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "maladath",
-            "label": "Maladath",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "angerforge",
-            "label": "Angerforge",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "eranikus",
-            "label": "Eranikus",
-            "entryCount": 0,
-            "factions": []
-          }
-        ]
-      }
-    },
-    {
-      "flavor": "retail",
-      "date": "2026-12-02",
-      "hour": "23",
-      "path": "datasets/retail/2026-12-02/23-00.json",
-      "items": 9291,
-      "volume": 38012277,
-      "timestamp": 1796252782,
-      "simulated": false,
-      "analytics": {
-        "revision": "b478141599b1af0046b85092",
-        "partitions": [
-          {
-            "key": "region",
-            "label": "Region-Wide",
-            "entryCount": 9291,
-            "factions": [
-              "Commodities"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "flavor": "forever",
-      "date": "2026-12-03",
-      "hour": "00",
-      "path": "datasets/forever/2026-12-03/00-00.json",
-      "items": 107394,
-      "volume": 13877576,
-      "timestamp": 1796257274,
-      "simulated": false,
-      "analytics": {
-        "revision": "6f1e150b91ea800185898315",
-        "partitions": [
-          {
-            "key": "pvp",
-            "label": "PvP",
-            "entryCount": 35807,
-            "factions": [
-              "Alliance",
-              "Horde",
-              "Neutral"
-            ]
-          },
-          {
-            "key": "roleplaypvp",
-            "label": "Roleplay PvP",
-            "entryCount": 19039,
-            "factions": [
-              "Alliance",
-              "Horde",
-              "Neutral"
-            ]
-          },
-          {
-            "key": "roleplay",
-            "label": "Roleplay",
-            "entryCount": 16802,
-            "factions": [
-              "Alliance",
-              "Horde",
-              "Neutral"
-            ]
-          },
-          {
-            "key": "normal",
-            "label": "Normal",
-            "entryCount": 35746,
-            "factions": [
-              "Alliance",
-              "Horde",
-              "Neutral"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "flavor": "classic",
-      "date": "2026-12-03",
-      "hour": "00",
-      "path": "datasets/classic/2026-12-03/00-00.json",
-      "items": 5985,
-      "volume": 16267,
-      "timestamp": 1796257274,
-      "simulated": false,
-      "analytics": {
-        "revision": "df88a33c4090ec055aa40838",
-        "partitions": [
-          {
-            "key": "atiesh",
-            "label": "Atiesh",
-            "entryCount": 521,
-            "factions": [
-              "CrossFaction"
-            ]
-          },
-          {
-            "key": "myzrael",
-            "label": "Myzrael",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "old-blanchy",
-            "label": "Old Blanchy",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "azuresong",
-            "label": "Azuresong",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "mankrik",
-            "label": "Mankrik",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "pagle",
-            "label": "Pagle",
-            "entryCount": 5087,
-            "factions": [
-              "CrossFaction"
-            ]
-          },
-          {
-            "key": "ashkandi",
-            "label": "Ashkandi",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "westfall",
-            "label": "Westfall",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "whitemane",
-            "label": "Whitemane",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "faerlina",
-            "label": "Faerlina",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "grobbulus",
-            "label": "Grobbulus",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "bloodsail-buccaneers",
-            "label": "Bloodsail Buccaneers",
-            "entryCount": 139,
-            "factions": [
-              "CrossFaction"
-            ]
-          },
-          {
-            "key": "remulos-au",
-            "label": "Remulos (AU)",
-            "entryCount": 0,
-            "factions": []
-          },
-          {
-            "key": "arugal-au",
-            "label": "Arugal (AU)",
-            "entryCount": 0,
-            "factions": []
           },
           {
             "key": "yojamba-au",
@@ -9562,19 +9660,19 @@
     {
       "flavor": "retail",
       "date": "2026-12-03",
-      "hour": "00",
-      "path": "datasets/retail/2026-12-03/00-00.json",
-      "items": 9285,
-      "volume": 37234861,
-      "timestamp": 1796257274,
+      "hour": "03",
+      "path": "datasets/retail/2026-12-03/03-00.json",
+      "items": 9323,
+      "volume": 37129242,
+      "timestamp": 1796267172,
       "simulated": false,
       "analytics": {
-        "revision": "2fff952a9e524c825403f491",
+        "revision": "520e7a727ebf712fbc74b954",
         "partitions": [
           {
             "key": "region",
             "label": "Region-Wide",
-            "entryCount": 9285,
+            "entryCount": 9323,
             "factions": [
               "Commodities"
             ]
@@ -9583,5 +9681,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-12-03T00:21:14.672Z"
+  "lastUpdated": "2026-12-03T03:06:12.125Z"
 }
