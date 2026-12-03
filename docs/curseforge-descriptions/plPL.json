@@ -1,0 +1,7 @@
+{
+  "locale": "plPL",
+  "language": "Polski",
+  "name": "MarketSync Data",
+  "summary": "Historia cen domu aukcyjnego dla dodatku MarketSync. Zainstaluj pakiet danych dla każdego rynku, na którym grasz.",
+  "description": "Pakiety MarketSync Data dodają do dodatku MarketSync historię cen domu aukcyjnego, dzięki czemu możesz sprawdzać ceny poza domem aukcyjnym.\n\nKażdy pakiet obejmuje jeden rynek. Pakiety Forever są podzielone według zasad (Normalny, PvP, Fabularny lub Fabularny PvP) i frakcji (Przymierze lub Horda). Zainstaluj pakiety dla rynków, na których grasz. MarketSync odczytuje tylko ten pakiet, który pasuje do twojego klienta gry.\n\nPakiety są odbudowywane co dzień na podstawie godzinowych skanów domu aukcyjnego i przechowują 90 dni historii.\n\nPakiety są opcjonalne. MarketSync działa bez nich, ale historia cen ich wymaga."
+}

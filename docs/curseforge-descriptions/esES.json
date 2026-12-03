@@ -1,0 +1,7 @@
+{
+  "locale": "esES",
+  "language": "Español (España)",
+  "name": "MarketSync Data",
+  "summary": "Historial de precios de la casa de subastas para el complemento MarketSync. Instala el paquete de datos de cada mercado en el que juegas.",
+  "description": "Los paquetes de MarketSync Data añaden al complemento MarketSync el historial de precios de la casa de subastas, para que puedas consultar precios sin estar en la casa de subastas.\n\nCada paquete cubre un mercado. Los paquetes de Forever se dividen por reglas (Normal, JcJ, Rol o Rol JcJ) y por facción (Alianza u Horda). Instala los paquetes de los mercados en los que juegas. MarketSync solo lee el paquete que coincide con tu cliente del juego.\n\nLos paquetes se reconstruyen cada día a partir de los escaneos horarios de la casa de subastas y conservan 90 días de historial.\n\nLos paquetes son opcionales. MarketSync funciona sin ellos, pero el historial de precios los necesita."
+}

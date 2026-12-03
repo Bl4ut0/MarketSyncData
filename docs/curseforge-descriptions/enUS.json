@@ -1,0 +1,7 @@
+{
+  "locale": "enUS",
+  "language": "English",
+  "name": "MarketSync Data",
+  "summary": "Auction house price history for the MarketSync addon. Install the data pack for each market you play on.",
+  "description": "MarketSync Data packs add auction house price history to the MarketSync addon, so you can check prices away from the auction house.\n\nEach pack covers one market. Forever packs are split by ruleset (Normal, PvP, Roleplay or Roleplay PvP) and faction (Alliance or Horde). Install the packs for the markets you play on. MarketSync reads only the pack that matches your game client.\n\nPacks are rebuilt every day from hourly auction house scans and keep 90 days of history.\n\nPacks are optional. MarketSync works without them, but price history needs them."
+}

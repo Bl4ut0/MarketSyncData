@@ -47,7 +47,9 @@ console.log('PASS each pack holds only its own faction and its ruleset Neutral d
 // The known-bad Nov 22 Forever captures are skipped (scripts/excluded-blocks.json).
 const summary = JSON.parse(fs.readFileSync(path.join(buildDir, 'compile-summary.json'), 'utf8'));
 const excluded = JSON.parse(fs.readFileSync(path.join(__dirname, '../scripts/excluded-blocks.json'), 'utf8')).blocks;
-const presentForever = excluded.filter(b => /^datasets(\/(eu|kr|tw))?\/forever\//.test(b.path) && fs.existsSync(path.join(__dirname, '..', b.path)));
+const datasetsDir = process.env.DATASETS_DIR || path.join(__dirname, '../datasets');
+const presentForever = excluded.filter(b => /^datasets(\/(eu|kr|tw))?\/forever\//.test(b.path)
+  && fs.existsSync(path.join(datasetsDir, b.path.slice('datasets/'.length))));
 assert.strictEqual(summary.flavors.forever.blocksExcluded, presentForever.length, 'every excluded Forever capture is skipped');
 assert.ok(!summary.flavors.forever.partitions.some(p => /^[prn]@/.test(p)), 'the short p/r/n keys of the first capture are gone');
 console.log(`PASS ${presentForever.length} excluded Forever captures were skipped`);

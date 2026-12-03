@@ -102,7 +102,7 @@
     {
       "pack": "MarketSyncData_Classic_arugal-au",
       "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Arugal AU",
+      "displayName": "MarketSync Data: Classic Arugal (AU)",
       "curseforgeProjectId": 1848217
     },
     {
@@ -192,7 +192,7 @@
     {
       "pack": "MarketSyncData_Classic_remulos-au",
       "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Remulos AU",
+      "displayName": "MarketSync Data: Classic Remulos (AU)",
       "curseforgeProjectId": 1848251
     },
     {
@@ -228,7 +228,7 @@
     {
       "pack": "MarketSyncData_Classic_yojamba-au",
       "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Yojamba AU",
+      "displayName": "MarketSync Data: Classic Yojamba (AU)",
       "curseforgeProjectId": 1848257
     },
     {
@@ -276,13 +276,13 @@
     {
       "pack": "MarketSyncData_Forever_eu_roleplaypvp_Alliance",
       "flavor": "forever",
-      "displayName": "MarketSync Data: Forever EU RP-PvP (Alliance)",
+      "displayName": "MarketSync Data: Forever EU Roleplay PvP (Alliance)",
       "curseforgeProjectId": 1848266
     },
     {
       "pack": "MarketSyncData_Forever_eu_roleplaypvp_Horde",
       "flavor": "forever",
-      "displayName": "MarketSync Data: Forever EU RP-PvP (Horde)",
+      "displayName": "MarketSync Data: Forever EU Roleplay PvP (Horde)",
       "curseforgeProjectId": 1848268
     },
     {
@@ -372,7 +372,7 @@
     {
       "pack": "MarketSyncData_Classic_eu_jindo",
       "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Jindo (EU)",
+      "displayName": "MarketSync Data: Classic Jin'do (EU)",
       "curseforgeProjectId": 1848284
     },
     {

@@ -1,0 +1,7 @@
+{
+  "locale": "trTR",
+  "language": "Türkçe",
+  "name": "MarketSync Data",
+  "summary": "MarketSync eklentisi için müzayede evi fiyat geçmişi. Oynadığınız her pazar için veri paketini kurun.",
+  "description": "MarketSync Data paketleri, MarketSync eklentisine müzayede evi fiyat geçmişi ekler; böylece müzayede evinin başında olmadan da fiyatları kontrol edebilirsiniz.\n\nHer paket bir pazarı kapsar. Forever paketleri kurala (Normal, PvP, Rol Yapma veya Rol Yapma PvP) ve fraksiyona (İttifak veya Lonca Kuvveti/Horde) göre ayrılır. Oynadığınız pazarların paketlerini kurun. MarketSync yalnızca oyun istemcinizle eşleşen paketi okur.\n\nPaketler her gün saatlik müzayede evi taramalarından yeniden oluşturulur ve 90 günlük geçmişi tutar.\n\nPaketler isteğe bağlıdır. MarketSync onlar olmadan da çalışır, ancak fiyat geçmişi onlara ihtiyaç duyar."
+}

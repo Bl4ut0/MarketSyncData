@@ -1,0 +1,7 @@
+{
+  "locale": "itIT",
+  "language": "Italiano",
+  "name": "MarketSync Data",
+  "summary": "Storico dei prezzi della casa d’aste per l’addon MarketSync. Installa il pacchetto dati di ogni mercato su cui giochi.",
+  "description": "I pacchetti MarketSync Data aggiungono all’addon MarketSync lo storico dei prezzi della casa d’aste, così puoi controllare i prezzi anche lontano dalla casa d’aste.\n\nOgni pacchetto copre un mercato. I pacchetti Forever sono divisi per regolamento (Normale, PvP, Interpretazione o Interpretazione PvP) e per fazione (Alleanza o Orda). Installa i pacchetti dei mercati su cui giochi. MarketSync legge solo il pacchetto che corrisponde al tuo client di gioco.\n\nI pacchetti vengono ricostruiti ogni giorno dalle scansioni orarie della casa d’aste e conservano 90 giorni di storico.\n\nI pacchetti sono facoltativi. MarketSync funziona anche senza, ma lo storico dei prezzi ne ha bisogno."
+}

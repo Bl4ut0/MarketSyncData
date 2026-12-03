@@ -1,0 +1,573 @@
+{
+  "$comment": "Project IDs verified in CurseForge Authors for the MarketSyncData release workflow.",
+  "game": "wow",
+  "projects": [
+    {
+      "displayName": "MarketSync Data: Classic Angerforge",
+      "curseforgeProjectId": 1848214,
+      "slug": "marketsync-data-classic-angerforge",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-angerforge",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-angerforge/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Arugal (AU)",
+      "curseforgeProjectId": 1848217,
+      "slug": "marketsync-data-classic-arugal-au",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-arugal-au",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-arugal-au/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Ashkandi",
+      "curseforgeProjectId": 1848219,
+      "slug": "marketsync-data-classic-ashkandi",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-ashkandi",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-ashkandi/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Atiesh",
+      "curseforgeProjectId": 1848220,
+      "slug": "marketsync-data-classic-atiesh",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-atiesh",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-atiesh/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Azuresong",
+      "curseforgeProjectId": 1848221,
+      "slug": "marketsync-data-classic-azuresong",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-azuresong",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-azuresong/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Benediction",
+      "curseforgeProjectId": 1848222,
+      "slug": "marketsync-data-classic-benediction",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-benediction",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-benediction/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Bloodsail Buccaneers",
+      "curseforgeProjectId": 1848223,
+      "slug": "marketsync-data-classic-bloodsail-buccaneers",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-bloodsail-buccaneers",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-bloodsail-buccaneers/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Earthfury",
+      "curseforgeProjectId": 1848225,
+      "slug": "marketsync-data-classic-earthfury",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-earthfury",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-earthfury/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Eranikus",
+      "curseforgeProjectId": 1848227,
+      "slug": "marketsync-data-classic-eranikus",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-eranikus",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-eranikus/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Faerlina",
+      "curseforgeProjectId": 1848233,
+      "slug": "marketsync-data-classic-faerlina",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-faerlina",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-faerlina/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Grobbulus",
+      "curseforgeProjectId": 1848240,
+      "slug": "marketsync-data-classic-grobbulus",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-grobbulus",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-grobbulus/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Maladath",
+      "curseforgeProjectId": 1848246,
+      "slug": "marketsync-data-classic-maladath",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-maladath",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-maladath/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Mankrik",
+      "curseforgeProjectId": 1848247,
+      "slug": "marketsync-data-classic-mankrik",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-mankrik",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-mankrik/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Myzrael",
+      "curseforgeProjectId": 1848248,
+      "slug": "marketsync-data-classic-myzrael",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-myzrael",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-myzrael/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Old Blanchy",
+      "curseforgeProjectId": 1848249,
+      "slug": "marketsync-data-classic-old-blanchy",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-old-blanchy",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-old-blanchy/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Pagle",
+      "curseforgeProjectId": 1848250,
+      "slug": "marketsync-data-classic-pagle",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-pagle",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-pagle/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Remulos (AU)",
+      "curseforgeProjectId": 1848251,
+      "slug": "marketsync-data-classic-remulos-au",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-remulos-au",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-remulos-au/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Skyfury",
+      "curseforgeProjectId": 1848252,
+      "slug": "marketsync-data-classic-skyfury",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-skyfury",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-skyfury/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Sulfuras",
+      "curseforgeProjectId": 1848253,
+      "slug": "marketsync-data-classic-sulfuras",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-sulfuras",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-sulfuras/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Westfall",
+      "curseforgeProjectId": 1848254,
+      "slug": "marketsync-data-classic-westfall",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-westfall",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-westfall/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Whitemane",
+      "curseforgeProjectId": 1848255,
+      "slug": "marketsync-data-classic-whitemane",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-whitemane",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-whitemane/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Windseeker",
+      "curseforgeProjectId": 1848256,
+      "slug": "marketsync-data-classic-windseeker",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-windseeker",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-windseeker/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Yojamba (AU)",
+      "curseforgeProjectId": 1848257,
+      "slug": "marketsync-data-classic-yojamba-au",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-yojamba-au",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-yojamba-au/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Retail US Commodities",
+      "curseforgeProjectId": 1848259,
+      "slug": "marketsync-data-retail-us-commodities",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-retail-us-commodities",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-retail-us-commodities/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever EU Normal (Alliance)",
+      "curseforgeProjectId": 1848260,
+      "slug": "marketsync-data-forever-eu-normal-alliance",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-normal-alliance",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-normal-alliance/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever EU Normal (Horde)",
+      "curseforgeProjectId": 1848261,
+      "slug": "marketsync-data-forever-eu-normal-horde",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-normal-horde",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-normal-horde/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever EU PvP (Alliance)",
+      "curseforgeProjectId": 1848262,
+      "slug": "marketsync-data-forever-eu-pvp-alliance",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-pvp-alliance",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-pvp-alliance/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever EU PvP (Horde)",
+      "curseforgeProjectId": 1848263,
+      "slug": "marketsync-data-forever-eu-pvp-horde",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-pvp-horde",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-pvp-horde/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever EU Roleplay (Alliance)",
+      "curseforgeProjectId": 1848264,
+      "slug": "marketsync-data-forever-eu-roleplay-alliance",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-roleplay-alliance",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-roleplay-alliance/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever EU Roleplay (Horde)",
+      "curseforgeProjectId": 1848265,
+      "slug": "marketsync-data-forever-eu-roleplay-horde",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-roleplay-horde",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-roleplay-horde/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever EU Roleplay PvP (Alliance)",
+      "curseforgeProjectId": 1848266,
+      "slug": "marketsync-data-forever-eu-roleplay-pvp-alliance",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-roleplay-pvp-alliance",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-roleplay-pvp-alliance/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever EU Roleplay PvP (Horde)",
+      "curseforgeProjectId": 1848268,
+      "slug": "marketsync-data-forever-eu-roleplay-pvp-horde",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-roleplay-pvp-horde",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-eu-roleplay-pvp-horde/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Retail EU Commodities",
+      "curseforgeProjectId": 1848269,
+      "slug": "marketsync-data-retail-eu-commodities",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-retail-eu-commodities",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-retail-eu-commodities/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Amnennar (EU)",
+      "curseforgeProjectId": 1848270,
+      "slug": "marketsync-data-classic-amnennar-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-amnennar-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-amnennar-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Ashbringer (EU)",
+      "curseforgeProjectId": 1848271,
+      "slug": "marketsync-data-classic-ashbringer-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-ashbringer-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-ashbringer-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Auberdine (EU)",
+      "curseforgeProjectId": 1848272,
+      "slug": "marketsync-data-classic-auberdine-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-auberdine-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-auberdine-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Chromie (EU)",
+      "curseforgeProjectId": 1848273,
+      "slug": "marketsync-data-classic-chromie-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-chromie-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-chromie-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Earthshaker (EU)",
+      "curseforgeProjectId": 1848274,
+      "slug": "marketsync-data-classic-earthshaker-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-earthshaker-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-earthshaker-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Everlook (EU)",
+      "curseforgeProjectId": 1848275,
+      "slug": "marketsync-data-classic-everlook-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-everlook-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-everlook-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Firemaw (EU)",
+      "curseforgeProjectId": 1848276,
+      "slug": "marketsync-data-classic-firemaw-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-firemaw-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-firemaw-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Flamegor (EU)",
+      "curseforgeProjectId": 1848277,
+      "slug": "marketsync-data-classic-flamegor-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-flamegor-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-flamegor-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Garalon (EU)",
+      "curseforgeProjectId": 1848278,
+      "slug": "marketsync-data-classic-garalon-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-garalon-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-garalon-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Gehennas (EU)",
+      "curseforgeProjectId": 1848279,
+      "slug": "marketsync-data-classic-gehennas-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-gehennas-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-gehennas-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Giantstalker (EU)",
+      "curseforgeProjectId": 1848280,
+      "slug": "marketsync-data-classic-giantstalker-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-giantstalker-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-giantstalker-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Golemagg (EU)",
+      "curseforgeProjectId": 1848281,
+      "slug": "marketsync-data-classic-golemagg-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-golemagg-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-golemagg-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Hydraxian Waterlords (EU)",
+      "curseforgeProjectId": 1848283,
+      "slug": "marketsync-data-classic-hydraxian-waterlords-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-hydraxian-waterlords-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-hydraxian-waterlords-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Jin'do (EU)",
+      "curseforgeProjectId": 1848284,
+      "slug": "marketsync-data-classic-jindo-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-jindo-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-jindo-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Lakeshire (EU)",
+      "curseforgeProjectId": 1848285,
+      "slug": "marketsync-data-classic-lakeshire-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-lakeshire-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-lakeshire-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Mandokir (EU)",
+      "curseforgeProjectId": 1848286,
+      "slug": "marketsync-data-classic-mandokir-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-mandokir-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-mandokir-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Mograine (EU)",
+      "curseforgeProjectId": 1848287,
+      "slug": "marketsync-data-classic-mograine-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-mograine-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-mograine-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Nethergarde Keep (EU)",
+      "curseforgeProjectId": 1848288,
+      "slug": "marketsync-data-classic-nethergarde-keep-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-nethergarde-keep-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-nethergarde-keep-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Patchwerk (EU)",
+      "curseforgeProjectId": 1848289,
+      "slug": "marketsync-data-classic-patchwerk-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-patchwerk-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-patchwerk-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Pyrewood Village (EU)",
+      "curseforgeProjectId": 1848292,
+      "slug": "marketsync-data-classic-pyrewood-village-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-pyrewood-village-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-pyrewood-village-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Razorfen (EU)",
+      "curseforgeProjectId": 1848293,
+      "slug": "marketsync-data-classic-razorfen-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-razorfen-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-razorfen-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Sulfuron (EU)",
+      "curseforgeProjectId": 1848294,
+      "slug": "marketsync-data-classic-sulfuron-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-sulfuron-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-sulfuron-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Thekal (EU)",
+      "curseforgeProjectId": 1848295,
+      "slug": "marketsync-data-classic-thekal-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-thekal-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-thekal-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Transcendence (EU)",
+      "curseforgeProjectId": 1848296,
+      "slug": "marketsync-data-classic-transcendence-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-transcendence-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-transcendence-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Venoxis (EU)",
+      "curseforgeProjectId": 1848298,
+      "slug": "marketsync-data-classic-venoxis-eu",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-venoxis-eu",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-venoxis-eu/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever KR Normal (Alliance)",
+      "curseforgeProjectId": 1848299,
+      "slug": "marketsync-data-forever-kr-normal-alliance",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-kr-normal-alliance",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-kr-normal-alliance/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever KR Normal (Horde)",
+      "curseforgeProjectId": 1848300,
+      "slug": "marketsync-data-forever-kr-normal-horde",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-kr-normal-horde",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-kr-normal-horde/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever KR PvP (Alliance)",
+      "curseforgeProjectId": 1848301,
+      "slug": "marketsync-data-forever-kr-pvp-alliance",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-kr-pvp-alliance",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-kr-pvp-alliance/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever KR PvP (Horde)",
+      "curseforgeProjectId": 1848302,
+      "slug": "marketsync-data-forever-kr-pvp-horde",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-kr-pvp-horde",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-kr-pvp-horde/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Retail KR Commodities",
+      "curseforgeProjectId": 1848303,
+      "slug": "marketsync-data-retail-kr-commodities",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-retail-kr-commodities",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-retail-kr-commodities/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Frostmourne (KR)",
+      "curseforgeProjectId": 1848304,
+      "slug": "marketsync-data-classic-frostmourne-kr",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-frostmourne-kr",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-frostmourne-kr/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Iceblood (KR)",
+      "curseforgeProjectId": 1848306,
+      "slug": "marketsync-data-classic-iceblood-kr",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-iceblood-kr",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-iceblood-kr/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Lokholar (KR)",
+      "curseforgeProjectId": 1848307,
+      "slug": "marketsync-data-classic-lokholar-kr",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-lokholar-kr",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-lokholar-kr/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Ragnaros (KR)",
+      "curseforgeProjectId": 1848308,
+      "slug": "marketsync-data-classic-ragnaros-kr",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-ragnaros-kr",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-ragnaros-kr/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Shimmering Flats (KR)",
+      "curseforgeProjectId": 1848310,
+      "slug": "marketsync-data-classic-shimmering-flats-kr",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-shimmering-flats-kr",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-shimmering-flats-kr/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever TW Normal (Alliance)",
+      "curseforgeProjectId": 1848312,
+      "slug": "marketsync-data-forever-tw-normal-alliance",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-tw-normal-alliance",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-tw-normal-alliance/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever TW Normal (Horde)",
+      "curseforgeProjectId": 1848314,
+      "slug": "marketsync-data-forever-tw-normal-horde",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-tw-normal-horde",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-tw-normal-horde/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever TW PvP (Alliance)",
+      "curseforgeProjectId": 1848315,
+      "slug": "marketsync-data-forever-tw-pvp-alliance",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-tw-pvp-alliance",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-tw-pvp-alliance/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Forever TW PvP (Horde)",
+      "curseforgeProjectId": 1848316,
+      "slug": "marketsync-data-forever-tw-pvp-horde",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-forever-tw-pvp-horde",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-forever-tw-pvp-horde/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Retail TW Commodities",
+      "curseforgeProjectId": 1848317,
+      "slug": "marketsync-data-retail-tw-commodities",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-retail-tw-commodities",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-retail-tw-commodities/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Arathi Basin (TW)",
+      "curseforgeProjectId": 1848318,
+      "slug": "marketsync-data-classic-arathi-basin-tw",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-arathi-basin-tw",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-arathi-basin-tw/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Golemagg (TW)",
+      "curseforgeProjectId": 1848319,
+      "slug": "marketsync-data-classic-golemagg-tw",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-golemagg-tw",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-golemagg-tw/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Ivus (TW)",
+      "curseforgeProjectId": 1848320,
+      "slug": "marketsync-data-classic-ivus-tw",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-ivus-tw",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-ivus-tw/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Maraudon (TW)",
+      "curseforgeProjectId": 1848321,
+      "slug": "marketsync-data-classic-maraudon-tw",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-maraudon-tw",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-maraudon-tw/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Murloc (TW)",
+      "curseforgeProjectId": 1848322,
+      "slug": "marketsync-data-classic-murloc-tw",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-murloc-tw",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-murloc-tw/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Windseeker (TW)",
+      "curseforgeProjectId": 1848323,
+      "slug": "marketsync-data-classic-windseeker-tw",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-windseeker-tw",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-windseeker-tw/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Wushoolay (TW)",
+      "curseforgeProjectId": 1848324,
+      "slug": "marketsync-data-classic-wushoolay-tw",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-wushoolay-tw",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-wushoolay-tw/preview"
+    },
+    {
+      "displayName": "MarketSync Data: Classic Zeliek (TW)",
+      "curseforgeProjectId": 1848325,
+      "slug": "marketsync-data-classic-zeliek-tw",
+      "url": "https://www.curseforge.com/wow/addons/marketsync-data-classic-zeliek-tw",
+      "previewUrl": "https://www.curseforge.com/wow/addons/marketsync-data-classic-zeliek-tw/preview"
+    }
+  ]
+}
