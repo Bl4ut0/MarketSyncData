@@ -1,68 +1,490 @@
 {
-  "$comment": "Realms and rulesets outside the US that still need data packs. Seeded from Blizzard's public server status pages (worldofwarcraft.blizzard.com/<version>/<region>/server-status) on 2026-11-29. Realm names are as listed there; slugs are derived from names and the connected-realm groups are not known yet. scripts/index-regions.js replaces this file with the Blizzard API's connected-realm groups (run by .github/workflows/index-regions.yml). category is the status page's label: Legacy realms are locked to new characters and may share an auction house with an active realm.",
-  "updated": "2026-11-29",
-  "source": "status-page",
+  "$comment": "Realms and rulesets outside the US that still need data packs. Built from the Blizzard API by scripts/index-regions.js.com/<version>/<region>/server-status) on 2026-11-29. Realm names are as listed there; slugs are derived from names and the connected-realm groups are not known yet. scripts/index-regions.js replaces this file with the Blizzard API's connected-realm groups (run by .github/workflows/index-regions.yml). category is the status page's label: Legacy realms are locked to new characters and may share an auction house with an active realm.",
+  "updated": "2026-12-03",
+  "source": "api",
   "regions": {
     "eu": {
       "classic": [
-        { "name": "Amnennar", "category": "Legacy", "type": "PvE" },
-        { "name": "Ashbringer", "category": "Legacy", "type": "PvE" },
-        { "name": "Auberdine", "category": "Active", "type": "PvE" },
-        { "name": "Chromie", "category": "Russian", "type": "PvE" },
-        { "name": "Earthshaker", "category": "Legacy", "type": "PvE" },
-        { "name": "Everlook", "category": "Active", "type": "PvE" },
-        { "name": "Firemaw", "category": "Legacy", "type": "PvE" },
-        { "name": "Flamegor", "category": "Russian", "type": "PvE" },
-        { "name": "Garalon", "category": "Active", "type": "PvE" },
-        { "name": "Gehennas", "category": "Legacy", "type": "PvE" },
-        { "name": "Giantstalker", "category": "Legacy", "type": "PvE" },
-        { "name": "Golemagg", "category": "Legacy", "type": "PvE" },
-        { "name": "Hoptallus", "category": "Active", "type": "PvE" },
-        { "name": "Hydraxian Waterlords", "category": "Legacy", "type": "RP" },
-        { "name": "Jin'do", "category": "Legacy", "type": "PvE" },
-        { "name": "Lakeshire", "category": "Legacy", "type": "PvE" },
-        { "name": "Mandokir", "category": "Spanish", "type": "PvE" },
-        { "name": "Mirage Raceway", "category": "Active", "type": "PvE" },
-        { "name": "Mograine", "category": "Legacy", "type": "PvE" },
-        { "name": "Nethergarde Keep", "category": "Legacy", "type": "PvE" },
-        { "name": "Norushen", "category": "Active", "type": "PvE" },
-        { "name": "Ook Ook", "category": "Active", "type": "PvE" },
-        { "name": "Patchwerk", "category": "Legacy", "type": "PvE" },
-        { "name": "Pyrewood Village", "category": "Legacy", "type": "PvE" },
-        { "name": "Razorfen", "category": "Legacy", "type": "PvE" },
-        { "name": "Shek'zeer", "category": "Active", "type": "PvE" },
-        { "name": "Sulfuron", "category": "Legacy", "type": "PvE" },
-        { "name": "Thekal", "category": "Legacy", "type": "PvE" },
-        { "name": "Transcendence", "category": "Legacy", "type": "PvE" },
-        { "name": "Venoxis", "category": "Legacy", "type": "PvE" }
+        {
+          "connectedRealmId": 4703,
+          "realms": [
+            {
+              "name": "Amnennar",
+              "slug": "amnennar",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4742,
+          "realms": [
+            {
+              "name": "Ashbringer",
+              "slug": "ashbringer",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4441,
+          "realms": [
+            {
+              "name": "Auberdine",
+              "slug": "auberdine",
+              "category": "Active",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4452,
+          "realms": [
+            {
+              "name": "Chromie",
+              "slug": "chromie",
+              "category": "Russian",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4749,
+          "realms": [
+            {
+              "name": "Earthshaker",
+              "slug": "earthshaker",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4440,
+          "realms": [
+            {
+              "name": "Everlook",
+              "slug": "everlook",
+              "category": "Active",
+              "type": "PvE"
+            },
+            {
+              "name": "Ook Ook",
+              "slug": "ook-ook",
+              "category": "Active",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4467,
+          "realms": [
+            {
+              "name": "Firemaw",
+              "slug": "firemaw",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4474,
+          "realms": [
+            {
+              "name": "Flamegor",
+              "slug": "flamegor",
+              "category": "Russian",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4454,
+          "realms": [
+            {
+              "name": "Garalon",
+              "slug": "garalon",
+              "category": "Active",
+              "type": "PvE"
+            },
+            {
+              "name": "Hoptallus",
+              "slug": "hoptallus",
+              "category": "Active",
+              "type": "PvE"
+            },
+            {
+              "name": "Mirage Raceway",
+              "slug": "mirage-raceway",
+              "category": "Active",
+              "type": "PvE"
+            },
+            {
+              "name": "Norushen",
+              "slug": "norushen",
+              "category": "Active",
+              "type": "PvE"
+            },
+            {
+              "name": "Shek'zeer",
+              "slug": "shekzeer",
+              "category": "Active",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4476,
+          "realms": [
+            {
+              "name": "Gehennas",
+              "slug": "gehennas",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4811,
+          "realms": [
+            {
+              "name": "Giantstalker",
+              "slug": "giantstalker",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4465,
+          "realms": [
+            {
+              "name": "Golemagg",
+              "slug": "golemagg",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4678,
+          "realms": [
+            {
+              "name": "Hydraxian Waterlords",
+              "slug": "hydraxian-waterlords",
+              "category": "Legacy",
+              "type": "RP"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4816,
+          "realms": [
+            {
+              "name": "Jin'do",
+              "slug": "jindo",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4442,
+          "realms": [
+            {
+              "name": "Lakeshire",
+              "slug": "lakeshire",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4813,
+          "realms": [
+            {
+              "name": "Mandokir",
+              "slug": "mandokir",
+              "category": "Spanish",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4701,
+          "realms": [
+            {
+              "name": "Mograine",
+              "slug": "mograine",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4456,
+          "realms": [
+            {
+              "name": "Nethergarde Keep",
+              "slug": "nethergarde-keep",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4466,
+          "realms": [
+            {
+              "name": "Patchwerk",
+              "slug": "patchwerk",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4453,
+          "realms": [
+            {
+              "name": "Pyrewood Village",
+              "slug": "pyrewood-village",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4455,
+          "realms": [
+            {
+              "name": "Razorfen",
+              "slug": "razorfen",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4464,
+          "realms": [
+            {
+              "name": "Sulfuron",
+              "slug": "sulfuron",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4815,
+          "realms": [
+            {
+              "name": "Thekal",
+              "slug": "thekal",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4745,
+          "realms": [
+            {
+              "name": "Transcendence",
+              "slug": "transcendence",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4477,
+          "realms": [
+            {
+              "name": "Venoxis",
+              "slug": "venoxis",
+              "category": "Legacy",
+              "type": "PvE"
+            }
+          ]
+        }
       ],
-      "forever": ["normal", "pvp", "roleplay", "roleplaypvp"],
-      "retail": ["commodities"]
+      "forever": [
+        "pvp",
+        "roleplaypvp",
+        "roleplay",
+        "normal"
+      ],
+      "retail": [
+        "commodities"
+      ]
     },
     "kr": {
       "classic": [
-        { "name": "Frostmourne", "category": "Korea", "type": "PvP" },
-        { "name": "Iceblood", "category": "Korea", "type": "PvP" },
-        { "name": "Lokholar", "category": "Korea", "type": "PvP" },
-        { "name": "Ragnaros", "category": "Korea", "type": "PvP" },
-        { "name": "Shimmering Flats", "category": "Korea", "type": "PvE" }
+        {
+          "connectedRealmId": 4421,
+          "realms": [
+            {
+              "name": "라그나로스",
+              "slug": "ragnaros",
+              "category": "Korea",
+              "type": "PvP"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4419,
+          "realms": [
+            {
+              "name": "로크홀라",
+              "slug": "lokholar",
+              "category": "Korea",
+              "type": "PvP"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4840,
+          "realms": [
+            {
+              "name": "서리한",
+              "slug": "frostmourne",
+              "category": "Korea",
+              "type": "PvP"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4417,
+          "realms": [
+            {
+              "name": "소금 평원",
+              "slug": "shimmering-flats",
+              "category": "Korea",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4420,
+          "realms": [
+            {
+              "name": "얼음피",
+              "slug": "iceblood",
+              "category": "Korea",
+              "type": "PvP"
+            }
+          ]
+        }
       ],
-      "forever": ["normal", "pvp"],
-      "retail": ["commodities"]
+      "forever": [
+        "pvp",
+        "ruleset2"
+      ],
+      "retail": [
+        "commodities"
+      ]
     },
     "tw": {
       "classic": [
-        { "name": "Arathi Basin", "category": "Global", "type": "PvE" },
-        { "name": "Golemagg", "category": "Global", "type": "PvE" },
-        { "name": "Ivus", "category": "Taiwan", "type": "PvE" },
-        { "name": "Maraudon", "category": "Taiwan", "type": "PvE" },
-        { "name": "Murloc", "category": "Global", "type": "PvE" },
-        { "name": "Windseeker", "category": "Global", "type": "PvE" },
-        { "name": "Wushoolay", "category": "Taiwan", "type": "PvE" },
-        { "name": "Zeliek", "category": "Global", "type": "PvE" }
+        {
+          "connectedRealmId": 4487,
+          "realms": [
+            {
+              "name": "伊弗斯",
+              "slug": "ivus",
+              "category": "Taiwan",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 5742,
+          "realms": [
+            {
+              "name": "古雷曼格",
+              "slug": "golemagg",
+              "category": "Global",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4489,
+          "realms": [
+            {
+              "name": "札里克",
+              "slug": "zeliek",
+              "category": "Global",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4488,
+          "realms": [
+            {
+              "name": "烏蘇雷",
+              "slug": "wushoolay",
+              "category": "Taiwan",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 4485,
+          "realms": [
+            {
+              "name": "瑪拉頓",
+              "slug": "maraudon",
+              "category": "Taiwan",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 5743,
+          "realms": [
+            {
+              "name": "逐風者",
+              "slug": "windseeker",
+              "category": "Global",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 5740,
+          "realms": [
+            {
+              "name": "阿拉希盆地",
+              "slug": "arathi-basin",
+              "category": "Global",
+              "type": "PvE"
+            }
+          ]
+        },
+        {
+          "connectedRealmId": 5741,
+          "realms": [
+            {
+              "name": "魚人",
+              "slug": "murloc",
+              "category": "Global",
+              "type": "PvE"
+            }
+          ]
+        }
       ],
-      "forever": ["normal", "pvp"],
-      "retail": ["commodities"]
+      "forever": [
+        "pvp",
+        "ruleset2"
+      ],
+      "retail": [
+        "commodities"
+      ]
     }
   }
 }
