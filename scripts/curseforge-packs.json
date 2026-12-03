@@ -1,5 +1,5 @@
 {
-  "$comment": "CurseForge projects for the MarketSyncData core addon and every data pack. Fill curseforgeProjectId after a project is created on CurseForge; until then the upload job skips that pack and says so. gameVersions names the CurseForge game versions each flavor's files are tagged with (typeId narrows a name that exists for several game types). A flavor's core archive uploads only when its build has data.",
+  "$comment": "CurseForge projects for the MarketSyncData core addon and every data pack. A null curseforgeProjectId means the project does not exist yet; the upload job skips that pack and says so. gameVersions names the CurseForge game versions each flavor is tagged with (typeId narrows a name that exists for several game types).",
   "game": "wow",
   "gameVersions": {
     "forever": {
@@ -94,6 +94,492 @@
       "curseforgeProjectId": 1832316
     },
     {
+      "pack": "MarketSyncData_Classic_angerforge",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Angerforge",
+      "curseforgeProjectId": 1848214
+    },
+    {
+      "pack": "MarketSyncData_Classic_arugal-au",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Arugal AU",
+      "curseforgeProjectId": 1848217
+    },
+    {
+      "pack": "MarketSyncData_Classic_ashkandi",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Ashkandi",
+      "curseforgeProjectId": 1848219
+    },
+    {
+      "pack": "MarketSyncData_Classic_atiesh",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Atiesh",
+      "curseforgeProjectId": 1848220
+    },
+    {
+      "pack": "MarketSyncData_Classic_azuresong",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Azuresong",
+      "curseforgeProjectId": 1848221
+    },
+    {
+      "pack": "MarketSyncData_Classic_benediction",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Benediction",
+      "curseforgeProjectId": 1848222
+    },
+    {
+      "pack": "MarketSyncData_Classic_bloodsail-buccaneers",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Bloodsail Buccaneers",
+      "curseforgeProjectId": 1848223
+    },
+    {
+      "pack": "MarketSyncData_Classic_earthfury",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Earthfury",
+      "curseforgeProjectId": 1848225
+    },
+    {
+      "pack": "MarketSyncData_Classic_eranikus",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Eranikus",
+      "curseforgeProjectId": 1848227
+    },
+    {
+      "pack": "MarketSyncData_Classic_faerlina",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Faerlina",
+      "curseforgeProjectId": 1848233
+    },
+    {
+      "pack": "MarketSyncData_Classic_grobbulus",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Grobbulus",
+      "curseforgeProjectId": 1848240
+    },
+    {
+      "pack": "MarketSyncData_Classic_maladath",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Maladath",
+      "curseforgeProjectId": 1848246
+    },
+    {
+      "pack": "MarketSyncData_Classic_mankrik",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Mankrik",
+      "curseforgeProjectId": 1848247
+    },
+    {
+      "pack": "MarketSyncData_Classic_myzrael",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Myzrael",
+      "curseforgeProjectId": 1848248
+    },
+    {
+      "pack": "MarketSyncData_Classic_old-blanchy",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Old Blanchy",
+      "curseforgeProjectId": 1848249
+    },
+    {
+      "pack": "MarketSyncData_Classic_pagle",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Pagle",
+      "curseforgeProjectId": 1848250
+    },
+    {
+      "pack": "MarketSyncData_Classic_remulos-au",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Remulos AU",
+      "curseforgeProjectId": 1848251
+    },
+    {
+      "pack": "MarketSyncData_Classic_skyfury",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Skyfury",
+      "curseforgeProjectId": 1848252
+    },
+    {
+      "pack": "MarketSyncData_Classic_sulfuras",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Sulfuras",
+      "curseforgeProjectId": 1848253
+    },
+    {
+      "pack": "MarketSyncData_Classic_westfall",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Westfall",
+      "curseforgeProjectId": 1848254
+    },
+    {
+      "pack": "MarketSyncData_Classic_whitemane",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Whitemane",
+      "curseforgeProjectId": 1848255
+    },
+    {
+      "pack": "MarketSyncData_Classic_windseeker",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Windseeker",
+      "curseforgeProjectId": 1848256
+    },
+    {
+      "pack": "MarketSyncData_Classic_yojamba-au",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Yojamba AU",
+      "curseforgeProjectId": 1848257
+    },
+    {
+      "pack": "MarketSyncData_Retail_us",
+      "flavor": "retail",
+      "displayName": "MarketSync Data: Retail US Commodities",
+      "curseforgeProjectId": 1848259
+    },
+    {
+      "pack": "MarketSyncData_Forever_eu_normal_Alliance",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever EU Normal (Alliance)",
+      "curseforgeProjectId": 1848260
+    },
+    {
+      "pack": "MarketSyncData_Forever_eu_normal_Horde",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever EU Normal (Horde)",
+      "curseforgeProjectId": 1848261
+    },
+    {
+      "pack": "MarketSyncData_Forever_eu_pvp_Alliance",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever EU PvP (Alliance)",
+      "curseforgeProjectId": 1848262
+    },
+    {
+      "pack": "MarketSyncData_Forever_eu_pvp_Horde",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever EU PvP (Horde)",
+      "curseforgeProjectId": 1848263
+    },
+    {
+      "pack": "MarketSyncData_Forever_eu_roleplay_Alliance",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever EU Roleplay (Alliance)",
+      "curseforgeProjectId": 1848264
+    },
+    {
+      "pack": "MarketSyncData_Forever_eu_roleplay_Horde",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever EU Roleplay (Horde)",
+      "curseforgeProjectId": 1848265
+    },
+    {
+      "pack": "MarketSyncData_Forever_eu_roleplaypvp_Alliance",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever EU RP-PvP (Alliance)",
+      "curseforgeProjectId": 1848266
+    },
+    {
+      "pack": "MarketSyncData_Forever_eu_roleplaypvp_Horde",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever EU RP-PvP (Horde)",
+      "curseforgeProjectId": 1848268
+    },
+    {
+      "pack": "MarketSyncData_Retail_eu",
+      "flavor": "retail",
+      "displayName": "MarketSync Data: Retail EU Commodities",
+      "curseforgeProjectId": 1848269
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_amnennar",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Amnennar (EU)",
+      "curseforgeProjectId": 1848270
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_ashbringer",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Ashbringer (EU)",
+      "curseforgeProjectId": 1848271
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_auberdine",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Auberdine (EU)",
+      "curseforgeProjectId": 1848272
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_chromie",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Chromie (EU)",
+      "curseforgeProjectId": 1848273
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_earthshaker",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Earthshaker (EU)",
+      "curseforgeProjectId": 1848274
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_everlook",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Everlook (EU)",
+      "curseforgeProjectId": 1848275
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_firemaw",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Firemaw (EU)",
+      "curseforgeProjectId": 1848276
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_flamegor",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Flamegor (EU)",
+      "curseforgeProjectId": 1848277
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_garalon",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Garalon (EU)",
+      "curseforgeProjectId": 1848278
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_gehennas",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Gehennas (EU)",
+      "curseforgeProjectId": 1848279
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_giantstalker",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Giantstalker (EU)",
+      "curseforgeProjectId": 1848280
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_golemagg",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Golemagg (EU)",
+      "curseforgeProjectId": 1848281
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_hydraxian-waterlords",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Hydraxian Waterlords (EU)",
+      "curseforgeProjectId": 1848283
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_jindo",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Jindo (EU)",
+      "curseforgeProjectId": 1848284
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_lakeshire",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Lakeshire (EU)",
+      "curseforgeProjectId": 1848285
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_mandokir",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Mandokir (EU)",
+      "curseforgeProjectId": 1848286
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_mograine",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Mograine (EU)",
+      "curseforgeProjectId": 1848287
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_nethergarde-keep",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Nethergarde Keep (EU)",
+      "curseforgeProjectId": 1848288
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_patchwerk",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Patchwerk (EU)",
+      "curseforgeProjectId": 1848289
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_pyrewood-village",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Pyrewood Village (EU)",
+      "curseforgeProjectId": 1848292
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_razorfen",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Razorfen (EU)",
+      "curseforgeProjectId": 1848293
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_sulfuron",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Sulfuron (EU)",
+      "curseforgeProjectId": 1848294
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_thekal",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Thekal (EU)",
+      "curseforgeProjectId": 1848295
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_transcendence",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Transcendence (EU)",
+      "curseforgeProjectId": 1848296
+    },
+    {
+      "pack": "MarketSyncData_Classic_eu_venoxis",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Venoxis (EU)",
+      "curseforgeProjectId": 1848298
+    },
+    {
+      "pack": "MarketSyncData_Forever_kr_normal_Alliance",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever KR Normal (Alliance)",
+      "curseforgeProjectId": 1848299
+    },
+    {
+      "pack": "MarketSyncData_Forever_kr_normal_Horde",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever KR Normal (Horde)",
+      "curseforgeProjectId": 1848300
+    },
+    {
+      "pack": "MarketSyncData_Forever_kr_pvp_Alliance",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever KR PvP (Alliance)",
+      "curseforgeProjectId": 1848301
+    },
+    {
+      "pack": "MarketSyncData_Forever_kr_pvp_Horde",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever KR PvP (Horde)",
+      "curseforgeProjectId": 1848302
+    },
+    {
+      "pack": "MarketSyncData_Retail_kr",
+      "flavor": "retail",
+      "displayName": "MarketSync Data: Retail KR Commodities",
+      "curseforgeProjectId": 1848303
+    },
+    {
+      "pack": "MarketSyncData_Classic_kr_frostmourne",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Frostmourne (KR)",
+      "curseforgeProjectId": 1848304
+    },
+    {
+      "pack": "MarketSyncData_Classic_kr_iceblood",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Iceblood (KR)",
+      "curseforgeProjectId": 1848306
+    },
+    {
+      "pack": "MarketSyncData_Classic_kr_lokholar",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Lokholar (KR)",
+      "curseforgeProjectId": 1848307
+    },
+    {
+      "pack": "MarketSyncData_Classic_kr_ragnaros",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Ragnaros (KR)",
+      "curseforgeProjectId": 1848308
+    },
+    {
+      "pack": "MarketSyncData_Classic_kr_shimmering-flats",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Shimmering Flats (KR)",
+      "curseforgeProjectId": 1848310
+    },
+    {
+      "pack": "MarketSyncData_Forever_tw_normal_Alliance",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever TW Normal (Alliance)",
+      "curseforgeProjectId": 1848312
+    },
+    {
+      "pack": "MarketSyncData_Forever_tw_normal_Horde",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever TW Normal (Horde)",
+      "curseforgeProjectId": 1848314
+    },
+    {
+      "pack": "MarketSyncData_Forever_tw_pvp_Alliance",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever TW PvP (Alliance)",
+      "curseforgeProjectId": 1848315
+    },
+    {
+      "pack": "MarketSyncData_Forever_tw_pvp_Horde",
+      "flavor": "forever",
+      "displayName": "MarketSync Data: Forever TW PvP (Horde)",
+      "curseforgeProjectId": 1848316
+    },
+    {
+      "pack": "MarketSyncData_Retail_tw",
+      "flavor": "retail",
+      "displayName": "MarketSync Data: Retail TW Commodities",
+      "curseforgeProjectId": 1848317
+    },
+    {
+      "pack": "MarketSyncData_Classic_tw_arathi-basin",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Arathi Basin (TW)",
+      "curseforgeProjectId": 1848318
+    },
+    {
+      "pack": "MarketSyncData_Classic_tw_golemagg",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Golemagg (TW)",
+      "curseforgeProjectId": 1848319
+    },
+    {
+      "pack": "MarketSyncData_Classic_tw_ivus",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Ivus (TW)",
+      "curseforgeProjectId": 1848320
+    },
+    {
+      "pack": "MarketSyncData_Classic_tw_maraudon",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Maraudon (TW)",
+      "curseforgeProjectId": 1848321
+    },
+    {
+      "pack": "MarketSyncData_Classic_tw_murloc",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Murloc (TW)",
+      "curseforgeProjectId": 1848322
+    },
+    {
+      "pack": "MarketSyncData_Classic_tw_windseeker",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Windseeker (TW)",
+      "curseforgeProjectId": 1848323
+    },
+    {
+      "pack": "MarketSyncData_Classic_tw_wushoolay",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Wushoolay (TW)",
+      "curseforgeProjectId": 1848324
+    },
+    {
+      "pack": "MarketSyncData_Classic_tw_zeliek",
+      "flavor": "classic",
+      "displayName": "MarketSync Data: Classic Zeliek (TW)",
+      "curseforgeProjectId": 1848325
+    },
+    {
       "pack": "MarketSyncData_Forever_hardcore_Alliance",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever Hardcore (Alliance)",
@@ -103,150 +589,6 @@
       "pack": "MarketSyncData_Forever_hardcore_Horde",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever Hardcore (Horde)",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_angerforge",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Angerforge",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_arugal-au",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Arugal (AU)",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_ashkandi",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Ashkandi",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_atiesh",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Atiesh",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_azuresong",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Azuresong",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_benediction",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Benediction",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_bloodsail-buccaneers",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Bloodsail Buccaneers",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_earthfury",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Earthfury",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_eranikus",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Eranikus",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_faerlina",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Faerlina",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_grobbulus",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Grobbulus",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_maladath",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Maladath",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_mankrik",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Mankrik",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_myzrael",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Myzrael",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_old-blanchy",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Old Blanchy",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_pagle",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Pagle",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_remulos-au",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Remulos (AU)",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_skyfury",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Skyfury",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_sulfuras",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Sulfuras",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_westfall",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Westfall",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_whitemane",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Whitemane",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_windseeker",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Windseeker",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Classic_yojamba-au",
-      "flavor": "classic",
-      "displayName": "MarketSync Data: Classic Yojamba (AU)",
-      "curseforgeProjectId": null
-    },
-    {
-      "pack": "MarketSyncData_Retail_us",
-      "flavor": "retail",
-      "displayName": "MarketSync Data: Retail US Commodities",
       "curseforgeProjectId": null
     }
   ]

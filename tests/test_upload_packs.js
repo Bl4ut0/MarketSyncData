@@ -16,12 +16,17 @@ test('every pack name is unique and every flavor has game versions', () => {
   for (const flavor of Object.keys(manifest.core.archives)) assert.ok(manifest.gameVersions[flavor], flavor);
 });
 
-test('the existing Forever projects keep their IDs; new projects wait for one', () => {
+test('every pack has its CurseForge project, except Hardcore which waits for launch', () => {
   const ids = Object.fromEntries(manifest.projects.map((p) => [p.pack, p.curseforgeProjectId]));
-  assert.strictEqual(ids.MarketSyncData_Forever_pvp_Horde, 1832307);
-  assert.strictEqual(ids.MarketSyncData_Forever_hardcore_Horde, null);
-  assert.strictEqual(ids['MarketSyncData_Classic_old-blanchy'], null);
-  assert.strictEqual(ids.MarketSyncData_Retail_us, null);
+  assert.strictEqual(ids.MarketSyncData_Forever_pvp_Horde, 1832307, 'existing Forever project kept');
+  assert.strictEqual(ids['MarketSyncData_Classic_old-blanchy'], 1848249);
+  assert.strictEqual(ids.MarketSyncData_Retail_us, 1848259);
+  assert.strictEqual(ids.MarketSyncData_Classic_eu_garalon, 1848278, 'EU connected-realm group uses its first realm');
+  assert.strictEqual(ids.MarketSyncData_Forever_kr_pvp_Horde, 1848302);
+  assert.strictEqual(ids.MarketSyncData_Retail_tw, 1848317);
+  assert.strictEqual(ids.MarketSyncData_Forever_hardcore_Horde, null, 'Hardcore waits for launch');
+  assert.strictEqual(manifest.projects.filter((p) => p.curseforgeProjectId).length, manifest.projects.length - 2);
+  assert.strictEqual(new Set(Object.values(ids).filter(Boolean)).size, Object.values(ids).filter(Boolean).length, 'no project ID is used twice');
   assert.strictEqual(manifest.core.curseforgeProjectId, 1824426);
 });
 
@@ -51,7 +56,8 @@ test('the plan uploads what exists and says why everything else is skipped', () 
   assert.strictEqual(plan['MarketSyncData (Retail)'].skip, 'no data in this build');
   assert.strictEqual(plan.MarketSyncData_Forever_pvp_Horde.skip, null);
   assert.strictEqual(plan.MarketSyncData_Forever_pvp_Alliance.skip, 'no archive for this date');
-  assert.match(plan.MarketSyncData_Classic_pagle.skip, /no CurseForge project ID/);
+  assert.strictEqual(plan.MarketSyncData_Classic_pagle.skip, null, 'Pagle has a project and an archive');
+  assert.match(plan.MarketSyncData_Forever_hardcore_Horde.skip, /no CurseForge project ID/, 'Hardcore is skipped until its project exists');
   fs.rmSync(dist, { recursive: true, force: true });
 });
 
