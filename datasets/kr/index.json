@@ -1,0 +1,35 @@
+{
+  "blocks": [
+    {
+      "flavor": "forever",
+      "date": "2026-12-03",
+      "hour": "04",
+      "path": "datasets/kr/forever/2026-12-03/04-00.json",
+      "items": 35930,
+      "volume": 2344896,
+      "timestamp": 1796270958,
+      "simulated": false
+    },
+    {
+      "flavor": "classic",
+      "date": "2026-12-03",
+      "hour": "04",
+      "path": "datasets/kr/classic/2026-12-03/04-00.json",
+      "items": 110,
+      "volume": 283,
+      "timestamp": 1796270958,
+      "simulated": false
+    },
+    {
+      "flavor": "retail",
+      "date": "2026-12-03",
+      "hour": "04",
+      "path": "datasets/kr/retail/2026-12-03/04-00.json",
+      "items": 4204,
+      "volume": 5005954,
+      "timestamp": 1796270958,
+      "simulated": false
+    }
+  ],
+  "lastUpdated": "2026-12-03T04:09:18.705Z"
+}

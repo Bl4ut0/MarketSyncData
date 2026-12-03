@@ -1,0 +1,35 @@
+{
+  "blocks": [
+    {
+      "flavor": "forever",
+      "date": "2026-12-03",
+      "hour": "04",
+      "path": "datasets/eu/forever/2026-12-03/04-00.json",
+      "items": 184936,
+      "volume": 56981438,
+      "timestamp": 1796270789,
+      "simulated": false
+    },
+    {
+      "flavor": "classic",
+      "date": "2026-12-03",
+      "hour": "04",
+      "path": "datasets/eu/classic/2026-12-03/04-00.json",
+      "items": 4734,
+      "volume": 10563,
+      "timestamp": 1796270789,
+      "simulated": false
+    },
+    {
+      "flavor": "retail",
+      "date": "2026-12-03",
+      "hour": "04",
+      "path": "datasets/eu/retail/2026-12-03/04-00.json",
+      "items": 10308,
+      "volume": 46117110,
+      "timestamp": 1796270789,
+      "simulated": false
+    }
+  ],
+  "lastUpdated": "2026-12-03T04:06:29.240Z"
+}
