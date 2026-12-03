@@ -20,7 +20,16 @@
   "retail": {
     "unit": "region",
     "regions": [
-      { "region": "us", "live": true }
+      { "region": "us", "live": true },
+      { "region": "eu", "live": false, "note": "Harvested hourly; pack not built yet. See docs/REGION_PACKS.md." },
+      { "region": "kr", "live": false, "note": "Harvested hourly; pack not built yet. See docs/REGION_PACKS.md." },
+      { "region": "tw", "live": false, "note": "Harvested hourly; pack not built yet. See docs/REGION_PACKS.md." }
     ]
+  },
+  "otherRegions": {
+    "$comment": "Forever and Classic markets outside the US. Harvested hourly into datasets/<region>/ (scripts/regions.json). Packs are not built yet; the list is docs/REGION_PACKS.md, generated from scripts/region-index.json.",
+    "eu": { "live": false },
+    "kr": { "live": false },
+    "tw": { "live": false }
   }
 }

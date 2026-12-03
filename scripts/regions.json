@@ -1,0 +1,9 @@
+{
+  "$comment": "Regions the hourly harvester scans. Each region writes to its own datasets folder so US paths stay unchanged. Turn a flavor off for a region by removing it from flavors. Anniversary and Classic Era have no Blizzard auction API in any region, so only US lists them (they are skipped unless HARVEST_PLAYER_DATA_FLAVORS=1). China uses a separate API gateway and credentials and is not included.",
+  "regions": {
+    "us": { "name": "Americas & Oceania", "datasets": "datasets", "flavors": ["forever", "anniversary", "classicEra", "classic", "retail"] },
+    "eu": { "name": "Europe", "datasets": "datasets/eu", "flavors": ["forever", "classic", "retail"] },
+    "kr": { "name": "Korea", "datasets": "datasets/kr", "flavors": ["forever", "classic", "retail"] },
+    "tw": { "name": "Taiwan", "datasets": "datasets/tw", "flavors": ["forever", "classic", "retail"] }
+  }
+}
