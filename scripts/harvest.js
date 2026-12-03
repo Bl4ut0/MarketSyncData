@@ -244,8 +244,10 @@ async function harvestForever(client, unixNow) {
     const knownHouses = REGION === 'us' ? FOREVER_RULESET_HOUSES[id] : undefined;
     const houses = knownHouses ? Object.entries(knownHouses) :
       (await client.wowForever.auctionHouses(id)).auctions.map((house) => [resolveHouseName(house), auctionId(house, "auctions")]);
+    console.log("  [Forever] " + ruleset + ": " + houses.length + " house entries");
 
     for (const [house, houseId] of houses) {
+      console.log("  [Forever] " + ruleset + " house id " + houseId + " named " + JSON.stringify(house));
       if (!houseId) continue;
       const [auctions, commodities] = await Promise.all([
         readAuctions("[Forever] " + ruleset + "/" + houseId + " auctions", () => client.wowForever.auctionHouse(id, houseId), true),
