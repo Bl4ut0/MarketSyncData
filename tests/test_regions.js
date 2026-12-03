@@ -129,6 +129,19 @@ test('every region Forever ruleset in the index is a known key', () => {
   }
 });
 
+test('each Forever ruleset has its own three houses, the same in every region', () => {
+  const { FOREVER_RULESET_HOUSES } = regions;
+  const seen = new Set();
+  for (const [id, houses] of Object.entries(FOREVER_RULESET_HOUSES)) {
+    assert.deepStrictEqual(Object.keys(houses).sort(), ['Alliance', 'Horde', 'Neutral'], `ruleset ${id}`);
+    for (const house of Object.values(houses)) {
+      assert.ok(!seen.has(house), `house ${house} is shared between rulesets`);
+      seen.add(house);
+    }
+  }
+  assert.strictEqual(FOREVER_RULESET_HOUSES[2].Alliance, 111, 'Normal Alliance is house 111');
+});
+
 test('docs/REGION_PACKS.md is current with the index', () => {
   const { renderDoc } = require('../scripts/region-packs');
   const index = JSON.parse(fs.readFileSync(path.join(__dirname, '../scripts/region-index.json'), 'utf8'));

@@ -12,6 +12,18 @@
     {
       "path": "datasets/forever/2026-11-22/16-00.json",
       "reason": "Roleplay PvP auctions were written to all four rulesets (identical item lists and prices)."
+    },
+    {
+      "path": "datasets/eu/forever/2026-12-03/04-00.json",
+      "reason": "Forever houses merged across rulesets (every ruleset loaded all 15 houses), and for KR/TW the Normal ruleset keyed as an empty name. Kept in datasets/ for the record; regional builds must skip it."
+    },
+    {
+      "path": "datasets/kr/forever/2026-12-03/04-00.json",
+      "reason": "Forever houses merged across rulesets (every ruleset loaded all 15 houses), and for KR/TW the Normal ruleset keyed as an empty name. Kept in datasets/ for the record; regional builds must skip it."
+    },
+    {
+      "path": "datasets/tw/forever/2026-12-03/04-00.json",
+      "reason": "Forever houses merged across rulesets (every ruleset loaded all 15 houses), and for KR/TW the Normal ruleset keyed as an empty name. Kept in datasets/ for the record; regional builds must skip it."
     }
   ]
 }

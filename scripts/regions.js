@@ -53,9 +53,17 @@ function harvestsFromApi(flavor) {
 // region's own language (Korean and Chinese names have no Latin letters), so the name
 // cannot be the key outside the US. These IDs match the US harvester's house table.
 const FOREVER_RULESET_NAMES = { 1: 'pvp', 2: 'normal', 3: 'roleplay', 15: 'roleplaypvp' };
+// Auction houses per Forever ruleset ID. The IDs are the same in every region.
+const FOREVER_RULESET_HOUSES = {
+  1: { Alliance: 110, Horde: 113, Neutral: 116 },  // PvP
+  2: { Alliance: 111, Horde: 114, Neutral: 117 },  // Normal
+  3: { Alliance: 119, Horde: 120, Neutral: 121 },  // Roleplay
+  15: { Alliance: 123, Horde: 124, Neutral: 125 }, // Roleplay PvP
+};
+
 function foreverRulesetKey(id, name) {
   if (FOREVER_RULESET_NAMES[id]) return FOREVER_RULESET_NAMES[id];
   return String(name ?? '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'ruleset' + id;
 }
 
-module.exports = { CONFIG, regionIds, regionConfig, datasetPrefix, datasetsDir, regionFlavors, slugify, harvestsFromApi, foreverRulesetKey };
+module.exports = { CONFIG, regionIds, regionConfig, datasetPrefix, datasetsDir, regionFlavors, slugify, harvestsFromApi, foreverRulesetKey, FOREVER_RULESET_HOUSES };
