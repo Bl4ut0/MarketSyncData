@@ -11,6 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const regions = require('./regions');
 
 const DATASETS_DIR = process.env.DATASETS_DIR || path.join(__dirname, '../datasets');
 const ADDON_DIR = path.join(__dirname, '../MarketSyncData');
@@ -52,50 +53,72 @@ const MARKETS = JSON.parse(fs.readFileSync(path.join(__dirname, 'pack-markets.js
 const LIVE_FOREVER_RULESETS = new Set(MARKETS.forever.markets.filter(m => m.live).map(m => m.ruleset));
 function IsBuildablePartition(flavor, partitionKey) {
   if (flavor !== 'forever') return true;
-  return LIVE_FOREVER_RULESETS.has(partitionKey.split('@')[0]);
+  // Non-US keys carry a region prefix (eu_pvp@Alliance); the ruleset is what follows it.
+  return LIVE_FOREVER_RULESETS.has(partitionKey.replace(/^[a-z]{2}_/, '').split('@')[0]);
 }
 
 // Captures known to be wrong (scripts/excluded-blocks.json). They stay in datasets/ but are
 // never merged into a pack.
 const EXCLUDED_BLOCKS = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, 'excluded-blocks.json'), 'utf8'))
   .blocks.map(b => b.path));
-function IsExcludedBlock(flavor, date, file) {
-  return EXCLUDED_BLOCKS.has(`datasets/${flavor}/${date}/${file}`);
+function IsExcludedBlock(flavor, date, file, region = 'us') {
+  return EXCLUDED_BLOCKS.has(`${regions.datasetPrefix(region)}/${flavor}/${date}/${file}`);
 }
-
-// Region of the datasets being compiled. Pack names for other regions carry it.
-const PACK_REGION = (process.env.BLIZZARD_REGION || 'us').toLowerCase();
 
 // Lowercase letters and digits only, the form the loader compares realm names in.
 const realmAlias = (name) => String(name).toLowerCase().replace(/[^a-z0-9]/g, '');
 
+// US partition keys and pack names are unprefixed (as they always were). Every other region is
+// prefixed, so the same realm or ruleset in two regions never shares a key: eu_garalon@CrossFaction,
+// eu_pvp@Alliance, eu_region@Commodities. Packs follow the same rule (MarketSyncData_Classic_eu_garalon).
+function prefixFor(region) { return region === 'us' ? '' : `${region}_`; }
+function regionOfKey(key) { const m = /^([a-z]{2})_/.exec(key); return m ? m[1] : 'us'; }
+
 // Which LoadOnDemand pack holds which partitions. Forever: one pack per live ruleset and
 // faction, each with its ruleset's Neutral data. Classic: one pack per connected realm.
-// Retail: one pack for the region's commodities. Other flavors are not split.
-function PlanPacks(flavor, partitionKeys) {
+// Retail: one pack per region's commodities. Every region's packs go into the same core addon.
+// Outside the US a connected-realm pack is named by the group's first realm alphabetically
+// (eu_garalon, not the API's primary realm), so the name stays the same whichever realm the API
+// lists first. US packs keep their established names.
+function PackSlugFor(region, slug, connectedRealmsByRegion) {
+  if (region === 'us') return slug;
+  const groups = Object.values((connectedRealmsByRegion || {})[region] || {});
+  const group = groups.find(g => g.primarySlug === slug || (g.slugs || []).includes(slug));
+  return group && group.slugs && group.slugs.length ? [...group.slugs].sort()[0] : slug;
+}
+
+function PlanPacks(flavor, partitionKeys, connectedRealmsByRegion = {}) {
   const have = new Set(partitionKeys);
   const packs = [];
   if (flavor === 'forever') {
-    for (const market of MARKETS.forever.markets.filter(m => m.live)) {
-      for (const faction of MARKETS.forever.factions) {
-        const own = `${market.ruleset}@${faction}`;
-        if (!have.has(own)) continue;
-        packs.push({ name: `MarketSyncData_Forever_${market.ruleset}_${faction}`, own,
-          partitions: [own, `${market.ruleset}@Neutral`].filter(k => have.has(k)),
-          notes: `the ${market.ruleset} ${faction} market (includes Neutral auction data)` });
+    for (const region of regions.regionIds()) {
+      const pre = prefixFor(region);
+      const tag = prefixFor(region);
+      for (const market of MARKETS.forever.markets.filter(m => m.live)) {
+        for (const faction of MARKETS.forever.factions) {
+          const own = `${pre}${market.ruleset}@${faction}`;
+          if (!have.has(own)) continue;
+          packs.push({ region, name: `MarketSyncData_Forever_${tag}${market.ruleset}_${faction}`, own,
+            partitions: [own, `${pre}${market.ruleset}@Neutral`].filter(k => have.has(k)),
+            notes: `the ${regions.regionConfig(region).name} ${market.ruleset} ${faction} market (includes Neutral auction data)` });
+        }
       }
     }
   } else if (flavor === 'classic' && MARKETS.classic.live) {
-    const regionPart = PACK_REGION === 'us' ? '' : `${PACK_REGION}_`;
     for (const key of [...have].filter(k => k.endsWith('@CrossFaction')).sort()) {
-      const slug = key.split('@')[0];
-      packs.push({ name: `MarketSyncData_Classic_${regionPart}${slug}`, own: key, partitions: [key],
+      const region = regionOfKey(key);
+      const slug = key.slice(prefixFor(region).length).split('@')[0];
+      const packSlug = PackSlugFor(region, slug, connectedRealmsByRegion);
+      packs.push({ region, name: `MarketSyncData_Classic_${prefixFor(region)}${packSlug}`, own: key, partitions: [key],
         notes: `the ${slug} connected realm (both factions)` });
     }
-  } else if (flavor === 'retail' && have.has('region@Commodities')
-    && (MARKETS.retail.regions.find(r => r.region === PACK_REGION) || {}).live) {
-    packs.push({ name: `MarketSyncData_Retail_${PACK_REGION}`, own: 'region@Commodities', partitions: ['region@Commodities'],
-      notes: `the ${PACK_REGION.toUpperCase()} region-wide commodities market` });
+  } else if (flavor === 'retail') {
+    for (const key of [...have].filter(k => k.endsWith('region@Commodities')).sort()) {
+      const region = regionOfKey(key);
+      if (!(MARKETS.retail.regions.find(r => r.region === region) || {}).live) continue;
+      packs.push({ region, name: `MarketSyncData_Retail_${region}`, own: key, partitions: [key],
+        notes: `the ${region.toUpperCase()} region-wide commodities market` });
+    }
   }
   return packs;
 }
@@ -103,33 +126,33 @@ function PlanPacks(flavor, partitionKeys) {
 // Index.lua for the core loader: market key -> pack addon, and every realm name that shares a
 // Classic auction house -> that house's partition. Realm names are compared as letters and
 // digits only, so "Old Blanchy", "OldBlanchy" and "old-blanchy" all match, and the Oceanic
-// realms match with or without their "(AU)" suffix.
-function BuildIndexLua(flavor, packs, connectedRealms) {
+// realms match with or without their "(AU)" suffix. Keys carry the region prefix, so one core
+// serves every region and the loader picks the client's region.
+function BuildIndexLua(flavor, packs, connectedRealmsByRegion = {}) {
   const index = {};
   const realms = {};
-  const groups = Object.values(connectedRealms || {});
   for (const pack of packs) {
     const entry = { addon: pack.name, partition: pack.own };
     index[pack.own] = entry;
-    if (flavor === 'retail') index[`${PACK_REGION}@Commodities`] = entry;
     if (flavor !== 'classic') continue;
-    const slug = pack.own.split('@')[0];
+    const pre = prefixFor(pack.region);
+    const slug = pack.own.slice(pre.length).split('@')[0];
+    const groups = Object.values(connectedRealmsByRegion[pack.region] || {});
     const group = groups.find(g => g.primarySlug === slug || (g.slugs || []).includes(slug));
     for (const realm of new Set([slug, ...((group && group.slugs) || [])])) {
       const aliases = [realmAlias(realm)];
       if (/-au$/.test(realm)) aliases.push(realmAlias(realm.slice(0, -3)));
       for (const alias of aliases) {
-        if (!alias || (realms[alias] && realms[alias] !== pack.own)) continue;
-        realms[alias] = pack.own;
-        index[`${alias}@CrossFaction`] = entry;
-        if (PACK_REGION) index[`${PACK_REGION}_${alias}@CrossFaction`] = entry;
+        const key = `${pre}${alias}`;
+        if (!alias || (realms[key] && realms[key] !== pack.own)) continue;
+        realms[key] = pack.own;
+        index[`${key}@CrossFaction`] = entry;
       }
     }
   }
   const q = (v) => JSON.stringify(v);
   let lua = `-- Generated by scripts/compile.js. Maps each market to the LoadOnDemand pack that holds it.\n`;
   lua += `MarketSyncData = MarketSyncData or {}\n`;
-  lua += `MarketSyncData.region = ${q(PACK_REGION)}\n`;
   lua += `MarketSyncData.Index = {\n`;
   for (const key of Object.keys(index).sort()) {
     lua += `  [${q(key)}] = { addon = ${q(index[key].addon)}, partition = ${q(index[key].partition)} },\n`;
@@ -199,8 +222,18 @@ function tieredHistory(days, todayIdx) {
   return entries;
 }
 
+// Every region that has data for this flavor. US reads DATASETS_DIR; others read <DATASETS_DIR>/<region>.
+function regionSources(flavor) {
+  return regions.regionIds()
+    .filter(r => r === 'us' || regions.regionFlavors(r).includes(flavor))
+    .map(region => ({
+      region,
+      flavorDir: path.join(region === 'us' ? DATASETS_DIR : path.join(DATASETS_DIR, region), flavor),
+      prefix: prefixFor(region),
+    }));
+}
+
 function compileFlavor(flavor, now = new Date()) {
-  const flavorDir = path.join(DATASETS_DIR, flavor);
   const cutoffDate = new Date(now.getTime() - RETENTION_DAYS * 86400 * 1000).toISOString().slice(0, 10);
   const dateStr = now.toISOString().slice(0, 10);
   const versionTag = dateStr.replace(/-/g, '.');
@@ -210,8 +243,10 @@ function compileFlavor(flavor, now = new Date()) {
   const mergedPartitions = {};
   let blocksMerged = 0;
   let blocksExcluded = 0;
-  let latestRealms = null;
+  const latestRealmsByRegion = {};
 
+  for (const { region, flavorDir, prefix } of regionSources(flavor)) {
+  let latestRealms = latestRealmsByRegion[region] || null;
   if (fs.existsSync(flavorDir)) {
     const dateDirs = fs.readdirSync(flavorDir)
       .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= cutoffDate)
@@ -222,7 +257,7 @@ function compileFlavor(flavor, now = new Date()) {
       const blockFiles = fs.readdirSync(fullDateDir).filter(f => f.endsWith('.json')).sort();
 
       for (const file of blockFiles) {
-        if (IsExcludedBlock(flavor, dDir, file)) {
+        if (IsExcludedBlock(flavor, dDir, file, region)) {
           blocksExcluded++;
           continue;
         }
@@ -236,7 +271,7 @@ function compileFlavor(flavor, now = new Date()) {
 
           for (const [rulesetKey, factions] of Object.entries(block.rulesets)) {
             for (const [factionName, items] of Object.entries(factions)) {
-              const partitionKey = `${rulesetKey}@${factionName}`;
+              const partitionKey = `${prefix}${rulesetKey}@${factionName}`;
               if (!mergedPartitions[partitionKey]) mergedPartitions[partitionKey] = {};
               const partition = mergedPartitions[partitionKey];
 
@@ -269,6 +304,9 @@ function compileFlavor(flavor, now = new Date()) {
         }
       }
     }
+  }
+
+  latestRealmsByRegion[region] = latestRealms;
   }
 
   // Generate Lua table
@@ -330,7 +368,7 @@ function compileFlavor(flavor, now = new Date()) {
   // Forever, Classic and Retail are split into LoadOnDemand packs (see PlanPacks). The core
   // addon then holds only the loader and Index.lua, and the character's own pack is loaded
   // on demand. Anniversary and Classic Era keep the single MarketSyncData.lua.
-  const packs = PlanPacks(flavor, Object.keys(partitionLua));
+  const packs = PlanPacks(flavor, Object.keys(partitionLua), Object.fromEntries(Object.entries(latestRealmsByRegion).map(([r, v]) => [r, v && v.map])));
   const splitPacks = flavor === 'forever' || flavor === 'classic' || flavor === 'retail';
   const tocContent = [
     `## Interface: ${cfg.interfaces}`,
@@ -359,7 +397,7 @@ function compileFlavor(flavor, now = new Date()) {
   if (splitPacks) {
     // Flavor is set before Core.lua runs, so the loader knows to load a pack before any pack is loaded.
     fs.writeFileSync(path.join(buildAddonDir, 'Flavor.lua'), `MarketSyncData = MarketSyncData or {}\nMarketSyncData.flavor = "${flavor}"\n`, 'utf8');
-    fs.writeFileSync(path.join(buildAddonDir, 'Index.lua'), BuildIndexLua(flavor, packs, latestRealms && latestRealms.map).lua, 'utf8');
+    fs.writeFileSync(path.join(buildAddonDir, 'Index.lua'), BuildIndexLua(flavor, packs, Object.fromEntries(Object.entries(latestRealmsByRegion).map(([r, v]) => [r, v && v.map]))).lua, 'utf8');
     fs.rmSync(path.join(buildAddonDir, 'MarketSyncData.lua'), { force: true });
     fs.mkdirSync(packsDir, { recursive: true });
     if (flavor === 'forever') {

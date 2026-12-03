@@ -49,6 +49,16 @@ function MSD.NormalizeRealm(name)
     return (string.lower(tostring(name or "")):gsub("[^%w]", ""))
 end
 
+-- Prefix on every partition key and pack for the client's region: "" for US (and Oceanic
+-- realms), or "eu_", "kr_", "tw_". One core addon serves every region; the build's Index maps
+-- the prefixed keys to their packs, so a player only ever loads a pack for their own region.
+function MSD.RegionPrefix()
+    local name = type(GetCurrentRegionName) == "function" and GetCurrentRegionName() or nil
+    name = string.lower(tostring(name or ""))
+    if name == "eu" or name == "kr" or name == "tw" then return name .. "_" end
+    return ""
+end
+
 -- Each Forever pack is its own LoadOnDemand addon named MarketSyncData_Forever_<ruleset>_<faction>.
 -- Loading one is one-way until /reload, so only the character's own pack is loaded by default.
 function MSD.PackAddonName(ruleset, faction)
@@ -96,7 +106,7 @@ function MSD.ResolveMarket()
     if MSD.flavor == "forever" and MarketSync and MarketSync.GetForeverAuctionRuleset then
         realm = MarketSync.GetForeverAuctionRuleset() or realm
     elseif MSD.flavor == "retail" then
-        return "region@Commodities", "region / Commodities"
+        return MSD.RegionPrefix() .. "region@Commodities", "region / Commodities"
     elseif MSD.flavor == "classic" then
         faction = "CrossFaction"
     end
@@ -104,13 +114,14 @@ function MSD.ResolveMarket()
         return nil, nil, nil, "The current auction market is unavailable"
     end
     local suffix = "@" .. faction
+    local pre = MSD.RegionPrefix()
     if MSD.flavor == "classic" then
         -- Connected realms share one auction house, stored under its first realm.
-        local partition = type(MSD.RealmPartitions) == "table" and MSD.RealmPartitions[MSD.NormalizeRealm(realm)]
+        local partition = type(MSD.RealmPartitions) == "table" and MSD.RealmPartitions[pre .. MSD.NormalizeRealm(realm)]
         if partition then return partition, realm .. " / CrossFaction" end
     end
     local slug = realm:lower():gsub("[%s']", "")
-    return realm .. suffix, realm .. " / " .. faction, slug .. suffix
+    return pre .. realm .. suffix, realm .. " / " .. faction, slug .. suffix
 end
 
 -- Loads this character's pack. MarketSync calls this before reading prices.

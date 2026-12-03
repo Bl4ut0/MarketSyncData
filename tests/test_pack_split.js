@@ -22,28 +22,32 @@ console.log('PASS the core addon is a loader with no data file');
 
 const packsDir = path.join(forever, 'packs');
 const packs = fs.readdirSync(packsDir).sort();
-const expected = [];
+// US packs are unprefixed; EU, KR and TW packs carry their region (MarketSyncData_Forever_eu_pvp_Horde).
+const FOREVER_PACK = /^MarketSyncData_Forever_(?:(eu|kr|tw)_)?(normal|pvp|roleplay|roleplaypvp)_(Alliance|Horde)$/;
+const usExpected = [];
 for (const ruleset of ['normal', 'pvp', 'roleplay', 'roleplaypvp']) {
-  for (const faction of ['Alliance', 'Horde']) expected.push(`MarketSyncData_Forever_${ruleset}_${faction}`);
+  for (const faction of ['Alliance', 'Horde']) usExpected.push(`MarketSyncData_Forever_${ruleset}_${faction}`);
 }
-assert.deepStrictEqual(packs, expected.sort(), 'one pack per live ruleset and faction, and no hardcore pack');
-console.log(`PASS ${packs.length} packs, one per live ruleset and faction, no hardcore`);
+assert.ok(packs.every(n => FOREVER_PACK.test(n)), 'every Forever pack is a live ruleset and faction, and no hardcore pack');
+assert.deepStrictEqual(packs.filter(n => !/_(eu|kr|tw)_/.test(n)), usExpected.sort(), 'the US packs are the eight live ruleset and faction packs');
+console.log(`PASS ${packs.length} Forever packs: the 8 US packs and the regional packs, no hardcore`);
 
 for (const name of packs) {
   const toc = fs.readFileSync(path.join(packsDir, name, `${name}.toc`), 'utf8');
   assert.ok(toc.includes('## LoadOnDemand: 1'), `${name} must be LoadOnDemand`);
   assert.ok(toc.includes('## Dependencies: MarketSyncData'), `${name} must depend on the core loader`);
   const lua = fs.readFileSync(path.join(packsDir, name, `${name}.lua`), 'utf8');
-  const [ruleset, faction] = name.replace('MarketSyncData_Forever_', '').split('_');
+  const [, region, ruleset, faction] = name.match(FOREVER_PACK);
+  const pre = region ? `${region}_` : '';
   const keys = [...lua.matchAll(/MarketSyncDataDB\["([^"]+)"\] = MarketSyncDataDB/g)].map(m => m[1]).sort();
-  assert.deepStrictEqual(keys, [`${ruleset}@${faction}`, `${ruleset}@Neutral`].sort(), `${name} holds only its market and its Neutral`);
+  assert.deepStrictEqual(keys, [`${pre}${ruleset}@${faction}`, `${pre}${ruleset}@Neutral`].sort(), `${name} holds only its market and its Neutral`);
 }
 console.log('PASS each pack holds only its own faction and its ruleset Neutral data');
 
 // The known-bad Nov 22 Forever captures are skipped (scripts/excluded-blocks.json).
 const summary = JSON.parse(fs.readFileSync(path.join(buildDir, 'compile-summary.json'), 'utf8'));
 const excluded = JSON.parse(fs.readFileSync(path.join(__dirname, '../scripts/excluded-blocks.json'), 'utf8')).blocks;
-const presentForever = excluded.filter(b => b.path.startsWith('datasets/forever/') && fs.existsSync(path.join(__dirname, '..', b.path)));
+const presentForever = excluded.filter(b => /^datasets(\/(eu|kr|tw))?\/forever\//.test(b.path) && fs.existsSync(path.join(__dirname, '..', b.path)));
 assert.strictEqual(summary.flavors.forever.blocksExcluded, presentForever.length, 'every excluded Forever capture is skipped');
 assert.ok(!summary.flavors.forever.partitions.some(p => /^[prn]@/.test(p)), 'the short p/r/n keys of the first capture are gone');
 console.log(`PASS ${presentForever.length} excluded Forever captures were skipped`);
@@ -56,10 +60,14 @@ const classicPacks = fs.existsSync(path.join(classic, 'packs')) ? fs.readdirSync
 const classicMarkets = summary.flavors.classic.packs;
 assert.deepStrictEqual(classicPacks, [...classicMarkets].sort(), 'the summary lists the Classic packs that were built');
 for (const name of classicPacks) {
-  assert.match(name, /^MarketSyncData_Classic_[a-z0-9-]+$/);
+  assert.match(name, /^MarketSyncData_Classic_(?:(?:eu|kr|tw)_)?[a-z0-9-]+$/);
   const lua = fs.readFileSync(path.join(classic, 'packs', name, `${name}.lua`), 'utf8');
   const keys = [...lua.matchAll(/MarketSyncDataDB\["([^"]+)"\] = MarketSyncDataDB/g)].map(m => m[1]);
-  assert.deepStrictEqual(keys, [name.replace('MarketSyncData_Classic_', '') + '@CrossFaction'], `${name} holds only its own realm`);
+  const regional = /^MarketSyncData_Classic_(eu|kr|tw)_/.exec(name);
+  assert.strictEqual(keys.length, 1, `${name} holds exactly one auction house`);
+  assert.ok(keys[0].endsWith('@CrossFaction'), `${name} holds a cross-faction house`);
+  if (regional) assert.ok(keys[0].startsWith(regional[1] + '_'), `${name} holds its own region's house`);
+  else assert.strictEqual(keys[0], name.replace('MarketSyncData_Classic_', '') + '@CrossFaction', `${name} holds only its own realm`);
   const toc = fs.readFileSync(path.join(classic, 'packs', name, `${name}.toc`), 'utf8');
   assert.ok(toc.includes('## LoadOnDemand: 1') && toc.includes('## Dependencies: MarketSyncData'), `${name} is a LoadOnDemand pack`);
 }
@@ -77,9 +85,10 @@ console.log(`PASS ${classicPacks.length} Classic packs, one per connected realm,
 
 // Retail: one pack for the region's commodities.
 const retail = path.join(buildDir, 'builds', 'Retail');
-const retailPacks = fs.existsSync(path.join(retail, 'packs')) ? fs.readdirSync(path.join(retail, 'packs')) : [];
+const retailPacks = fs.existsSync(path.join(retail, 'packs')) ? fs.readdirSync(path.join(retail, 'packs')).sort() : [];
 if (summary.flavors.retail.partitions.includes('region@Commodities')) {
-  assert.deepStrictEqual(retailPacks, ['MarketSyncData_Retail_us']);
+  assert.deepStrictEqual(retailPacks, [...summary.flavors.retail.packs].sort(), 'one commodities pack per live region');
+  assert.ok(retailPacks.includes('MarketSyncData_Retail_us'));
   assert.ok(fs.readFileSync(path.join(retail, 'MarketSyncData', 'Index.lua'), 'utf8').includes('["region@Commodities"] = { addon = "MarketSyncData_Retail_us"'));
 }
 console.log('PASS Retail commodities ship as one region pack');
