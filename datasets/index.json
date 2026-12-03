@@ -9350,10 +9350,10 @@
       "path": "datasets/forever/2026-12-03/00-00.json",
       "items": 107394,
       "volume": 13877576,
-      "timestamp": 1796256382,
+      "timestamp": 1796257274,
       "simulated": false,
       "analytics": {
-        "revision": "486b99eb469cde3b100ea3d7",
+        "revision": "6f1e150b91ea800185898315",
         "partitions": [
           {
             "key": "pvp",
@@ -9403,17 +9403,17 @@
       "date": "2026-12-03",
       "hour": "00",
       "path": "datasets/classic/2026-12-03/00-00.json",
-      "items": 5923,
-      "volume": 16279,
-      "timestamp": 1796256382,
+      "items": 5985,
+      "volume": 16267,
+      "timestamp": 1796257274,
       "simulated": false,
       "analytics": {
-        "revision": "4f61fdccc46df682f2a5763e",
+        "revision": "df88a33c4090ec055aa40838",
         "partitions": [
           {
             "key": "atiesh",
             "label": "Atiesh",
-            "entryCount": 501,
+            "entryCount": 521,
             "factions": [
               "CrossFaction"
             ]
@@ -9433,10 +9433,8 @@
           {
             "key": "azuresong",
             "label": "Azuresong",
-            "entryCount": 6,
-            "factions": [
-              "CrossFaction"
-            ]
+            "entryCount": 0,
+            "factions": []
           },
           {
             "key": "mankrik",
@@ -9447,7 +9445,7 @@
           {
             "key": "pagle",
             "label": "Pagle",
-            "entryCount": 5065,
+            "entryCount": 5087,
             "factions": [
               "CrossFaction"
             ]
@@ -9485,7 +9483,7 @@
           {
             "key": "bloodsail-buccaneers",
             "label": "Bloodsail Buccaneers",
-            "entryCount": 113,
+            "entryCount": 139,
             "factions": [
               "CrossFaction"
             ]
@@ -9566,17 +9564,17 @@
       "date": "2026-12-03",
       "hour": "00",
       "path": "datasets/retail/2026-12-03/00-00.json",
-      "items": 9286,
-      "volume": 37919655,
-      "timestamp": 1796256382,
+      "items": 9285,
+      "volume": 37234861,
+      "timestamp": 1796257274,
       "simulated": false,
       "analytics": {
-        "revision": "5f37ad6f58dbd0bc3e87d5ac",
+        "revision": "2fff952a9e524c825403f491",
         "partitions": [
           {
             "key": "region",
             "label": "Region-Wide",
-            "entryCount": 9286,
+            "entryCount": 9285,
             "factions": [
               "Commodities"
             ]
@@ -9585,5 +9583,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-12-03T00:06:22.559Z"
+  "lastUpdated": "2026-12-03T00:21:14.672Z"
 }
