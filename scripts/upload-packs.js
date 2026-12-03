@@ -1,103 +1,134 @@
 /**
- * Uploads each Forever data pack zip to its CurseForge project.
+ * Uploads the day's MarketSyncData archives to CurseForge: each flavor's core addon
+ * (MSData-<Label>-<date>.zip) to the core project, and each data pack
+ * (<pack>-<date>.zip) to its own project.
  *
- * Reads scripts/curseforge-packs.json. A pack is uploaded only when its project ID and the
- * manifest's gameVersionIds are filled in. Anything else is skipped with a message, so the
- * workflow can run before every project exists.
+ * Reads scripts/curseforge-packs.json. A pack uploads only when its project ID is filled
+ * in; anything else is skipped with a message, so the workflow can run before every
+ * project exists. Game versions come from the CurseForge versions API by name.
  *
  * Usage: node scripts/upload-packs.js YYYY-MM-DD
- * Needs CF_API_TOKEN in the environment when at least one project is registered.
+ * Needs CURSEFORGE_TOKEN (or CF_API_TOKEN) in the environment.
  */
 
 const fs = require('fs');
 const path = require('path');
 
-const MANIFEST = JSON.parse(fs.readFileSync(path.join(__dirname, 'curseforge-packs.json'), 'utf8'));
+const MANIFEST_PATH = path.join(__dirname, 'curseforge-packs.json');
 const DIST_DIR = process.env.MARKETSYNC_BUILD_DIR || path.join(__dirname, '..', 'dist');
-const dateStr = process.argv[2] || new Date().toISOString().slice(0, 10);
+const API = 'https://wow.curseforge.com/api';
 
-async function uploadPack(project, zipPath, gameVersionIds, token) {
+// CurseForge version IDs for one flavor, by name. A name that exists for several game types
+// must be narrowed with typeId; otherwise it is an error, as tagging the wrong client is worse
+// than not uploading.
+function resolveVersionIds(catalog, spec) {
+  if (!spec || !Array.isArray(spec.names)) throw new Error('no game versions configured');
+  const ids = [];
+  for (const name of spec.names) {
+    const matches = [...new Set(catalog
+      .filter((v) => v.name === name && (spec.typeId === undefined || v.gameVersionTypeID === spec.typeId))
+      .map((v) => v.id))];
+    if (matches.length > 1) throw new Error(`ambiguous CurseForge version ${name}`);
+    ids.push(...matches);
+  }
+  if (!ids.length) throw new Error(`no CurseForge versions named ${spec.names.join(', ')}`);
+  return ids;
+}
+
+// Every archive the day could upload, with where it goes or why it is skipped.
+function planUploads(manifest, distDir, dateStr, summary) {
+  const plan = [];
+  const flavors = (summary && summary.flavors) || {};
+  for (const [flavor, label] of Object.entries(manifest.core.archives)) {
+    const items = flavors[flavor] ? flavors[flavor].totalUniqueItems : 0;
+    plan.push({
+      kind: 'core', flavor, name: `MarketSyncData (${label})`,
+      displayName: `${manifest.core.displayName} ${label} ${dateStr}`,
+      projectId: manifest.core.curseforgeProjectId,
+      zip: path.join(distDir, `MSData-${label}-${dateStr}.zip`),
+      skip: items > 0 ? null : 'no data in this build',
+    });
+  }
+  for (const project of manifest.projects) {
+    plan.push({
+      kind: 'pack', flavor: project.flavor, name: project.pack,
+      displayName: `${project.displayName} ${dateStr}`,
+      projectId: project.curseforgeProjectId,
+      zip: path.join(distDir, `${project.pack}-${dateStr}.zip`),
+      skip: project.curseforgeProjectId ? null : 'no CurseForge project ID in curseforge-packs.json',
+    });
+  }
+  for (const row of plan) {
+    if (!row.skip && !fs.existsSync(row.zip)) row.skip = 'no archive for this date';
+  }
+  return plan;
+}
+
+async function uploadFile(row, gameVersionIds, token, dateStr) {
   const form = new FormData();
   form.append('metadata', JSON.stringify({
-    displayName: `${project.displayName} ${dateStr}`,
+    displayName: row.displayName,
     gameVersions: gameVersionIds,
     releaseType: 'release',
     changelog: `Automated data refresh ${dateStr}.`,
     changelogType: 'markdown',
   }));
-  form.append('file', new Blob([fs.readFileSync(zipPath)]), path.basename(zipPath));
-
-  const response = await fetch(`https://wow.curseforge.com/api/projects/${project.curseforgeProjectId}/upload-file`, {
+  form.append('file', new Blob([fs.readFileSync(row.zip)]), path.basename(row.zip));
+  const response = await fetch(`${API}/projects/${row.projectId}/upload-file`, {
     method: 'POST',
     headers: { 'x-api-token': token },
     body: form,
   });
   const text = await response.text();
-  if (!response.ok) throw new Error(`${project.pack}: upload failed with HTTP ${response.status}: ${text}`);
+  if (!response.ok) throw new Error(`${row.name}: upload failed with HTTP ${response.status}: ${text}`);
   return text;
 }
 
-// Forever matches the MarketSync TOC interface 16001, which is game version "1.60.1" on CurseForge.
-// The daily release job matches Forever the same way (name plus gameVersionTypeID 88568).
-const FOREVER_VERSION_NAME = '1.60.1';
-const FOREVER_VERSION_TYPE_ID = 88568;
-
-async function resolveForeverVersionIds(token) {
-  const response = await fetch('https://wow.curseforge.com/api/game/wow/versions', {
-    headers: { 'x-api-token': token },
-  });
-  if (!response.ok) throw new Error(`version lookup failed with HTTP ${response.status}`);
-  const versions = await response.json();
-  return versions
-    .filter((v) => v.name === FOREVER_VERSION_NAME && v.gameVersionTypeID === FOREVER_VERSION_TYPE_ID)
-    .map((v) => v.id);
-}
-
 async function main() {
+  const dateStr = process.argv[2] || new Date().toISOString().slice(0, 10);
+  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+  const summaryPath = path.join(DIST_DIR, 'compile-summary.json');
+  const summary = fs.existsSync(summaryPath) ? JSON.parse(fs.readFileSync(summaryPath, 'utf8')) : null;
+  const plan = planUploads(manifest, DIST_DIR, dateStr, summary);
   const token = process.env.CURSEFORGE_TOKEN || process.env.CF_API_TOKEN;
-  let gameVersionIds = MANIFEST.gameVersionIds;
-  if ((!Array.isArray(gameVersionIds) || gameVersionIds.length === 0) && token) {
-    gameVersionIds = await resolveForeverVersionIds(token);
-    console.log(`resolved Forever game versions: ${gameVersionIds.join(', ') || 'none'}`);
-  }
-  const ready = Array.isArray(gameVersionIds) && gameVersionIds.length > 0;
 
-  // Every pack gets a status line, whether it uploads or not, so a skip is never silent.
-  const report = [];
-  for (const project of MANIFEST.projects) {
-    const zipPath = path.join(DIST_DIR, `${project.pack}-${dateStr}.zip`);
-    const row = { pack: project.pack, project: project.curseforgeProjectId, uploaded: false, reason: '', blocking: false };
-    if (!fs.existsSync(zipPath)) {
-      row.reason = 'no archive for this date';
-    } else if (!project.curseforgeProjectId) {
-      row.reason = 'no CurseForge project ID in curseforge-packs.json';
-    } else if (!ready) {
-      row.reason = 'no game version IDs (gameVersionIds null and lookup found none)';
-      row.blocking = true;
-    } else if (!token) {
-      row.reason = 'no CurseForge token (CURSEFORGE_TOKEN is not set)';
-      row.blocking = true;
-    } else {
-      await uploadPack(project, zipPath, gameVersionIds, token);
-      row.uploaded = true;
+  let catalog = null;
+  const versionCache = {};
+  const failures = [];
+  for (const row of plan) {
+    let line = row.skip ? `SKIPPED (${row.skip})` : null;
+    if (!line && !token) {
+      line = 'NOT UPLOADED (CURSEFORGE_TOKEN is not set)';
+      failures.push(row.name);
     }
-    report.push(row);
-    const line = row.uploaded ? 'UPLOADED' : `SKIPPED (${row.reason})`;
-    console.log(`${project.pack} -> project ${row.project ?? 'none'}: ${line}`);
+    if (!line) {
+      try {
+        if (!catalog) {
+          const response = await fetch(`${API}/game/wow/versions`, { headers: { 'x-api-token': token } });
+          if (!response.ok) throw new Error(`version lookup failed with HTTP ${response.status}`);
+          catalog = await response.json();
+        }
+        versionCache[row.flavor] ??= resolveVersionIds(catalog, manifest.gameVersions[row.flavor]);
+        await uploadFile(row, versionCache[row.flavor], token, dateStr);
+        line = `UPLOADED (versions ${versionCache[row.flavor].join(', ')})`;
+      } catch (error) {
+        line = `FAILED (${error.message})`;
+        failures.push(row.name);
+      }
+    }
+    console.log(`${row.name} -> project ${row.projectId ?? 'none'}: ${line}`);
   }
-
-  const uploadedCount = report.filter((r) => r.uploaded).length;
-  console.log(`summary: ${uploadedCount} uploaded, ${report.length - uploadedCount} skipped of ${report.length}`);
-
-  // A pack with an archive and a project ID that could not upload fails the run.
-  // Missing archives or project IDs are reported above and do not fail it.
-  const blocked = report.filter((r) => r.blocking && r.project);
-  if (blocked.length > 0) {
-    throw new Error(`not uploaded despite a project ID: ${blocked.map((r) => r.pack).join(', ')}`);
-  }
+  const skipped = plan.filter((r) => r.skip).length;
+  console.log(`summary: ${plan.length - skipped - failures.length} uploaded, ${skipped} skipped, ${failures.length} failed of ${plan.length}`);
+  // An archive with a project ID that could not upload fails the run. Skips do not.
+  if (failures.length) throw new Error(`not uploaded despite a project ID: ${failures.join(', ')}`);
 }
 
-main().catch((error) => {
-  console.error(error.message);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { resolveVersionIds, planUploads };

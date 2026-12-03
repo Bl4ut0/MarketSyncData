@@ -99,7 +99,10 @@ function pruneReports(root, keep) {
 function prepareAnalytics(dataDir = process.env.DATASETS_DIR || path.join(__dirname, '../datasets'),
                           outputDir = dataDir) {
   const index = readJson(path.join(dataDir, 'index.json'));
-  const { blocks, latestLiveByFlavor } = parseDatasetIndex(index, { includeSimulated: false });
+  // Known-bad captures (scripts/excluded-blocks.json) stay in the index but never feed a report.
+  const excluded = new Set(readJson(path.join(__dirname, 'excluded-blocks.json')).blocks.map((block) => block.path));
+  const { blocks, latestLiveByFlavor } = parseDatasetIndex(
+    { ...index, blocks: index.blocks.filter((block) => !excluded.has(block.path)) }, { includeSimulated: false });
   let changed = 0;
   const retain = new Map();
 

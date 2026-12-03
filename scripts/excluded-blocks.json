@@ -1,0 +1,17 @@
+{
+  "$comment": "Hourly captures that are known to be wrong. The pack build (compile.js) and the analytics (prepare-analytics.js) skip them; the files stay in datasets/ for the record. Add a path here instead of deleting a capture.",
+  "blocks": [
+    {
+      "path": "datasets/forever/2026-11-22/08-00.json",
+      "reason": "First harvest. One ruleset's auctions were written to every ruleset, under the short keys p, r and n."
+    },
+    {
+      "path": "datasets/forever/2026-11-22/09-00.json",
+      "reason": "One ruleset's auctions were written to all four rulesets (identical item lists and prices)."
+    },
+    {
+      "path": "datasets/forever/2026-11-22/16-00.json",
+      "reason": "Roleplay PvP auctions were written to all four rulesets (identical item lists and prices)."
+    }
+  ]
+}

@@ -28,7 +28,7 @@ In your GitHub repository (`Bl4ut0/MarketSyncData`):
 ## 3. Automated Schedules
 
 - **Hourly Harvest (`.github/workflows/hourly-harvest.yml`)**: Runs at `:12` past every UTC hour (`cron: '12,42 * * * *'`), with `:42` acting as an automatic backup if GitHub delays or drops the `:12` queue slot (skipping cleanly if the current UTC hour already exists on disk). Stores snapshots across all 5 flavors permanently in `datasets/`.
-- **Daily Compile & Release (`.github/workflows/daily-compile.yml`)**: Runs once daily at `06:20 UTC` (`cron: '20 6 * * *'`), trims each flavor's compilation to the latest **90 days** (`RETENTION_DAYS = 90`), packages `MSData-<Flavor>-YYYY-MM-DD.zip`, and publishes them to GitHub Releases (and CurseForge when configured).
+- **Data packs (`.github/workflows/data-packs.yml`)**: Runs once daily at `07:10 UTC`. Compiles the latest **90 days** (`RETENTION_DAYS = 90`), skipping captures listed in `scripts/excluded-blocks.json`. Packages the core `MSData-<Flavor>-YYYY-MM-DD.zip` per game version and one `<pack>-YYYY-MM-DD.zip` per market pack (Forever ruleset and faction, Classic connected realm, Retail region), publishes them as a GitHub release, and uploads them to CurseForge (`scripts/curseforge-packs.json`).
 
 ---
 

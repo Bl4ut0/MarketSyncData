@@ -40,5 +40,49 @@ for (const name of packs) {
 }
 console.log('PASS each pack holds only its own faction and its ruleset Neutral data');
 
+// The known-bad Nov 22 Forever captures are skipped (scripts/excluded-blocks.json).
+const summary = JSON.parse(fs.readFileSync(path.join(buildDir, 'compile-summary.json'), 'utf8'));
+const excluded = JSON.parse(fs.readFileSync(path.join(__dirname, '../scripts/excluded-blocks.json'), 'utf8')).blocks;
+const presentForever = excluded.filter(b => b.path.startsWith('datasets/forever/') && fs.existsSync(path.join(__dirname, '..', b.path)));
+assert.strictEqual(summary.flavors.forever.blocksExcluded, presentForever.length, 'every excluded Forever capture is skipped');
+assert.ok(!summary.flavors.forever.partitions.some(p => /^[prn]@/.test(p)), 'the short p/r/n keys of the first capture are gone');
+console.log(`PASS ${presentForever.length} excluded Forever captures were skipped`);
+
+// Classic: one pack per connected realm with data, and the core loader maps every realm name.
+const classic = path.join(buildDir, 'builds', 'Classic');
+const classicToc = fs.readFileSync(path.join(classic, 'MarketSyncData', 'MarketSyncData.toc'), 'utf8');
+assert.ok(classicToc.includes('Index.lua') && !classicToc.includes('MarketSyncData.lua'), 'Classic core is a loader with an index');
+const classicPacks = fs.existsSync(path.join(classic, 'packs')) ? fs.readdirSync(path.join(classic, 'packs')).sort() : [];
+const classicMarkets = summary.flavors.classic.packs;
+assert.deepStrictEqual(classicPacks, [...classicMarkets].sort(), 'the summary lists the Classic packs that were built');
+for (const name of classicPacks) {
+  assert.match(name, /^MarketSyncData_Classic_[a-z0-9-]+$/);
+  const lua = fs.readFileSync(path.join(classic, 'packs', name, `${name}.lua`), 'utf8');
+  const keys = [...lua.matchAll(/MarketSyncDataDB\["([^"]+)"\] = MarketSyncDataDB/g)].map(m => m[1]);
+  assert.deepStrictEqual(keys, [name.replace('MarketSyncData_Classic_', '') + '@CrossFaction'], `${name} holds only its own realm`);
+  const toc = fs.readFileSync(path.join(classic, 'packs', name, `${name}.toc`), 'utf8');
+  assert.ok(toc.includes('## LoadOnDemand: 1') && toc.includes('## Dependencies: MarketSyncData'), `${name} is a LoadOnDemand pack`);
+}
+const classicIndex = fs.readFileSync(path.join(classic, 'MarketSyncData', 'Index.lua'), 'utf8');
+if (classicPacks.includes('MarketSyncData_Classic_pagle')) {
+  for (const realm of ['pagle', 'nazgrim', 'galakras', 'raden', 'leishen', 'immerseus']) {
+    assert.ok(classicIndex.includes(`["${realm}"] = "pagle@CrossFaction"`), `${realm} uses the Pagle auction house`);
+  }
+}
+if (classicPacks.includes('MarketSyncData_Classic_arugal-au')) {
+  assert.ok(classicIndex.includes('["arugal"] = "arugal-au@CrossFaction"') && classicIndex.includes('["arugalau"] = "arugal-au@CrossFaction"'),
+    'Oceanic realms match with or without the AU suffix');
+}
+console.log(`PASS ${classicPacks.length} Classic packs, one per connected realm, with every connected realm name indexed`);
+
+// Retail: one pack for the region's commodities.
+const retail = path.join(buildDir, 'builds', 'Retail');
+const retailPacks = fs.existsSync(path.join(retail, 'packs')) ? fs.readdirSync(path.join(retail, 'packs')) : [];
+if (summary.flavors.retail.partitions.includes('region@Commodities')) {
+  assert.deepStrictEqual(retailPacks, ['MarketSyncData_Retail_us']);
+  assert.ok(fs.readFileSync(path.join(retail, 'MarketSyncData', 'Index.lua'), 'utf8').includes('["region@Commodities"] = { addon = "MarketSyncData_Retail_us"'));
+}
+console.log('PASS Retail commodities ship as one region pack');
+
 fs.rmSync(buildDir, { recursive: true, force: true });
 console.log('All pack split tests passed.');
