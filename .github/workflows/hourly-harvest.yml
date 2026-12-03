@@ -14,6 +14,10 @@ on:
         description: Publish analytics from existing captures without requesting Blizzard data
         type: boolean
         default: false
+      regions:
+        description: Regions to harvest, space separated (blank = all in scripts/regions.json)
+        type: string
+        default: ''
 
 concurrency:
   group: harvest-group
@@ -37,15 +41,27 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           ANALYTICS_ONLY: ${{ inputs.analytics_only }}
+          REGIONS_INPUT: ${{ inputs.regions }}
         run: |
           if [ "$ANALYTICS_ONLY" = "true" ]; then
             echo "Using existing captures for analytics."
             echo "should_run=false" >> $GITHUB_OUTPUT
-          elif [ "$EVENT_NAME" = "schedule" ] && node scripts/check-hour.js; then
-            echo "All editions have a usable capture for this UTC hour."
+            exit 0
+          fi
+          # Every region in scripts/regions.json, or only the ones the dispatch named.
+          export HARVEST_REGIONS="$REGIONS_INPUT"
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            pending=$(node scripts/check-hour.js || true)
+          else
+            pending=$(node -e "console.log(require('./scripts/regions').regionIds().join(' '))")
+          fi
+          if [ -z "$pending" ]; then
+            echo "Every region has a usable capture for this UTC hour."
             echo "should_run=false" >> $GITHUB_OUTPUT
           else
+            echo "Regions to harvest: $pending"
             echo "should_run=true" >> $GITHUB_OUTPUT
+            echo "regions=$pending" >> $GITHUB_OUTPUT
           fi
 
       - name: Setup Node.js
@@ -60,12 +76,24 @@ jobs:
       - name: Harvest Hourly Dataset Block
         if: steps.check.outputs.should_run == 'true'
         env:
-          BLIZZARD_REGION: 'us'
+          REGIONS: ${{ steps.check.outputs.regions }}
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
           REQUIRE_LIVE_HARVEST: '1'
-          DATASETS_DIR: ${{ inputs.diagnostic_only && format('{0}/marketsync-diagnostic', runner.temp) || '' }}
-        run: npm run harvest
+          DIAGNOSTIC_DIR: ${{ inputs.diagnostic_only && format('{0}/marketsync-diagnostic', runner.temp) || '' }}
+        run: |
+          # One region at a time, so a failure in one region keeps the others.
+          ok=0
+          for region in $REGIONS; do
+            echo "::group::Harvest $region"
+            if BLIZZARD_REGION=$region DATASETS_DIR=${DIAGNOSTIC_DIR:+$DIAGNOSTIC_DIR/$region} npm run harvest; then
+              ok=$((ok + 1))
+            else
+              echo "::warning::The $region harvest failed; other regions continue."
+            fi
+            echo "::endgroup::"
+          done
+          [ "$ok" -gt 0 ]
 
       - name: Publish Market Analytics Reports
         if: '!inputs.diagnostic_only'

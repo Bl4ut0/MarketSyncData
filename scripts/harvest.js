@@ -15,26 +15,22 @@ const fs = require('fs');
 const path = require('path');
 const { createClient } = require('@pinta365/blizzard_api');
 const { updateItemCatalog } = require('./catalog');
+const regions = require('./regions');
 
-const REGION = process.env.BLIZZARD_REGION || 'us';
+const REGION = (process.env.BLIZZARD_REGION || 'us').toLowerCase();
 const CLIENT_ID = process.env.BLIZZARD_CLIENT_ID;
 const CLIENT_SECRET = process.env.BLIZZARD_CLIENT_SECRET;
-const FLAVORS = (process.env.HARVEST_FLAVORS || 'forever,anniversary,classicEra,classic,retail')
+const FLAVORS = (process.env.HARVEST_FLAVORS || regions.regionFlavors(REGION).join(','))
   .split(',')
   .map(s => s.trim())
   .filter(Boolean);
 const RETENTION_DAYS = parseInt(process.env.RETENTION_DAYS || '90', 10);
 
-// Blizzard has no auction API for these editions yet. Their data will come
-// from player scan uploads, so the live harvest never calls the API for
-// them. Their packs are still compiled and released (empty until uploads
-// start). Set HARVEST_PLAYER_DATA_FLAVORS=1 to call the API for them anyway.
-const PLAYER_DATA_FLAVORS = new Set(['anniversary', 'classicEra']);
-function harvestsFromApi(flavor) {
-  return !PLAYER_DATA_FLAVORS.has(flavor) || process.env.HARVEST_PLAYER_DATA_FLAVORS === '1';
-}
+const { harvestsFromApi } = regions;
 
-const DATASETS_DIR = process.env.DATASETS_DIR || path.join(__dirname, '../datasets');
+// US writes to datasets/; other regions to datasets/<region>/ (scripts/regions.json).
+const DATASETS_DIR = process.env.DATASETS_DIR || regions.datasetsDir(REGION);
+const DATASET_PREFIX = regions.datasetPrefix(REGION);
 const INDEX_FILE = path.join(DATASETS_DIR, 'index.json');
 
 if (!fs.existsSync(DATASETS_DIR)) {
@@ -244,7 +240,8 @@ async function harvestForever(client, unixNow) {
     const info = await client.wowForever.ruleset(id);
     const name = typeof info.name === "string" ? info.name : info.name?.en_US ?? info.name?.en_GB ?? "ruleset" + id;
     const ruleset = name.toLowerCase().replace(/[^a-z0-9]/g, "");
-    const knownHouses = FOREVER_RULESET_HOUSES[id];
+    // The fixed house IDs are the US ones; other regions read their own house list.
+    const knownHouses = REGION === 'us' ? FOREVER_RULESET_HOUSES[id] : undefined;
     const houses = knownHouses ? Object.entries(knownHouses) :
       (await client.wowForever.auctionHouses(id)).auctions.map((house) => [resolveHouseName(house), auctionId(house, "auctions")]);
 
@@ -372,7 +369,7 @@ async function saveFlavorBlock(flavor, dateStr, hourStr, now, unixNow, result, s
     flavor,
     date: dateStr,
     hour: hourStr,
-    path: `datasets/${flavor}/${dateStr}/${hourStr}-00.json`,
+    path: `${DATASET_PREFIX}/${flavor}/${dateStr}/${hourStr}-00.json`,
     items: result.totalItems,
     volume: result.totalVolume,
     timestamp: unixNow,
@@ -391,7 +388,7 @@ async function harvest() {
   const hourStr = String(now.getUTCHours()).padStart(2, '0');
   const unixNow = Math.floor(now.getTime() / 1000);
 
-  console.log(`[MarketSyncData Harvester] Starting multi-flavor harvest (${FLAVORS.join(', ')}) for ${dateStr} ${hourStr}:00 UTC...`);
+  console.log(`[MarketSyncData Harvester] Starting ${REGION.toUpperCase()} harvest (${FLAVORS.join(', ')}) for ${dateStr} ${hourStr}:00 UTC...`);
 
   if (!CLIENT_ID || !CLIENT_SECRET) {
     if (process.env.REQUIRE_LIVE_HARVEST === '1') throw new Error('Blizzard API credentials are required for the live harvest.');
