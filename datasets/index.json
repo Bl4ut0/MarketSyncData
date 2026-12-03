@@ -9560,10 +9560,10 @@
       "path": "datasets/forever/2026-12-03/08-00.json",
       "items": 113012,
       "volume": 14887120,
-      "timestamp": 1796285202,
+      "timestamp": 1796287966,
       "simulated": false,
       "analytics": {
-        "revision": "9bb5030b14639f821c2ff68a",
+        "revision": "4acb5ee1fe3f4395f304865d",
         "partitions": [
           {
             "key": "pvp",
@@ -9613,17 +9613,17 @@
       "date": "2026-12-03",
       "hour": "08",
       "path": "datasets/classic/2026-12-03/08-00.json",
-      "items": 5430,
-      "volume": 14456,
-      "timestamp": 1796285202,
+      "items": 5416,
+      "volume": 13971,
+      "timestamp": 1796287966,
       "simulated": false,
       "analytics": {
-        "revision": "0ac3c0cb794ac278f632d9f3",
+        "revision": "240dbb7374adadcc9329e253",
         "partitions": [
           {
             "key": "atiesh",
             "label": "Atiesh",
-            "entryCount": 527,
+            "entryCount": 524,
             "factions": [
               "CrossFaction"
             ]
@@ -9657,7 +9657,7 @@
           {
             "key": "pagle",
             "label": "Pagle",
-            "entryCount": 4714,
+            "entryCount": 4607,
             "factions": [
               "CrossFaction"
             ]
@@ -9671,10 +9671,8 @@
           {
             "key": "westfall",
             "label": "Westfall",
-            "entryCount": 20,
-            "factions": [
-              "CrossFaction"
-            ]
+            "entryCount": 0,
+            "factions": []
           },
           {
             "key": "whitemane",
@@ -9699,7 +9697,7 @@
           {
             "key": "bloodsail-buccaneers",
             "label": "Bloodsail Buccaneers",
-            "entryCount": 153,
+            "entryCount": 152,
             "factions": [
               "CrossFaction"
             ]
@@ -9707,7 +9705,7 @@
           {
             "key": "remulos-au",
             "label": "Remulos (AU)",
-            "entryCount": 3,
+            "entryCount": 9,
             "factions": [
               "CrossFaction"
             ]
@@ -9715,8 +9713,10 @@
           {
             "key": "arugal-au",
             "label": "Arugal (AU)",
-            "entryCount": 0,
-            "factions": []
+            "entryCount": 111,
+            "factions": [
+              "CrossFaction"
+            ]
           },
           {
             "key": "yojamba-au",
@@ -9780,17 +9780,17 @@
       "date": "2026-12-03",
       "hour": "08",
       "path": "datasets/retail/2026-12-03/08-00.json",
-      "items": 9290,
-      "volume": 37813790,
-      "timestamp": 1796285202,
+      "items": 9300,
+      "volume": 37010477,
+      "timestamp": 1796287966,
       "simulated": false,
       "analytics": {
-        "revision": "25d8c1f66a93d9b6b05a9d59",
+        "revision": "d279fd171584a0c079aee997",
         "partitions": [
           {
             "key": "region",
             "label": "Region-Wide",
-            "entryCount": 9290,
+            "entryCount": 9300,
             "factions": [
               "Commodities"
             ]
@@ -9799,5 +9799,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-12-03T08:06:42.454Z"
+  "lastUpdated": "2026-12-03T08:52:46.535Z"
 }
