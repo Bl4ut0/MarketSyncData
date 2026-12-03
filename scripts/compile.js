@@ -6,7 +6,7 @@
  *   - Forever (16001)
  *   - ClassicEra / Anniversary / SoD (11509, 11508)
  *   - Classic Progression (50503, 38000, 20506, 20505)
- *   - Retail (120001, 120000)
+ *   - Retail (120107, 120105, 120100, 120007, 120005, 120001, 120000)
  */
 
 const fs = require('fs');
@@ -42,7 +42,7 @@ const FLAVOR_CONFIG = {
   },
   retail: {
     label: 'Retail',
-    interfaces: '120001, 120000',
+    interfaces: '120107, 120105, 120100, 120007, 120005, 120001, 120000',
     allowLoadGameType: 'mainline'
   }
 };

@@ -27,7 +27,7 @@ local FLAVOR_INTERFACES = {
     anniversary = { [20506] = true, [20505] = true, [11509] = true, [11508] = true },
     classicEra = { [11509] = true, [11508] = true },
     classic = { [50503] = true, [38000] = true, [20506] = true, [20505] = true },
-    retail = { [120001] = true, [120000] = true },
+    retail = { [120107] = true, [120105] = true, [120100] = true, [120007] = true, [120005] = true, [120001] = true, [120000] = true },
 }
 
 local function IsClientFlavorCompatible(packFlavor)
