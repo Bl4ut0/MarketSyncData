@@ -1,0 +1,7 @@
+{
+  "locale": "frFR",
+  "language": "Français",
+  "name": "MarketSync Data",
+  "summary": "Historique des prix de l’hôtel des ventes pour l’addon MarketSync. Installez le paquet de données de chaque marché où vous jouez.",
+  "description": "Les paquets MarketSync Data ajoutent à l’addon MarketSync l’historique des prix de l’hôtel des ventes, pour consulter les prix sans être à l’hôtel des ventes.\n\nChaque paquet couvre un marché. Les paquets Forever sont répartis par règles (Normal, JcJ, Jeu de rôle ou Jeu de rôle JcJ) et par faction (Alliance ou Horde). Installez les paquets des marchés où vous jouez. MarketSync ne lit que le paquet correspondant à votre client de jeu.\n\nLes paquets sont reconstruits chaque jour à partir des analyses horaires de l’hôtel des ventes et conservent 90 jours d’historique.\n\nLes paquets sont facultatifs. MarketSync fonctionne sans eux, mais l’historique des prix en a besoin."
+}

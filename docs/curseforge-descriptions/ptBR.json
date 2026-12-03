@@ -1,0 +1,7 @@
+{
+  "locale": "ptBR",
+  "language": "Português (Brasil)",
+  "name": "MarketSync Data",
+  "summary": "Histórico de preços do leilão para o addon MarketSync. Instale o pacote de dados de cada mercado em que você joga.",
+  "description": "Os pacotes MarketSync Data adicionam ao addon MarketSync o histórico de preços do leilão, para que você consulte preços sem estar no leilão.\n\nCada pacote cobre um mercado. Os pacotes Forever são divididos por regra (Normal, PvP, Roleplay ou Roleplay PvP) e por facção (Aliança ou Horda). Instale os pacotes dos mercados em que você joga. O MarketSync lê apenas o pacote que corresponde ao seu cliente do jogo.\n\nOs pacotes são recriados todo dia a partir das varreduras horárias do leilão e guardam 90 dias de histórico.\n\nOs pacotes são opcionais. O MarketSync funciona sem eles, mas o histórico de preços precisa deles."
+}

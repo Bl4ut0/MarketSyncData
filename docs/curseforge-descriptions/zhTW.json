@@ -1,0 +1,7 @@
+{
+  "locale": "zhTW",
+  "language": "繁體中文",
+  "name": "MarketSync Data",
+  "summary": "為 MarketSync 插件提供拍賣場價格歷史。請為您遊玩的每個市場安裝對應的資料包。",
+  "description": "MarketSync Data 資料包為 MarketSync 插件加入拍賣場價格歷史，讓您不必站在拍賣場旁也能查看價格。\n\n每個資料包涵蓋一個市場。Forever 資料包依規則（一般、PvP、角色扮演或角色扮演 PvP）與陣營（聯盟或部落）劃分。請安裝您遊玩的市場的資料包。MarketSync 只會讀取與您的遊戲用戶端相符的資料包。\n\n資料包每天根據每小時的拍賣場掃描重新產生，並保留 90 天的歷史。\n\n資料包是選用的。沒有它們 MarketSync 也能運作，但價格歷史需要它們。"
+}

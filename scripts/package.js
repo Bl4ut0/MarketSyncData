@@ -12,7 +12,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 const { FLAVOR_CONFIG } = require('./compile');
 
 const ROOT_DIR = path.join(__dirname, '..');
@@ -26,15 +26,13 @@ function zipDirectory(sourceAddonDir, outputZipPath) {
     fs.unlinkSync(outputZipPath);
   }
 
-  const isWindows = process.platform === 'win32';
-  if (isWindows) {
-    const psCmd = `powershell -NoProfile -Command "Compress-Archive -Path '${sourceAddonDir}' -DestinationPath '${outputZipPath}' -Force"`;
-    execSync(psCmd, { stdio: 'inherit' });
+  const parentDir = path.dirname(sourceAddonDir);
+  const folderName = path.basename(sourceAddonDir);
+  const archive = path.resolve(outputZipPath);
+  if (process.platform === 'win32') {
+    execFileSync('tar.exe', ['-a', '-cf', archive, '-C', parentDir, folderName], { stdio: 'inherit' });
   } else {
-    const parentDir = path.dirname(sourceAddonDir);
-    const folderName = path.basename(sourceAddonDir);
-    const zipCmd = `cd "${parentDir}" && zip -r "${outputZipPath}" "${folderName}"`;
-    execSync(zipCmd, { stdio: 'inherit' });
+    execFileSync('zip', ['-r', archive, folderName], { cwd: parentDir, stdio: 'inherit' });
   }
 }
 

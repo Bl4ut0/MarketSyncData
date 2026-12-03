@@ -1,0 +1,7 @@
+{
+  "locale": "deDE",
+  "language": "Deutsch",
+  "name": "MarketSync Data",
+  "summary": "Preisverlauf der Auktionshäuser für das MarketSync-Addon. Installiere das Datenpaket für jeden Markt, auf dem du spielst.",
+  "description": "MarketSync-Datenpakete fügen dem MarketSync-Addon den Preisverlauf der Auktionshäuser hinzu, damit du Preise auch abseits des Auktionshauses prüfen kannst.\n\nJedes Paket deckt einen Markt ab. Die Forever-Pakete sind nach Regelwerk (Normal, PvP, Rollenspiel oder Rollenspiel PvP) und Fraktion (Allianz oder Horde) aufgeteilt. Installiere die Pakete für die Märkte, auf denen du spielst. MarketSync liest nur das Paket, das zu deinem Spiel-Client passt.\n\nDie Pakete werden jeden Tag aus den stündlichen Scans der Auktionshäuser neu erstellt und enthalten 90 Tage Verlauf.\n\nDie Pakete sind optional. MarketSync funktioniert auch ohne sie, der Preisverlauf benötigt sie jedoch."
+}

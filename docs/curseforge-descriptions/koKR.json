@@ -1,0 +1,7 @@
+{
+  "locale": "koKR",
+  "language": "한국어",
+  "name": "MarketSync Data",
+  "summary": "MarketSync 애드온용 경매장 가격 기록입니다. 플레이하는 시장마다 데이터 팩을 설치하세요.",
+  "description": "MarketSync Data 팩은 MarketSync 애드온에 경매장 가격 기록을 더해, 경매장에 있지 않아도 가격을 확인할 수 있게 합니다.\n\n각 팩은 하나의 시장을 다룹니다. Forever 팩은 규칙(일반, PvP, 롤플레잉, 롤플레잉 PvP)과 진영(얼라이언스 또는 호드)별로 나뉩니다. 플레이하는 시장의 팩을 설치하세요. MarketSync는 게임 클라이언트와 맞는 팩만 읽습니다.\n\n팩은 매시간 경매장 검색 결과로 매일 다시 만들어지며, 90일 동안의 기록을 보관합니다.\n\n팩은 선택 사항입니다. MarketSync는 팩 없이도 작동하지만, 가격 기록에는 팩이 필요합니다."
+}

@@ -1,0 +1,7 @@
+{
+  "locale": "pirate",
+  "language": "Pirate (English)",
+  "name": "MarketSync Data",
+  "summary": "Auction port price history for the MarketSync addon, matey. Haul in the data pack for each market ye sail.",
+  "description": "MarketSync Data packs add the auction port's price history to the MarketSync addon, so ye can check prices without standin' at the auction house, arr.\n\nEach pack covers one market. The Forever packs be split by ruleset (Normal, PvP, Roleplay or Roleplay PvP) and by faction (Alliance or Horde). Haul in the packs for the markets ye sail. MarketSync reads only the pack that matches yer game client.\n\nPacks be rebuilt every day from hourly auction house scans and keep 90 days of history.\n\nPacks be optional. MarketSync sails without them, but the price history needs them, ye scurvy dog."
+}
