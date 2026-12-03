@@ -239,7 +239,7 @@ async function harvestForever(client, unixNow) {
   for (const { id } of rulesets) {
     const info = await client.wowForever.ruleset(id);
     const name = typeof info.name === "string" ? info.name : info.name?.en_US ?? info.name?.en_GB ?? "ruleset" + id;
-    const ruleset = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const ruleset = regions.foreverRulesetKey(id, name);
     // The fixed house IDs are the US ones; other regions read their own house list.
     const knownHouses = REGION === 'us' ? FOREVER_RULESET_HOUSES[id] : undefined;
     const houses = knownHouses ? Object.entries(knownHouses) :

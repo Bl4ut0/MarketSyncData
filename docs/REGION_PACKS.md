@@ -86,8 +86,8 @@ Every CurseForge project uses: Class: Addons, Main category: Data Export, Unlist
 |---|---|---|
 | `MarketSyncData_Forever_kr_pvp_Alliance` | MarketSync Data: Forever KR PvP (Alliance) |  |
 | `MarketSyncData_Forever_kr_pvp_Horde` | MarketSync Data: Forever KR PvP (Horde) |  |
-| `MarketSyncData_Forever_kr_ruleset2_Alliance` | MarketSync Data: Forever KR ruleset2 (Alliance) |  |
-| `MarketSyncData_Forever_kr_ruleset2_Horde` | MarketSync Data: Forever KR ruleset2 (Horde) |  |
+| `MarketSyncData_Forever_kr_normal_Alliance` | MarketSync Data: Forever KR Normal (Alliance) |  |
+| `MarketSyncData_Forever_kr_normal_Horde` | MarketSync Data: Forever KR Normal (Horde) |  |
 
 ### Retail
 
@@ -116,8 +116,8 @@ Every CurseForge project uses: Class: Addons, Main category: Data Export, Unlist
 |---|---|---|
 | `MarketSyncData_Forever_tw_pvp_Alliance` | MarketSync Data: Forever TW PvP (Alliance) |  |
 | `MarketSyncData_Forever_tw_pvp_Horde` | MarketSync Data: Forever TW PvP (Horde) |  |
-| `MarketSyncData_Forever_tw_ruleset2_Alliance` | MarketSync Data: Forever TW ruleset2 (Alliance) |  |
-| `MarketSyncData_Forever_tw_ruleset2_Horde` | MarketSync Data: Forever TW ruleset2 (Horde) |  |
+| `MarketSyncData_Forever_tw_normal_Alliance` | MarketSync Data: Forever TW Normal (Alliance) |  |
+| `MarketSyncData_Forever_tw_normal_Horde` | MarketSync Data: Forever TW Normal (Horde) |  |
 
 ### Retail
 
@@ -334,15 +334,15 @@ Summary and description for each project, in the same order.
 - Summary: Auction house price history for MarketSync, Forever KR PvP Horde.
 - Description: Auction house price history data pack for the MarketSync addon. This pack covers the Korea Forever PvP ruleset, Horde faction, and Neutral market. It is a LoadOnDemand addon that needs the MarketSyncData core addon installed.
 
-**MarketSync Data: Forever KR ruleset2 (Alliance)**
+**MarketSync Data: Forever KR Normal (Alliance)**
 
-- Summary: Auction house price history for MarketSync, Forever KR ruleset2 Alliance.
-- Description: Auction house price history data pack for the MarketSync addon. This pack covers the Korea Forever ruleset2 ruleset, Alliance faction, and Neutral market. It is a LoadOnDemand addon that needs the MarketSyncData core addon installed.
+- Summary: Auction house price history for MarketSync, Forever KR Normal Alliance.
+- Description: Auction house price history data pack for the MarketSync addon. This pack covers the Korea Forever Normal ruleset, Alliance faction, and Neutral market. It is a LoadOnDemand addon that needs the MarketSyncData core addon installed.
 
-**MarketSync Data: Forever KR ruleset2 (Horde)**
+**MarketSync Data: Forever KR Normal (Horde)**
 
-- Summary: Auction house price history for MarketSync, Forever KR ruleset2 Horde.
-- Description: Auction house price history data pack for the MarketSync addon. This pack covers the Korea Forever ruleset2 ruleset, Horde faction, and Neutral market. It is a LoadOnDemand addon that needs the MarketSyncData core addon installed.
+- Summary: Auction house price history for MarketSync, Forever KR Normal Horde.
+- Description: Auction house price history data pack for the MarketSync addon. This pack covers the Korea Forever Normal ruleset, Horde faction, and Neutral market. It is a LoadOnDemand addon that needs the MarketSyncData core addon installed.
 
 **MarketSync Data: Retail KR Commodities**
 
@@ -399,15 +399,15 @@ Summary and description for each project, in the same order.
 - Summary: Auction house price history for MarketSync, Forever TW PvP Horde.
 - Description: Auction house price history data pack for the MarketSync addon. This pack covers the Taiwan Forever PvP ruleset, Horde faction, and Neutral market. It is a LoadOnDemand addon that needs the MarketSyncData core addon installed.
 
-**MarketSync Data: Forever TW ruleset2 (Alliance)**
+**MarketSync Data: Forever TW Normal (Alliance)**
 
-- Summary: Auction house price history for MarketSync, Forever TW ruleset2 Alliance.
-- Description: Auction house price history data pack for the MarketSync addon. This pack covers the Taiwan Forever ruleset2 ruleset, Alliance faction, and Neutral market. It is a LoadOnDemand addon that needs the MarketSyncData core addon installed.
+- Summary: Auction house price history for MarketSync, Forever TW Normal Alliance.
+- Description: Auction house price history data pack for the MarketSync addon. This pack covers the Taiwan Forever Normal ruleset, Alliance faction, and Neutral market. It is a LoadOnDemand addon that needs the MarketSyncData core addon installed.
 
-**MarketSync Data: Forever TW ruleset2 (Horde)**
+**MarketSync Data: Forever TW Normal (Horde)**
 
-- Summary: Auction house price history for MarketSync, Forever TW ruleset2 Horde.
-- Description: Auction house price history data pack for the MarketSync addon. This pack covers the Taiwan Forever ruleset2 ruleset, Horde faction, and Neutral market. It is a LoadOnDemand addon that needs the MarketSyncData core addon installed.
+- Summary: Auction house price history for MarketSync, Forever TW Normal Horde.
+- Description: Auction house price history data pack for the MarketSync addon. This pack covers the Taiwan Forever Normal ruleset, Horde faction, and Neutral market. It is a LoadOnDemand addon that needs the MarketSyncData core addon installed.
 
 **MarketSync Data: Retail TW Commodities**
 

@@ -50,7 +50,7 @@ async function indexForever(client) {
   const names = [];
   for (const { id } of rulesets ?? []) {
     const info = await client.wowForever.ruleset(id);
-    names.push(localName(info?.name).toLowerCase().replace(/[^a-z0-9]/g, '') || 'ruleset' + id);
+    names.push(regions.foreverRulesetKey(id, localName(info?.name)));
   }
   return names;
 }

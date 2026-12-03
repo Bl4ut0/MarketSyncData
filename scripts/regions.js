@@ -49,4 +49,13 @@ function harvestsFromApi(flavor) {
   return !PLAYER_DATA_FLAVORS.has(flavor) || process.env.HARVEST_PLAYER_DATA_FLAVORS === '1';
 }
 
-module.exports = { CONFIG, regionIds, regionConfig, datasetPrefix, datasetsDir, regionFlavors, slugify, harvestsFromApi };
+// Forever ruleset keys by Blizzard ruleset ID. Blizzard returns ruleset names in the
+// region's own language (Korean and Chinese names have no Latin letters), so the name
+// cannot be the key outside the US. These IDs match the US harvester's house table.
+const FOREVER_RULESET_NAMES = { 1: 'pvp', 2: 'normal', 3: 'roleplay', 15: 'roleplaypvp' };
+function foreverRulesetKey(id, name) {
+  if (FOREVER_RULESET_NAMES[id]) return FOREVER_RULESET_NAMES[id];
+  return String(name ?? '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'ruleset' + id;
+}
+
+module.exports = { CONFIG, regionIds, regionConfig, datasetPrefix, datasetsDir, regionFlavors, slugify, harvestsFromApi, foreverRulesetKey };
