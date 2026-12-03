@@ -112,6 +112,23 @@ test('connected-realm groups from the API become one pack per auction house', ()
   assert.match(packs[0].description, /Firemaw connected realm \(Firemaw, Gehennas\)/);
 });
 
+test('Forever rulesets are keyed by ID outside the US, whatever language the name is in', () => {
+  assert.strictEqual(regions.foreverRulesetKey(1, 'PvP'), 'pvp');
+  assert.strictEqual(regions.foreverRulesetKey(2, '노멀'), 'normal', 'a Korean name still gives normal');
+  assert.strictEqual(regions.foreverRulesetKey(2, ''), 'normal');
+  assert.strictEqual(regions.foreverRulesetKey(15, 'RP-PvP'), 'roleplaypvp');
+  assert.strictEqual(regions.foreverRulesetKey(99, 'Hardcore'), 'hardcore');
+  assert.strictEqual(regions.foreverRulesetKey(99, ''), 'ruleset99');
+});
+
+test('every region Forever ruleset in the index is a known key', () => {
+  const index = JSON.parse(fs.readFileSync(path.join(__dirname, '../scripts/region-index.json'), 'utf8'));
+  const known = new Set(['normal', 'pvp', 'roleplay', 'roleplaypvp', 'hardcore']);
+  for (const [id, entry] of Object.entries(index.regions)) {
+    for (const key of entry.forever ?? []) assert.ok(known.has(key), `${id} has unknown Forever ruleset ${key}`);
+  }
+});
+
 test('docs/REGION_PACKS.md is current with the index', () => {
   const { renderDoc } = require('../scripts/region-packs');
   const index = JSON.parse(fs.readFileSync(path.join(__dirname, '../scripts/region-index.json'), 'utf8'));

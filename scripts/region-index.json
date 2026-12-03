@@ -381,7 +381,7 @@
       ],
       "forever": [
         "pvp",
-        "ruleset2"
+        "normal"
       ],
       "retail": [
         "commodities"
@@ -480,7 +480,7 @@
       ],
       "forever": [
         "pvp",
-        "ruleset2"
+        "normal"
       ],
       "retail": [
         "commodities"
