@@ -3,13 +3,32 @@
   "forever": {
     "unit": "ruleset-faction",
     "neutralInEachFactionPack": true,
-    "factions": ["Alliance", "Horde"],
+    "factions": [
+      "Alliance",
+      "Horde"
+    ],
     "markets": [
-      { "ruleset": "pvp", "live": true },
-      { "ruleset": "normal", "live": true },
-      { "ruleset": "roleplay", "live": true },
-      { "ruleset": "roleplaypvp", "live": true },
-      { "ruleset": "hardcore", "live": false, "note": "Launch pending. No data partition yet." }
+      {
+        "ruleset": "pvp",
+        "live": true
+      },
+      {
+        "ruleset": "normal",
+        "live": true
+      },
+      {
+        "ruleset": "roleplay",
+        "live": true
+      },
+      {
+        "ruleset": "roleplaypvp",
+        "live": true
+      },
+      {
+        "ruleset": "hardcore",
+        "live": false,
+        "note": "Launch pending. No data partition yet."
+      }
     ]
   },
   "classic": {
@@ -20,16 +39,34 @@
   "retail": {
     "unit": "region",
     "regions": [
-      { "region": "us", "live": true },
-      { "region": "eu", "live": false, "note": "Harvested hourly; pack not built yet. See docs/REGION_PACKS.md." },
-      { "region": "kr", "live": false, "note": "Harvested hourly; pack not built yet. See docs/REGION_PACKS.md." },
-      { "region": "tw", "live": false, "note": "Harvested hourly; pack not built yet. See docs/REGION_PACKS.md." }
+      {
+        "region": "us",
+        "live": true
+      },
+      {
+        "region": "eu",
+        "live": true
+      },
+      {
+        "region": "kr",
+        "live": true
+      },
+      {
+        "region": "tw",
+        "live": true
+      }
     ]
   },
   "otherRegions": {
-    "$comment": "Forever and Classic markets outside the US. Harvested hourly into datasets/<region>/ (scripts/regions.json). Packs are not built yet; the list is docs/REGION_PACKS.md, generated from scripts/region-index.json.",
-    "eu": { "live": false },
-    "kr": { "live": false },
-    "tw": { "live": false }
+    "$comment": "Forever and Classic markets outside the US. Harvested hourly into datasets/<region>/ (scripts/regions.json) and built into the same core addon with region-prefixed keys (eu_, kr_, tw_).",
+    "eu": {
+      "live": true
+    },
+    "kr": {
+      "live": true
+    },
+    "tw": {
+      "live": true
+    }
   }
 }
