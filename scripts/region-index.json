@@ -1,0 +1,68 @@
+{
+  "$comment": "Realms and rulesets outside the US that still need data packs. Seeded from Blizzard's public server status pages (worldofwarcraft.blizzard.com/<version>/<region>/server-status) on 2026-11-29. Realm names are as listed there; slugs are derived from names and the connected-realm groups are not known yet. scripts/index-regions.js replaces this file with the Blizzard API's connected-realm groups (run by .github/workflows/index-regions.yml). category is the status page's label: Legacy realms are locked to new characters and may share an auction house with an active realm.",
+  "updated": "2026-11-29",
+  "source": "status-page",
+  "regions": {
+    "eu": {
+      "classic": [
+        { "name": "Amnennar", "category": "Legacy", "type": "PvE" },
+        { "name": "Ashbringer", "category": "Legacy", "type": "PvE" },
+        { "name": "Auberdine", "category": "Active", "type": "PvE" },
+        { "name": "Chromie", "category": "Russian", "type": "PvE" },
+        { "name": "Earthshaker", "category": "Legacy", "type": "PvE" },
+        { "name": "Everlook", "category": "Active", "type": "PvE" },
+        { "name": "Firemaw", "category": "Legacy", "type": "PvE" },
+        { "name": "Flamegor", "category": "Russian", "type": "PvE" },
+        { "name": "Garalon", "category": "Active", "type": "PvE" },
+        { "name": "Gehennas", "category": "Legacy", "type": "PvE" },
+        { "name": "Giantstalker", "category": "Legacy", "type": "PvE" },
+        { "name": "Golemagg", "category": "Legacy", "type": "PvE" },
+        { "name": "Hoptallus", "category": "Active", "type": "PvE" },
+        { "name": "Hydraxian Waterlords", "category": "Legacy", "type": "RP" },
+        { "name": "Jin'do", "category": "Legacy", "type": "PvE" },
+        { "name": "Lakeshire", "category": "Legacy", "type": "PvE" },
+        { "name": "Mandokir", "category": "Spanish", "type": "PvE" },
+        { "name": "Mirage Raceway", "category": "Active", "type": "PvE" },
+        { "name": "Mograine", "category": "Legacy", "type": "PvE" },
+        { "name": "Nethergarde Keep", "category": "Legacy", "type": "PvE" },
+        { "name": "Norushen", "category": "Active", "type": "PvE" },
+        { "name": "Ook Ook", "category": "Active", "type": "PvE" },
+        { "name": "Patchwerk", "category": "Legacy", "type": "PvE" },
+        { "name": "Pyrewood Village", "category": "Legacy", "type": "PvE" },
+        { "name": "Razorfen", "category": "Legacy", "type": "PvE" },
+        { "name": "Shek'zeer", "category": "Active", "type": "PvE" },
+        { "name": "Sulfuron", "category": "Legacy", "type": "PvE" },
+        { "name": "Thekal", "category": "Legacy", "type": "PvE" },
+        { "name": "Transcendence", "category": "Legacy", "type": "PvE" },
+        { "name": "Venoxis", "category": "Legacy", "type": "PvE" }
+      ],
+      "forever": ["normal", "pvp", "roleplay", "roleplaypvp"],
+      "retail": ["commodities"]
+    },
+    "kr": {
+      "classic": [
+        { "name": "Frostmourne", "category": "Korea", "type": "PvP" },
+        { "name": "Iceblood", "category": "Korea", "type": "PvP" },
+        { "name": "Lokholar", "category": "Korea", "type": "PvP" },
+        { "name": "Ragnaros", "category": "Korea", "type": "PvP" },
+        { "name": "Shimmering Flats", "category": "Korea", "type": "PvE" }
+      ],
+      "forever": ["normal", "pvp"],
+      "retail": ["commodities"]
+    },
+    "tw": {
+      "classic": [
+        { "name": "Arathi Basin", "category": "Global", "type": "PvE" },
+        { "name": "Golemagg", "category": "Global", "type": "PvE" },
+        { "name": "Ivus", "category": "Taiwan", "type": "PvE" },
+        { "name": "Maraudon", "category": "Taiwan", "type": "PvE" },
+        { "name": "Murloc", "category": "Global", "type": "PvE" },
+        { "name": "Windseeker", "category": "Global", "type": "PvE" },
+        { "name": "Wushoolay", "category": "Taiwan", "type": "PvE" },
+        { "name": "Zeliek", "category": "Global", "type": "PvE" }
+      ],
+      "forever": ["normal", "pvp"],
+      "retail": ["commodities"]
+    }
+  }
+}

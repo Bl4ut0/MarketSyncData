@@ -3,6 +3,8 @@
 Status: draft for discussion. Nothing here is built yet.
 Owner: MarketSync team. Related: `ARCHITECTURE.md`, `DATASET_SCHEMA.md`, `scripts/compile.js`.
 
+Other regions: Europe, Korea and Taiwan are harvested hourly into `datasets/<region>/` (`scripts/regions.json`). Their packs still to build are listed in `REGION_PACKS.md`.
+
 ## 1. Problem
 
 One pack file containing every realm, ruleset, and faction does not scale.

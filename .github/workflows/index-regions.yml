@@ -1,0 +1,48 @@
+name: Index Regions
+
+# Rebuilds scripts/region-index.json (connected realms and Forever rulesets for
+# EU, KR and TW) from the Blizzard API, and docs/REGION_PACKS.md from it.
+on:
+  schedule:
+    # Weekly, away from the hourly harvest (:12/:42) and the daily compile (:27).
+    - cron: '50 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: harvest-group
+  cancel-in-progress: false
+
+jobs:
+  index:
+    name: Index region realms
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Region Index
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+        run: node scripts/index-regions.js
+
+      - name: Commit Region Index
+        run: |
+          git config --local user.name "MarketSync Harvester"
+          git config --local user.email "harvester@marketsync.local"
+          git add scripts/region-index.json docs/REGION_PACKS.md
+          git commit -m "chore(data): refresh region realm index" || echo "No changes to commit"
+          git pull --rebase
+          git push
