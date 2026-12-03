@@ -108,4 +108,7 @@ jobs:
           git add datasets/
           TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M UTC")
           git commit -m "chore(data): record hourly auction dataset block ($TIMESTAMP)" || echo "No changes to commit"
+          # Another run or a manual push may have moved master since checkout. The commit only
+          # adds dataset files, so rebasing onto the latest master is safe.
+          git pull --rebase
           git push
