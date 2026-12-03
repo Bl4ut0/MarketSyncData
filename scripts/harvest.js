@@ -211,12 +211,7 @@ function resolveHouseName(house) {
   return name || `House ${id ?? 'unknown'}`;
 }
 
-const FOREVER_RULESET_HOUSES = {
-  1: { Alliance: 110, Horde: 113, Neutral: 116 },  // PvP
-  2: { Alliance: 111, Horde: 114, Neutral: 117 },  // Normal
-  3: { Alliance: 119, Horde: 120, Neutral: 121 },  // Roleplay
-  15: { Alliance: 123, Horde: 124, Neutral: 125 }, // Roleplay PvP
-};
+// Forever house IDs per ruleset live in scripts/regions.js (the same in every region).
 
 function auctionId(ref, pathPart) {
   if (Number.isSafeInteger(ref?.id) && ref.id > 0) return ref.id;
@@ -240,11 +235,14 @@ async function harvestForever(client, unixNow) {
     const info = await client.wowForever.ruleset(id);
     const name = typeof info.name === "string" ? info.name : info.name?.en_US ?? info.name?.en_GB ?? "ruleset" + id;
     const ruleset = regions.foreverRulesetKey(id, name);
-    // The fixed house IDs are the US ones; other regions read their own house list.
-    const knownHouses = REGION === 'us' ? FOREVER_RULESET_HOUSES[id] : undefined;
-    const houses = knownHouses ? Object.entries(knownHouses) :
-      (await client.wowForever.auctionHouses(id)).auctions.map((house) => [resolveHouseName(house), auctionId(house, "auctions")]);
-    console.log("  [Forever] " + ruleset + ": " + houses.length + " house entries");
+    // Each ruleset has its own three houses. The auction-house list returns every ruleset's
+    // houses, so it is never used here: reading it merged the other rulesets into this one.
+    const knownHouses = regions.FOREVER_RULESET_HOUSES[id];
+    if (!knownHouses) {
+      console.warn("  [Forever] " + ruleset + " (ruleset " + id + ") has no house table; skipped.");
+      continue;
+    }
+    const houses = Object.entries(knownHouses);
 
     for (const [house, houseId] of houses) {
       console.log("  [Forever] " + ruleset + " house id " + houseId + " named " + JSON.stringify(house));
