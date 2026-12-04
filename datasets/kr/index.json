@@ -607,7 +607,7 @@
       "path": "datasets/kr/forever/2026-12-04/01-00.json",
       "items": 22538,
       "volume": 1193578,
-      "timestamp": 1796346451,
+      "timestamp": 1796347733,
       "simulated": false
     },
     {
@@ -615,9 +615,9 @@
       "date": "2026-12-04",
       "hour": "01",
       "path": "datasets/kr/classic/2026-12-04/01-00.json",
-      "items": 0,
-      "volume": 0,
-      "timestamp": 1796346451,
+      "items": 126,
+      "volume": 290,
+      "timestamp": 1796347733,
       "simulated": false
     },
     {
@@ -625,11 +625,11 @@
       "date": "2026-12-04",
       "hour": "01",
       "path": "datasets/kr/retail/2026-12-04/01-00.json",
-      "items": 4194,
-      "volume": 4378155,
-      "timestamp": 1796346451,
+      "items": 4220,
+      "volume": 4315276,
+      "timestamp": 1796347733,
       "simulated": false
     }
   ],
-  "lastUpdated": "2026-12-04T01:07:31.436Z"
+  "lastUpdated": "2026-12-04T01:28:53.856Z"
 }

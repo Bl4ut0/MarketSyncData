@@ -10076,10 +10076,10 @@
       "path": "datasets/forever/2026-12-04/01-00.json",
       "items": 108873,
       "volume": 14768664,
-      "timestamp": 1796346402,
+      "timestamp": 1796347703,
       "simulated": false,
       "analytics": {
-        "revision": "2600f9ad44afc136bf5a5b20",
+        "revision": "6930aa0ed96fd9ceb8869fd0",
         "partitions": [
           {
             "key": "pvp",
@@ -10129,17 +10129,17 @@
       "date": "2026-12-04",
       "hour": "01",
       "path": "datasets/classic/2026-12-04/01-00.json",
-      "items": 5681,
-      "volume": 15080,
-      "timestamp": 1796346402,
+      "items": 5594,
+      "volume": 14827,
+      "timestamp": 1796347703,
       "simulated": false,
       "analytics": {
-        "revision": "47b72a9ebcd906bede6917a5",
+        "revision": "af134a846aa50e062e75ccb9",
         "partitions": [
           {
             "key": "atiesh",
             "label": "Atiesh",
-            "entryCount": 375,
+            "entryCount": 383,
             "factions": [
               "CrossFaction"
             ]
@@ -10159,15 +10159,13 @@
           {
             "key": "azuresong",
             "label": "Azuresong",
-            "entryCount": 10,
-            "factions": [
-              "CrossFaction"
-            ]
+            "entryCount": 0,
+            "factions": []
           },
           {
             "key": "mankrik",
             "label": "Mankrik",
-            "entryCount": 258,
+            "entryCount": 241,
             "factions": [
               "CrossFaction"
             ]
@@ -10175,7 +10173,7 @@
           {
             "key": "pagle",
             "label": "Pagle",
-            "entryCount": 4670,
+            "entryCount": 4645,
             "factions": [
               "CrossFaction"
             ]
@@ -10209,15 +10207,13 @@
           {
             "key": "grobbulus",
             "label": "Grobbulus",
-            "entryCount": 29,
-            "factions": [
-              "CrossFaction"
-            ]
+            "entryCount": 0,
+            "factions": []
           },
           {
             "key": "bloodsail-buccaneers",
             "label": "Bloodsail Buccaneers",
-            "entryCount": 133,
+            "entryCount": 122,
             "factions": [
               "CrossFaction"
             ]
@@ -10233,7 +10229,7 @@
           {
             "key": "arugal-au",
             "label": "Arugal (AU)",
-            "entryCount": 147,
+            "entryCount": 144,
             "factions": [
               "CrossFaction"
             ]
@@ -10300,17 +10296,17 @@
       "date": "2026-12-04",
       "hour": "01",
       "path": "datasets/retail/2026-12-04/01-00.json",
-      "items": 9437,
-      "volume": 40496454,
-      "timestamp": 1796346402,
+      "items": 9441,
+      "volume": 41298156,
+      "timestamp": 1796347703,
       "simulated": false,
       "analytics": {
-        "revision": "112237c782f144c3268c8dae",
+        "revision": "a9c64a07329543fc53b54c05",
         "partitions": [
           {
             "key": "region",
             "label": "Region-Wide",
-            "entryCount": 9437,
+            "entryCount": 9441,
             "factions": [
               "Commodities"
             ]
@@ -10319,5 +10315,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-12-04T01:06:42.866Z"
+  "lastUpdated": "2026-12-04T01:28:23.472Z"
 }
