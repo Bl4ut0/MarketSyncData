@@ -959,7 +959,37 @@
       "volume": 2325795,
       "timestamp": 1796386053,
       "simulated": false
+    },
+    {
+      "flavor": "forever",
+      "date": "2026-12-04",
+      "hour": "13",
+      "path": "datasets/tw/forever/2026-12-04/13-00.json",
+      "items": 18447,
+      "volume": 974635,
+      "timestamp": 1796389650,
+      "simulated": false
+    },
+    {
+      "flavor": "classic",
+      "date": "2026-12-04",
+      "hour": "13",
+      "path": "datasets/tw/classic/2026-12-04/13-00.json",
+      "items": 0,
+      "volume": 0,
+      "timestamp": 1796389650,
+      "simulated": false
+    },
+    {
+      "flavor": "retail",
+      "date": "2026-12-04",
+      "hour": "13",
+      "path": "datasets/tw/retail/2026-12-04/13-00.json",
+      "items": 3066,
+      "volume": 2485585,
+      "timestamp": 1796389650,
+      "simulated": false
     }
   ],
-  "lastUpdated": "2026-12-04T12:07:33.485Z"
+  "lastUpdated": "2026-12-04T13:07:30.529Z"
 }

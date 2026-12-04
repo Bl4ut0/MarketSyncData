@@ -1,0 +1,178 @@
+{
+  "version": "1.0",
+  "flavor": "classic",
+  "timestamp": 1796389650,
+  "isoDate": "2026-12-04T13:07:30.529Z",
+  "region": "tw",
+  "rulesets": {
+    "maraudon": {
+      "CrossFaction": {}
+    },
+    "ivus": {
+      "CrossFaction": {}
+    },
+    "wushoolay": {
+      "CrossFaction": {}
+    },
+    "zeliek": {
+      "CrossFaction": {}
+    },
+    "arathi-basin": {
+      "CrossFaction": {}
+    },
+    "murloc": {
+      "CrossFaction": {}
+    },
+    "golemagg": {
+      "CrossFaction": {}
+    },
+    "windseeker": {
+      "CrossFaction": {}
+    }
+  },
+  "markets": {
+    "maraudon": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "ivus": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "wushoolay": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "zeliek": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "arathi-basin": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "murloc": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "golemagg": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "windseeker": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    }
+  },
+  "connectedRealms": {
+    "4485": {
+      "connectedRealmId": 4485,
+      "primarySlug": "maraudon",
+      "slugs": [
+        "maraudon"
+      ],
+      "fallback": "maraudon"
+    },
+    "4487": {
+      "connectedRealmId": 4487,
+      "primarySlug": "ivus",
+      "slugs": [
+        "ivus"
+      ],
+      "fallback": "ivus"
+    },
+    "4488": {
+      "connectedRealmId": 4488,
+      "primarySlug": "wushoolay",
+      "slugs": [
+        "wushoolay"
+      ],
+      "fallback": "wushoolay"
+    },
+    "4489": {
+      "connectedRealmId": 4489,
+      "primarySlug": "zeliek",
+      "slugs": [
+        "zeliek"
+      ],
+      "fallback": "zeliek"
+    },
+    "5740": {
+      "connectedRealmId": 5740,
+      "primarySlug": "arathi-basin",
+      "slugs": [
+        "arathi-basin"
+      ],
+      "fallback": "arathi-basin"
+    },
+    "5741": {
+      "connectedRealmId": 5741,
+      "primarySlug": "murloc",
+      "slugs": [
+        "murloc"
+      ],
+      "fallback": "murloc"
+    },
+    "5742": {
+      "connectedRealmId": 5742,
+      "primarySlug": "golemagg",
+      "slugs": [
+        "golemagg"
+      ],
+      "fallback": "golemagg"
+    },
+    "5743": {
+      "connectedRealmId": 5743,
+      "primarySlug": "windseeker",
+      "slugs": [
+        "windseeker"
+      ],
+      "fallback": "windseeker"
+    }
+  },
+  "stats": {
+    "totalItems": 0,
+    "totalVolume": 0,
+    "status": "live"
+  }
+}
