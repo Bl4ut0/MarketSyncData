@@ -1,0 +1,118 @@
+{
+  "version": "1.0",
+  "flavor": "classic",
+  "timestamp": 1796422031,
+  "isoDate": "2026-12-04T22:07:11.109Z",
+  "region": "kr",
+  "rulesets": {
+    "shimmering-flats": {
+      "CrossFaction": {}
+    },
+    "lokholar": {
+      "CrossFaction": {}
+    },
+    "iceblood": {
+      "CrossFaction": {}
+    },
+    "ragnaros": {
+      "CrossFaction": {}
+    },
+    "frostmourne": {
+      "CrossFaction": {}
+    }
+  },
+  "markets": {
+    "shimmering-flats": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "lokholar": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "iceblood": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "ragnaros": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "frostmourne": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    }
+  },
+  "connectedRealms": {
+    "4417": {
+      "connectedRealmId": 4417,
+      "primarySlug": "shimmering-flats",
+      "slugs": [
+        "shimmering-flats"
+      ],
+      "fallback": "shimmering-flats"
+    },
+    "4419": {
+      "connectedRealmId": 4419,
+      "primarySlug": "lokholar",
+      "slugs": [
+        "lokholar"
+      ],
+      "fallback": "lokholar"
+    },
+    "4420": {
+      "connectedRealmId": 4420,
+      "primarySlug": "iceblood",
+      "slugs": [
+        "iceblood"
+      ],
+      "fallback": "iceblood"
+    },
+    "4421": {
+      "connectedRealmId": 4421,
+      "primarySlug": "ragnaros",
+      "slugs": [
+        "ragnaros"
+      ],
+      "fallback": "ragnaros"
+    },
+    "4840": {
+      "connectedRealmId": 4840,
+      "primarySlug": "frostmourne",
+      "slugs": [
+        "frostmourne"
+      ],
+      "fallback": "frostmourne"
+    }
+  },
+  "stats": {
+    "totalItems": 0,
+    "totalVolume": 0,
+    "status": "live"
+  }
+}
