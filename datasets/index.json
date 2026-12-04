@@ -10676,10 +10676,10 @@
       "path": "datasets/forever/2026-12-04/21-00.json",
       "items": 106364,
       "volume": 13350793,
-      "timestamp": 1796418407,
+      "timestamp": 1796420352,
       "simulated": false,
       "analytics": {
-        "revision": "48b3f5fbbe87b6dec2d65e6a",
+        "revision": "e65ec1e765b854dbfe52a310",
         "partitions": [
           {
             "key": "pvp",
@@ -10729,17 +10729,17 @@
       "date": "2026-12-04",
       "hour": "21",
       "path": "datasets/classic/2026-12-04/21-00.json",
-      "items": 5683,
-      "volume": 15675,
-      "timestamp": 1796418407,
+      "items": 5826,
+      "volume": 15894,
+      "timestamp": 1796420352,
       "simulated": false,
       "analytics": {
-        "revision": "38ee04df856b454b7267a9d0",
+        "revision": "90e3ca370fecb441d647444c",
         "partitions": [
           {
             "key": "atiesh",
             "label": "Atiesh",
-            "entryCount": 381,
+            "entryCount": 380,
             "factions": [
               "CrossFaction"
             ]
@@ -10767,7 +10767,7 @@
           {
             "key": "mankrik",
             "label": "Mankrik",
-            "entryCount": 339,
+            "entryCount": 340,
             "factions": [
               "CrossFaction"
             ]
@@ -10775,7 +10775,7 @@
           {
             "key": "pagle",
             "label": "Pagle",
-            "entryCount": 4546,
+            "entryCount": 4623,
             "factions": [
               "CrossFaction"
             ]
@@ -10789,8 +10789,10 @@
           {
             "key": "westfall",
             "label": "Westfall",
-            "entryCount": 0,
-            "factions": []
+            "entryCount": 54,
+            "factions": [
+              "CrossFaction"
+            ]
           },
           {
             "key": "whitemane",
@@ -10815,16 +10817,16 @@
           {
             "key": "bloodsail-buccaneers",
             "label": "Bloodsail Buccaneers",
-            "entryCount": 0,
-            "factions": []
+            "entryCount": 16,
+            "factions": [
+              "CrossFaction"
+            ]
           },
           {
             "key": "remulos-au",
             "label": "Remulos (AU)",
-            "entryCount": 3,
-            "factions": [
-              "CrossFaction"
-            ]
+            "entryCount": 0,
+            "factions": []
           },
           {
             "key": "arugal-au",
@@ -10855,7 +10857,7 @@
           {
             "key": "windseeker",
             "label": "Windseeker",
-            "entryCount": 278,
+            "entryCount": 277,
             "factions": [
               "CrossFaction"
             ]
@@ -10898,17 +10900,17 @@
       "date": "2026-12-04",
       "hour": "21",
       "path": "datasets/retail/2026-12-04/21-00.json",
-      "items": 9394,
-      "volume": 34393141,
-      "timestamp": 1796418407,
+      "items": 9414,
+      "volume": 33879070,
+      "timestamp": 1796420352,
       "simulated": false,
       "analytics": {
-        "revision": "7469cf5800c2e60c24e90350",
+        "revision": "244d639a428e78f67f4b296d",
         "partitions": [
           {
             "key": "region",
             "label": "Region-Wide",
-            "entryCount": 9394,
+            "entryCount": 9414,
             "factions": [
               "Commodities"
             ]
@@ -10917,5 +10919,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-12-04T21:06:47.985Z"
+  "lastUpdated": "2026-12-04T21:39:12.807Z"
 }
