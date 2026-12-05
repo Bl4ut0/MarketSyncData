@@ -1,0 +1,1689 @@
+{
+  "version": "1.0",
+  "flavor": "classic",
+  "timestamp": 1796494055,
+  "isoDate": "2026-12-05T18:07:35.128Z",
+  "region": "kr",
+  "rulesets": {
+    "shimmering-flats": {
+      "CrossFaction": {
+        "810": {
+          "minPrice": 20000000,
+          "maxPrice": 20000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "1725": {
+          "minPrice": 60000,
+          "maxPrice": 60000,
+          "totalQty": 13,
+          "listings": 13,
+          "time": 1796494055
+        },
+        "2801": {
+          "minPrice": 9999999999,
+          "maxPrice": 9999999999,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "2865": {
+          "minPrice": 50000,
+          "maxPrice": 50000,
+          "totalQty": 4,
+          "listings": 4,
+          "time": 1796494055
+        },
+        "3914": {
+          "minPrice": 79999,
+          "maxPrice": 79999,
+          "totalQty": 13,
+          "listings": 13,
+          "time": 1796494055
+        },
+        "4500": {
+          "minPrice": 389999,
+          "maxPrice": 390000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "5266": {
+          "minPrice": 500000,
+          "maxPrice": 500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "6557": {
+          "minPrice": 300000000,
+          "maxPrice": 300000000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "8397": {
+          "minPrice": 20000,
+          "maxPrice": 20000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "9298": {
+          "minPrice": 500000,
+          "maxPrice": 500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "9381": {
+          "minPrice": 500000,
+          "maxPrice": 500000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "9384": {
+          "minPrice": 500000,
+          "maxPrice": 500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "9811": {
+          "minPrice": 40000,
+          "maxPrice": 40000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "10187": {
+          "minPrice": 900000000,
+          "maxPrice": 900000000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "11603": {
+          "minPrice": 550000,
+          "maxPrice": 550000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "12713": {
+          "minPrice": 300000,
+          "maxPrice": 300000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "13009": {
+          "minPrice": 500000,
+          "maxPrice": 500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "13035": {
+          "minPrice": 500000,
+          "maxPrice": 500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "13052": {
+          "minPrice": 300000000,
+          "maxPrice": 300000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "13056": {
+          "minPrice": 550000,
+          "maxPrice": 550000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "13059": {
+          "minPrice": 500000,
+          "maxPrice": 500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "13073": {
+          "minPrice": 200000,
+          "maxPrice": 200000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "13144": {
+          "minPrice": 500000,
+          "maxPrice": 500000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "15251": {
+          "minPrice": 1000000,
+          "maxPrice": 1000000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "16220": {
+          "minPrice": 270000,
+          "maxPrice": 270000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "16251": {
+          "minPrice": 300000,
+          "maxPrice": 300000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "16254": {
+          "minPrice": 300000,
+          "maxPrice": 300000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "21305": {
+          "minPrice": 2499999,
+          "maxPrice": 2499999,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "21841": {
+          "minPrice": 180000,
+          "maxPrice": 180000,
+          "totalQty": 35,
+          "listings": 35,
+          "time": 1796494055
+        },
+        "23746": {
+          "minPrice": 200000,
+          "maxPrice": 200000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "23747": {
+          "minPrice": 500000,
+          "maxPrice": 500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "24222": {
+          "minPrice": 550000,
+          "maxPrice": 550000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "24744": {
+          "minPrice": 200000000,
+          "maxPrice": 200000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "25220": {
+          "minPrice": 250000,
+          "maxPrice": 250000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "29960": {
+          "minPrice": 1000000000,
+          "maxPrice": 1000000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "30725": {
+          "minPrice": 20000000,
+          "maxPrice": 20000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "30727": {
+          "minPrice": 30000000,
+          "maxPrice": 30000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "30731": {
+          "minPrice": 900000000,
+          "maxPrice": 900000000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "30738": {
+          "minPrice": 3000000,
+          "maxPrice": 3000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "30739": {
+          "minPrice": 20000000,
+          "maxPrice": 20000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "30740": {
+          "minPrice": 300000000,
+          "maxPrice": 300000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "30741": {
+          "minPrice": 300000000,
+          "maxPrice": 300000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "31133": {
+          "minPrice": 650000,
+          "maxPrice": 650000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "31134": {
+          "minPrice": 5003000,
+          "maxPrice": 5003000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "31140": {
+          "minPrice": 650000,
+          "maxPrice": 650000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "31178": {
+          "minPrice": 650000,
+          "maxPrice": 650000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "31217": {
+          "minPrice": 900000000,
+          "maxPrice": 900000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "31219": {
+          "minPrice": 900000000,
+          "maxPrice": 900000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "31220": {
+          "minPrice": 900000000,
+          "maxPrice": 900000000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "31221": {
+          "minPrice": 300000000,
+          "maxPrice": 300000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "31223": {
+          "minPrice": 20000000,
+          "maxPrice": 20000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "31225": {
+          "minPrice": 20000000,
+          "maxPrice": 20000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "31238": {
+          "minPrice": 990000,
+          "maxPrice": 990000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "31285": {
+          "minPrice": 700000,
+          "maxPrice": 700000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "31295": {
+          "minPrice": 700000,
+          "maxPrice": 700000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "31306": {
+          "minPrice": 509999,
+          "maxPrice": 509999,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "36423": {
+          "minPrice": 80000,
+          "maxPrice": 80000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "37747": {
+          "minPrice": 350000,
+          "maxPrice": 350000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "37755": {
+          "minPrice": 450000,
+          "maxPrice": 450000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "37773": {
+          "minPrice": 750000,
+          "maxPrice": 750000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "37795": {
+          "minPrice": 400000,
+          "maxPrice": 400000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "37810": {
+          "minPrice": 2000000,
+          "maxPrice": 2000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "37813": {
+          "minPrice": 700000,
+          "maxPrice": 700000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "37820": {
+          "minPrice": 1500000,
+          "maxPrice": 2000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "40669": {
+          "minPrice": 750000,
+          "maxPrice": 750000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "40772": {
+          "minPrice": 3500000,
+          "maxPrice": 3500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "41599": {
+          "minPrice": 2500000,
+          "maxPrice": 2500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "43297": {
+          "minPrice": 310000,
+          "maxPrice": 310000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "44668": {
+          "minPrice": 400000,
+          "maxPrice": 400000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "44673": {
+          "minPrice": 400000,
+          "maxPrice": 400000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "44676": {
+          "minPrice": 750000,
+          "maxPrice": 750000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "54443": {
+          "minPrice": 5200000,
+          "maxPrice": 5200000,
+          "totalQty": 15,
+          "listings": 15,
+          "time": 1796494055
+        },
+        "54445": {
+          "minPrice": 25000000,
+          "maxPrice": 25000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "54446": {
+          "minPrice": 25000000,
+          "maxPrice": 25000000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "55030": {
+          "minPrice": 1500000,
+          "maxPrice": 1500000,
+          "totalQty": 8,
+          "listings": 8,
+          "time": 1796494055
+        },
+        "55052": {
+          "minPrice": 15000000,
+          "maxPrice": 15000000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "55365": {
+          "minPrice": 800000,
+          "maxPrice": 800000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "60217": {
+          "minPrice": 9799998,
+          "maxPrice": 9799999,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "60218": {
+          "minPrice": 10000000,
+          "maxPrice": 10000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "66980": {
+          "minPrice": 850000,
+          "maxPrice": 850000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "67236": {
+          "minPrice": 900000,
+          "maxPrice": 900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "70138": {
+          "minPrice": 50000000,
+          "maxPrice": 50000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "71715": {
+          "minPrice": 249998,
+          "maxPrice": 249998,
+          "totalQty": 21,
+          "listings": 21,
+          "time": 1796494055
+        },
+        "82112": {
+          "minPrice": 850000,
+          "maxPrice": 850000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82446": {
+          "minPrice": 120000000,
+          "maxPrice": 120000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82905": {
+          "minPrice": 1500000,
+          "maxPrice": 1500000,
+          "totalQty": 9,
+          "listings": 9,
+          "time": 1796494055
+        },
+        "82908": {
+          "minPrice": 1500000,
+          "maxPrice": 1500000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "82910": {
+          "minPrice": 1500000,
+          "maxPrice": 1500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "83793": {
+          "minPrice": 5000000,
+          "maxPrice": 5000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "85832": {
+          "minPrice": 2999900,
+          "maxPrice": 2999900,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "87424": {
+          "minPrice": 9000000,
+          "maxPrice": 9000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "87425": {
+          "minPrice": 6500000,
+          "maxPrice": 6500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "87451": {
+          "minPrice": 4000000,
+          "maxPrice": 4000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "87454": {
+          "minPrice": 9009999,
+          "maxPrice": 9009999,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "87487": {
+          "minPrice": 15000000,
+          "maxPrice": 15000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "87641": {
+          "minPrice": 1200000,
+          "maxPrice": 1200000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "88148": {
+          "minPrice": 279999,
+          "maxPrice": 279999,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "90472": {
+          "minPrice": 5000000,
+          "maxPrice": 5000000,
+          "totalQty": 6,
+          "listings": 6,
+          "time": 1796494055
+        },
+        "90478": {
+          "minPrice": 5000000,
+          "maxPrice": 5000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "90479": {
+          "minPrice": 5000000,
+          "maxPrice": 5000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "90485": {
+          "minPrice": 5000000,
+          "maxPrice": 5000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "90486": {
+          "minPrice": 5000000,
+          "maxPrice": 5000000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "90494": {
+          "minPrice": 5000000,
+          "maxPrice": 5000000,
+          "totalQty": 5,
+          "listings": 5,
+          "time": 1796494055
+        },
+        "90724": {
+          "minPrice": 50000000,
+          "maxPrice": 50000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "90900": {
+          "minPrice": 299999,
+          "maxPrice": 299999,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "90902": {
+          "minPrice": 29999,
+          "maxPrice": 29999,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "90904": {
+          "minPrice": 8000000,
+          "maxPrice": 8000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94588": {
+          "minPrice": 99990000,
+          "maxPrice": 99990000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94934": {
+          "minPrice": 8839999,
+          "maxPrice": 8839999,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "95416": {
+          "minPrice": 5000000000,
+          "maxPrice": 5000000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "104209": {
+          "minPrice": 199999,
+          "maxPrice": 199999,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "104227": {
+          "minPrice": 9000000,
+          "maxPrice": 9000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "104244": {
+          "minPrice": 89999,
+          "maxPrice": 90000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82800:1156": {
+          "minPrice": 49999999,
+          "maxPrice": 50000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "98613:491": {
+          "minPrice": 88880000,
+          "maxPrice": 88880000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98609:491": {
+          "minPrice": 90000000,
+          "maxPrice": 90000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98615:491": {
+          "minPrice": 100000000,
+          "maxPrice": 100000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98616:491": {
+          "minPrice": 145009999,
+          "maxPrice": 149800000,
+          "totalQty": 4,
+          "listings": 4,
+          "time": 1796494055
+        },
+        "98607:491": {
+          "minPrice": 195000000,
+          "maxPrice": 200000000,
+          "totalQty": 5,
+          "listings": 5,
+          "time": 1796494055
+        },
+        "94592:465": {
+          "minPrice": 700000000,
+          "maxPrice": 700000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82800:1152": {
+          "minPrice": 15000000,
+          "maxPrice": 15000000,
+          "totalQty": 9,
+          "listings": 9,
+          "time": 1796494055
+        },
+        "82800:1153": {
+          "minPrice": 15000000,
+          "maxPrice": 15000000,
+          "totalQty": 6,
+          "listings": 6,
+          "time": 1796494055
+        },
+        "82800:1234": {
+          "minPrice": 15000000,
+          "maxPrice": 15000000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "82800:792": {
+          "minPrice": 4500000,
+          "maxPrice": 4500000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82800:193": {
+          "minPrice": 4500000,
+          "maxPrice": 4500000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82800:266": {
+          "minPrice": 13000000,
+          "maxPrice": 13000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82800:1144": {
+          "minPrice": 15000000,
+          "maxPrice": 15000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82800:236": {
+          "minPrice": 4500000,
+          "maxPrice": 4500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82800:1235": {
+          "minPrice": 15000000,
+          "maxPrice": 15000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82800:309": {
+          "minPrice": 13000000,
+          "maxPrice": 13000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82800:1151": {
+          "minPrice": 15000000,
+          "maxPrice": 15000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82800:306": {
+          "minPrice": 3500000,
+          "maxPrice": 3500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82800:262": {
+          "minPrice": 8900000,
+          "maxPrice": 8900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82800:286": {
+          "minPrice": 3500000,
+          "maxPrice": 3500000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82800:1149": {
+          "minPrice": 1999999,
+          "maxPrice": 2000000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "82800:1329": {
+          "minPrice": 5000000,
+          "maxPrice": 5000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98612:491": {
+          "minPrice": 145000000,
+          "maxPrice": 145000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82800:162": {
+          "minPrice": 3499991,
+          "maxPrice": 3499992,
+          "totalQty": 14,
+          "listings": 14,
+          "time": 1796494055
+        },
+        "82800:310": {
+          "minPrice": 12999991,
+          "maxPrice": 12999992,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82800:43": {
+          "minPrice": 10000000,
+          "maxPrice": 10000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82800:68": {
+          "minPrice": 10000000,
+          "maxPrice": 10000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82800:211": {
+          "minPrice": 5009973,
+          "maxPrice": 5009973,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "82800:1213": {
+          "minPrice": 29999998,
+          "maxPrice": 29999998,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82800:381": {
+          "minPrice": 30009938,
+          "maxPrice": 30009938,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82800:834": {
+          "minPrice": 4999993,
+          "maxPrice": 4999993,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82800:1147": {
+          "minPrice": 15000000,
+          "maxPrice": 15000000,
+          "totalQty": 7,
+          "listings": 7,
+          "time": 1796494055
+        },
+        "82800:89": {
+          "minPrice": 4500000,
+          "maxPrice": 4500000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82800:1150": {
+          "minPrice": 4500000,
+          "maxPrice": 4500000,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        }
+      }
+    },
+    "lokholar": {
+      "CrossFaction": {
+        "2915": {
+          "minPrice": 100000000,
+          "maxPrice": 100000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "3869": {
+          "minPrice": 11000000,
+          "maxPrice": 11000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "7454": {
+          "minPrice": 4400000,
+          "maxPrice": 4400000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "21841": {
+          "minPrice": 1200000,
+          "maxPrice": 1200000,
+          "totalQty": 10,
+          "listings": 10,
+          "time": 1796494055
+        },
+        "22235": {
+          "minPrice": 9999788,
+          "maxPrice": 9999789,
+          "totalQty": 4,
+          "listings": 4,
+          "time": 1796494055
+        },
+        "23083": {
+          "minPrice": 99999590,
+          "maxPrice": 99999590,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "24585": {
+          "minPrice": 155550000,
+          "maxPrice": 155550000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "25024": {
+          "minPrice": 11000000,
+          "maxPrice": 11000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "25027": {
+          "minPrice": 990000,
+          "maxPrice": 990000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "25237": {
+          "minPrice": 9900000,
+          "maxPrice": 9900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "30738": {
+          "minPrice": 5500000,
+          "maxPrice": 5500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "31184": {
+          "minPrice": 770000,
+          "maxPrice": 770000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "31213": {
+          "minPrice": 7700000,
+          "maxPrice": 7700000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "31336": {
+          "minPrice": 2000000000,
+          "maxPrice": 2000000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "33154": {
+          "minPrice": 489699,
+          "maxPrice": 489699,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "34498": {
+          "minPrice": 999799,
+          "maxPrice": 999799,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "40768": {
+          "minPrice": 10000000,
+          "maxPrice": 10000000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "44732": {
+          "minPrice": 770000,
+          "maxPrice": 770000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "46707": {
+          "minPrice": 69999427,
+          "maxPrice": 69999430,
+          "totalQty": 7,
+          "listings": 7,
+          "time": 1796494055
+        },
+        "69843": {
+          "minPrice": 22000000,
+          "maxPrice": 22000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "70137": {
+          "minPrice": 99900000,
+          "maxPrice": 99900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "70908": {
+          "minPrice": 999999997,
+          "maxPrice": 999999997,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82446": {
+          "minPrice": 44999998,
+          "maxPrice": 44999999,
+          "totalQty": 12,
+          "listings": 12,
+          "time": 1796494055
+        },
+        "82453": {
+          "minPrice": 1399900000,
+          "maxPrice": 1399900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "83087": {
+          "minPrice": 350000000,
+          "maxPrice": 350000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "83088": {
+          "minPrice": 350000000,
+          "maxPrice": 350000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "83089": {
+          "minPrice": 350000000,
+          "maxPrice": 350000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "83090": {
+          "minPrice": 350000000,
+          "maxPrice": 350000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "87454": {
+          "minPrice": 3999999,
+          "maxPrice": 3999999,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "87650": {
+          "minPrice": 5500000,
+          "maxPrice": 5500000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "89587": {
+          "minPrice": 6999700,
+          "maxPrice": 6999700,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "90721": {
+          "minPrice": 4400000,
+          "maxPrice": 4400000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94263": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94264": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94269": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94271": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94272": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94273": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94274": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94275": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94276": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94277": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94278": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94279": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94280": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94573": {
+          "minPrice": 33330000,
+          "maxPrice": 33330000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94595": {
+          "minPrice": 1398400,
+          "maxPrice": 1398400,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "95416": {
+          "minPrice": 789900000,
+          "maxPrice": 790000000,
+          "totalQty": 4,
+          "listings": 4,
+          "time": 1796494055
+        },
+        "103977": {
+          "minPrice": 499985,
+          "maxPrice": 499986,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "82800:1149": {
+          "minPrice": 3300000,
+          "maxPrice": 3300000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82800:1233": {
+          "minPrice": 22220000,
+          "maxPrice": 22220000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "82800:1178": {
+          "minPrice": 22000000,
+          "maxPrice": 22000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "79329:445": {
+          "minPrice": 4999999,
+          "maxPrice": 19900000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "98603:491": {
+          "minPrice": 49990000,
+          "maxPrice": 49990000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "98605:491": {
+          "minPrice": 199800000,
+          "maxPrice": 199900000,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "98612:491": {
+          "minPrice": 44999997,
+          "maxPrice": 44999999,
+          "totalQty": 3,
+          "listings": 3,
+          "time": 1796494055
+        },
+        "98616:491": {
+          "minPrice": 44999997,
+          "maxPrice": 44999999,
+          "totalQty": 2,
+          "listings": 2,
+          "time": 1796494055
+        },
+        "94592:465": {
+          "minPrice": 399900000,
+          "maxPrice": 399900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94585:465": {
+          "minPrice": 399900000,
+          "maxPrice": 399900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "94591:465": {
+          "minPrice": 399900000,
+          "maxPrice": 399900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98601:491": {
+          "minPrice": 250000000,
+          "maxPrice": 250000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98604:491": {
+          "minPrice": 250000000,
+          "maxPrice": 250000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98600:491": {
+          "minPrice": 250000000,
+          "maxPrice": 250000000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98609:491": {
+          "minPrice": 199900000,
+          "maxPrice": 199900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98613:491": {
+          "minPrice": 199900000,
+          "maxPrice": 199900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98610:491": {
+          "minPrice": 199900000,
+          "maxPrice": 199900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98614:491": {
+          "minPrice": 199900000,
+          "maxPrice": 199900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "79327:445": {
+          "minPrice": 79900000,
+          "maxPrice": 79900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "79331:445": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "79330:445": {
+          "minPrice": 39900000,
+          "maxPrice": 39900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98599:491": {
+          "minPrice": 79900000,
+          "maxPrice": 79900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98607:491": {
+          "minPrice": 79900000,
+          "maxPrice": 79900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98602:491": {
+          "minPrice": 79900000,
+          "maxPrice": 79900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98606:491": {
+          "minPrice": 79900000,
+          "maxPrice": 79900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98608:491": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98615:491": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        },
+        "98611:491": {
+          "minPrice": 59900000,
+          "maxPrice": 59900000,
+          "totalQty": 1,
+          "listings": 1,
+          "time": 1796494055
+        }
+      }
+    },
+    "iceblood": {
+      "CrossFaction": {}
+    },
+    "ragnaros": {
+      "CrossFaction": {}
+    },
+    "frostmourne": {
+      "CrossFaction": {}
+    }
+  },
+  "markets": {
+    "shimmering-flats": {
+      "CrossFaction": {
+        "status": "available",
+        "upstreamListings": 369
+      }
+    },
+    "lokholar": {
+      "CrossFaction": {
+        "status": "available",
+        "upstreamListings": 120
+      }
+    },
+    "iceblood": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "ragnaros": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    },
+    "frostmourne": {
+      "CrossFaction": {
+        "status": "unavailable",
+        "upstreamListings": 0,
+        "errors": [
+          "missing auctions array"
+        ]
+      }
+    }
+  },
+  "connectedRealms": {
+    "4417": {
+      "connectedRealmId": 4417,
+      "primarySlug": "shimmering-flats",
+      "slugs": [
+        "shimmering-flats"
+      ],
+      "fallback": "shimmering-flats"
+    },
+    "4419": {
+      "connectedRealmId": 4419,
+      "primarySlug": "lokholar",
+      "slugs": [
+        "lokholar"
+      ],
+      "fallback": "lokholar"
+    },
+    "4420": {
+      "connectedRealmId": 4420,
+      "primarySlug": "iceblood",
+      "slugs": [
+        "iceblood"
+      ],
+      "fallback": "iceblood"
+    },
+    "4421": {
+      "connectedRealmId": 4421,
+      "primarySlug": "ragnaros",
+      "slugs": [
+        "ragnaros"
+      ],
+      "fallback": "ragnaros"
+    },
+    "4840": {
+      "connectedRealmId": 4840,
+      "primarySlug": "frostmourne",
+      "slugs": [
+        "frostmourne"
+      ],
+      "fallback": "frostmourne"
+    }
+  },
+  "stats": {
+    "totalItems": 225,
+    "totalVolume": 489,
+    "status": "live"
+  }
+}
