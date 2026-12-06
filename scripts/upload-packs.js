@@ -35,6 +35,25 @@ function resolveVersionIds(catalog, spec) {
   return ids;
 }
 
+// Fail the daily upload when the compiler emitted a market pack without a matching
+// CurseForge project ID. This keeps newly added realms/markets from silently staying offline.
+function validatePackCoverage(manifest, distDir, dateStr) {
+  const suffix = `-${dateStr}.zip`;
+  const projectByPack = new Map(manifest.projects.map((project) => [project.pack, project]));
+  const archives = fs.readdirSync(distDir)
+    .filter((name) => name.startsWith('MarketSyncData_') && name.endsWith(suffix))
+    .filter((name) => fs.statSync(path.join(distDir, name)).isFile());
+  const missing = archives.filter((archive) => {
+    const pack = archive.slice(0, -suffix.length);
+    const projectId = projectByPack.get(pack)?.curseforgeProjectId;
+    return !Number.isSafeInteger(projectId) || projectId <= 0;
+  });
+  if (missing.length) {
+    throw new Error('Generated data pack(s) are missing a valid CurseForge project mapping: ' + missing.join(', '));
+  }
+  return archives.length;
+}
+
 // Every archive the day could upload, with where it goes or why it is skipped.
 function planUploads(manifest, distDir, dateStr, summary) {
   const plan = [];
@@ -90,6 +109,8 @@ async function main() {
   const summaryPath = path.join(DIST_DIR, 'compile-summary.json');
   const summary = fs.existsSync(summaryPath) ? JSON.parse(fs.readFileSync(summaryPath, 'utf8')) : null;
   const plan = planUploads(manifest, DIST_DIR, dateStr, summary);
+  const mappedPackCount = validatePackCoverage(manifest, DIST_DIR, dateStr);
+  console.log(`[CurseForge] ${mappedPackCount} generated pack archive(s) have project IDs.`);
   const token = process.env.CURSEFORGE_TOKEN || process.env.CF_API_TOKEN;
 
   let catalog = null;
@@ -131,4 +152,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { resolveVersionIds, planUploads };
+module.exports = { resolveVersionIds, planUploads, validatePackCoverage };
