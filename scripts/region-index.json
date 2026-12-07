@@ -1,6 +1,6 @@
 {
   "$comment": "Realms and rulesets outside the US that still need data packs. Built from the Blizzard API by scripts/index-regions.js.com/<version>/<region>/server-status) on 2026-11-29. Realm names are as listed there; slugs are derived from names and the connected-realm groups are not known yet. scripts/index-regions.js replaces this file with the Blizzard API's connected-realm groups (run by .github/workflows/index-regions.yml). category is the status page's label: Legacy realms are locked to new characters and may share an auction house with an active realm.",
-  "updated": "2026-12-03",
+  "updated": "2026-12-07",
   "source": "api",
   "regions": {
     "eu": {
@@ -363,7 +363,7 @@
               "name": "소금 평원",
               "slug": "shimmering-flats",
               "category": "Korea",
-              "type": "PvE"
+              "type": "PvP"
             }
           ]
         },
@@ -395,7 +395,7 @@
             {
               "name": "伊弗斯",
               "slug": "ivus",
-              "category": "Taiwan",
+              "category": "Global",
               "type": "PvE"
             }
           ]
@@ -428,7 +428,7 @@
             {
               "name": "烏蘇雷",
               "slug": "wushoolay",
-              "category": "Taiwan",
+              "category": "Global",
               "type": "PvE"
             }
           ]
@@ -439,7 +439,7 @@
             {
               "name": "瑪拉頓",
               "slug": "maraudon",
-              "category": "Taiwan",
+              "category": "Global",
               "type": "PvE"
             }
           ]
