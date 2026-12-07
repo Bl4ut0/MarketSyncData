@@ -241,6 +241,7 @@ function compileFlavor(flavor, now = new Date()) {
   const todayIdx = Math.floor(unixNow / 86400);
 
   const mergedPartitions = {};
+  const latestScanByPartition = {};
   let blocksMerged = 0;
   let blocksExcluded = 0;
   const latestRealmsByRegion = {};
@@ -277,6 +278,9 @@ function compileFlavor(flavor, now = new Date()) {
 
               for (const [itemKey, entry] of Object.entries(items)) {
                 const obsTime = entry.time || block.timestamp;
+                if (block.stats?.status !== 'simulated' && entry.minPrice > 0 && Number.isFinite(obsTime)) {
+                  latestScanByPartition[partitionKey] = Math.max(latestScanByPartition[partitionKey] || 0, obsTime);
+                }
                 if (!partition[itemKey]) partition[itemKey] = { m: entry.minPrice, q: entry.totalQty, t: obsTime, days: {} };
                 const existing = partition[itemKey];
                 if (obsTime >= existing.t) {
@@ -426,6 +430,8 @@ function compileFlavor(flavor, now = new Date()) {
         `## X-Category: Auction & Economy`,
         `## X-Part-Of: MarketSync`,
         `## X-PackDate: ${dateStr}`,
+        // Login compares the character's market scan time, independently of Neutral data and build time.
+        `## X-PackLastSlot: ${latestScanByPartition[pack.own] || 0}`,
         ``,
         `${pack.name}.lua`,
         ``
