@@ -27,6 +27,13 @@ function keyFor(repoPath) {
   return repoPath.replace(/\\/g, '/');
 }
 
+/**
+ * R2 is the long-term archive. A file removed from git (for example a capture trimmed after
+ * 90 days by scripts/trim-archive.js) must stay in R2, so deletions are mirrored only for
+ * reports that are rebuilt and pruned on purpose.
+ */
+const PRUNABLE_PREFIXES = [`${DATASETS}/analytics/`];
+
 function parseNameStatus(text) {
   const actions = [];
   for (const line of text.split(/\r?\n/)) {
@@ -34,8 +41,9 @@ function parseNameStatus(text) {
     const [status, ...rest] = line.split('\t');
     const file = rest.join('\t');
     if (!file.startsWith(`${DATASETS}/`)) continue;
-    if (status === 'D') actions.push({ op: 'delete', key: keyFor(file) });
-    else if (/^[AMT]/.test(status)) actions.push({ op: 'put', file, key: keyFor(file) });
+    if (status === 'D') {
+      if (PRUNABLE_PREFIXES.some((prefix) => file.startsWith(prefix))) actions.push({ op: 'delete', key: keyFor(file) });
+    } else if (/^[AMT]/.test(status)) actions.push({ op: 'put', file, key: keyFor(file) });
   }
   return actions;
 }

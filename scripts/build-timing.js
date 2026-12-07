@@ -43,8 +43,14 @@ function buildRegion(dataDir, outputDir, region, flavor, blocks) {
   const markets = new Map();
   const generatedAt = Math.floor(Date.now() / 1000);
   let read = 0;
+  let archived = 0;
 
   for (const block of blocks) {
+    // Captures older than the GitHub window live only in R2 (scripts/trim-archive.js).
+    if (!fs.existsSync(path.join(dataDir, block.path.slice('datasets/'.length)))) {
+      archived += 1;
+      continue;
+    }
     let snapshot;
     try {
       snapshot = readCapture(dataDir, block);
@@ -85,7 +91,7 @@ function buildRegion(dataDir, outputDir, region, flavor, blocks) {
     fs.writeFileSync(path.join(output, `${faction}.json`), JSON.stringify(report));
     written += 1;
   }
-  console.log(`[Timing] ${region}/${flavor}: read ${read} captures, wrote ${written} market reports.`);
+  console.log(`[Timing] ${region}/${flavor}: read ${read} captures (${archived} archived in R2 only), wrote ${written} market reports.`);
   return written;
 }
 

@@ -23,13 +23,14 @@ assert.strictEqual(keyFor('datasets\\timing\\v1\\forever\\pvp\\Horde.json'), 'da
 console.log('PASS only dataset paths are synced, deletes are kept, keys mirror repo paths');
 
 const listFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'r2-list-')), 'changes.txt');
-fs.writeFileSync(listFile, 'M\tdatasets/index.json\nD\tdatasets/old.json\n');
+fs.writeFileSync(listFile, 'M\tdatasets/index.json\nD\tdatasets/analytics/v2/old.json\nD\tdatasets/forever/2026-01-01/00-00.json\n');
 const run = spawnSync(process.execPath, [path.join(__dirname, '../scripts/r2-sync.js'), '--list', listFile, '--dry-run'], {
   encoding: 'utf8',
 });
 assert.strictEqual(run.status, 0, run.stderr);
 assert.ok(run.stdout.includes('PUT datasets/index.json'), run.stdout);
-assert.ok(run.stdout.includes('DELETE datasets/old.json'), run.stdout);
+assert.ok(run.stdout.includes('DELETE datasets/analytics/v2/old.json'), run.stdout);
+assert.ok(!run.stdout.includes('DELETE datasets/forever/'), 'captures removed from git stay in R2: ' + run.stdout);
 console.log('PASS dry run lists the planned uploads and deletes');
 fs.rmSync(path.dirname(listFile), { recursive: true, force: true });
 

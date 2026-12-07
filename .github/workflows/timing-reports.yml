@@ -1,8 +1,10 @@
 name: Timing reports
 
-# Daily best buy and sell hours per item, built from the whole archive (scripts/build-timing.js).
-# Commits datasets/timing/ and mirrors it to R2 once the R2_* secrets exist. It shares the
-# harvest concurrency group, so its push never overlaps an hourly commit.
+# Daily best buy and sell hours per item (scripts/build-timing.js), built from the captures
+# kept on GitHub. First trims captures older than 90 days from git once they are confirmed in
+# R2 (scripts/trim-archive.js), which keeps the long-term archive. Commits both and mirrors
+# the timing reports to R2. It shares the harvest concurrency group, so its push never
+# overlaps an hourly commit.
 on:
   schedule:
     # Off the hourly harvest minutes (:12, :42) and the data packs run (07:10).
@@ -29,6 +31,18 @@ jobs:
         with:
           fetch-depth: 1
 
+      # Removes captures older than 90 days (plus a 2-day margin) from git, only for files already
+      # in R2. The pack build reads only the last 90 days, so packs do not change. R2 keeps them:
+      # scripts/r2-sync.js never mirrors a capture deletion.
+      - name: Trim Captures Older Than 90 Days
+        if: env.R2_ENABLED == 'true'
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: node scripts/trim-archive.js
+
       - name: Build Timing Reports
         run: node scripts/build-timing.js
 
@@ -37,8 +51,10 @@ jobs:
           git config --local user.name "MarketSync Harvester"
           git config --local user.email "harvester@marketsync.local"
           git add datasets/timing/
+          # Captures the trim step removed (already stored in R2).
+          git add -u datasets/
           git diff --cached --name-status -- datasets/ > "$RUNNER_TEMP/r2-changes.txt"
-          git commit -m "chore(data): refresh best buy and sell timing reports ($(date -u +%Y-%m-%d))" || echo "No changes to commit"
+          git commit -m "chore(data): refresh timing reports and trim captures older than 90 days ($(date -u +%Y-%m-%d))" || echo "No changes to commit"
           git pull --rebase
           git push
 
