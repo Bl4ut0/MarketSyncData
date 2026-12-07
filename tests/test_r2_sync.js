@@ -32,3 +32,15 @@ assert.ok(run.stdout.includes('PUT datasets/index.json'), run.stdout);
 assert.ok(run.stdout.includes('DELETE datasets/old.json'), run.stdout);
 console.log('PASS dry run lists the planned uploads and deletes');
 fs.rmSync(path.dirname(listFile), { recursive: true, force: true });
+
+// --dir uploads a local tree under a key prefix (used for the price shards).
+const shardDir = fs.mkdtempSync(path.join(os.tmpdir(), 'r2-dir-'));
+fs.mkdirSync(path.join(shardDir, 'prices', 'v1', 'forever', 'us'), { recursive: true });
+fs.writeFileSync(path.join(shardDir, 'prices', 'v1', 'forever', 'us', 'shard-7.json'), '{}');
+const dirRun = spawnSync(process.execPath, [path.join(__dirname, '../scripts/r2-sync.js'), '--dir', shardDir, '--prefix', '', '--dry-run'], {
+  encoding: 'utf8',
+});
+assert.strictEqual(dirRun.status, 0, dirRun.stderr);
+assert.ok(dirRun.stdout.includes('PUT prices/v1/forever/us/shard-7.json'), dirRun.stdout);
+console.log('PASS --dir uploads a tree under the given key prefix');
+fs.rmSync(shardDir, { recursive: true, force: true });

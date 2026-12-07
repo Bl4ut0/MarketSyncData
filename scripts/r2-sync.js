@@ -5,6 +5,8 @@
 //
 //   node scripts/r2-sync.js --list changes.txt   upload/delete the paths in a git name-status list
 //   node scripts/r2-sync.js --all                upload every file under datasets/ (one-time backfill)
+//   node scripts/r2-sync.js --dir <dir> --prefix <p>   upload every file under <dir> to keys <p><relative path>
+//                                                 (price shards: --dir <tmp>/marketsync-prices --prefix '')
 //   add --dry-run to print the planned commands without calling aws
 //
 // Needs the AWS CLI and these environment variables (GitHub secrets in the workflows):
@@ -36,6 +38,19 @@ function parseNameStatus(text) {
   return actions;
 }
 
+function listDirFiles(dir, prefix) {
+  const out = [];
+  const walk = (current) => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else out.push({ op: 'put', abs: full, key: prefix + path.relative(dir, full).split(path.sep).join('/') });
+    }
+  };
+  walk(dir);
+  return out;
+}
+
 function listAllFiles(dir = path.join(ROOT, DATASETS)) {
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -61,7 +76,7 @@ function endpoint() {
 }
 
 function uploadPut(action, dryRun, staging) {
-  const absolute = path.join(ROOT, action.file);
+  const absolute = action.abs ?? path.join(ROOT, action.file);
   const gz = path.join(staging, `${Math.random().toString(36).slice(2)}.gz`);
   const body = zlib.gzipSync(fs.readFileSync(absolute), { level: 6 });
   const args = [
@@ -121,8 +136,13 @@ function run(actions, { dryRun = false } = {}) {
 function main(argv) {
   const dryRun = argv.includes('--dry-run');
   let actions;
+  const dirIndex = argv.indexOf('--dir');
   if (argv.includes('--all')) {
     actions = listAllFiles();
+  } else if (dirIndex >= 0 && argv[dirIndex + 1]) {
+    const prefixIndex = argv.indexOf('--prefix');
+    const prefix = prefixIndex >= 0 ? (argv[prefixIndex + 1] ?? '') : '';
+    actions = listDirFiles(path.resolve(argv[dirIndex + 1]), prefix);
   } else {
     const listIndex = argv.indexOf('--list');
     if (listIndex < 0 || !argv[listIndex + 1]) {
@@ -147,4 +167,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { parseNameStatus, keyFor, listAllFiles };
+module.exports = { parseNameStatus, keyFor, listAllFiles, listDirFiles };
