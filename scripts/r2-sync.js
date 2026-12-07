@@ -15,10 +15,12 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const zlib = require('node:zlib');
-const { spawnSync } = require('node:child_process');
+const { spawn } = require('node:child_process');
 
 const DATASETS = 'datasets';
 const ROOT = path.join(__dirname, '..');
+const DEFAULT_CONCURRENCY = Math.max(1, parseInt(process.env.R2_SYNC_CONCURRENCY || '12', 10) || 12);
+const MAX_ATTEMPTS = 3;
 
 /** Repo path (datasets/...) to R2 key. Keys match the path the Worker requests. */
 function keyFor(repoPath) {
@@ -51,14 +53,20 @@ function listDirFiles(dir, prefix) {
   return out;
 }
 
-function listAllFiles(dir = path.join(ROOT, DATASETS)) {
+function listAllFiles(dir = path.join(ROOT, DATASETS), root = ROOT) {
   const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...listAllFiles(full));
-    else out.push(path.relative(ROOT, full).split(path.sep).join('/'));
-  }
-  return out.map((file) => ({ op: 'put', file, key: keyFor(file) }));
+  const walk = (current) => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else {
+        const file = path.relative(root, full).split(path.sep).join('/');
+        out.push({ op: 'put', file, key: keyFor(file) });
+      }
+    }
+  };
+  walk(dir);
+  return out;
 }
 
 function awsEnv() {
@@ -75,10 +83,38 @@ function endpoint() {
   return `https://${process.env.CF_ACCOUNT_ID}.r2.cloudflarestorage.com`;
 }
 
-function uploadPut(action, dryRun, staging) {
+function runAws(args, env) {
+  return new Promise((resolve) => {
+    const child = spawn('aws', args, { env, stdio: ['ignore', 'ignore', 'pipe'] });
+    let stderr = '';
+    child.stderr.on('data', (chunk) => { stderr += chunk; });
+    child.on('error', (error) => resolve({ status: 1, stderr: error.message }));
+    child.on('close', (code) => resolve({ status: code ?? 1, stderr }));
+  });
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function runAwsWithRetry(args, env) {
+  let result;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    result = await runAws(args, env);
+    if (result.status === 0) return result;
+    if (attempt < MAX_ATTEMPTS) await sleep(500 * attempt);
+  }
+  return result;
+}
+
+async function uploadPut(action, dryRun, staging, env, seq) {
   const absolute = action.abs ?? path.join(ROOT, action.file);
-  const gz = path.join(staging, `${Math.random().toString(36).slice(2)}.gz`);
   const body = zlib.gzipSync(fs.readFileSync(absolute), { level: 6 });
+  if (dryRun) {
+    console.log(`PUT ${action.key} (${body.length} bytes gzipped)`);
+    return true;
+  }
+  const gz = path.join(staging, `${seq}.gz`);
   const args = [
     's3', 'cp', gz, `s3://${process.env.R2_BUCKET}/${action.key}`,
     '--endpoint-url', endpoint(),
@@ -86,46 +122,61 @@ function uploadPut(action, dryRun, staging) {
     '--content-encoding', 'gzip',
     '--only-show-errors',
   ];
-  if (dryRun) {
-    console.log(`PUT ${action.key} (${body.length} bytes gzipped)`);
-    return true;
-  }
   fs.writeFileSync(gz, body);
-  const result = spawnSync('aws', args, { env: awsEnv(), encoding: 'utf8' });
-  fs.rmSync(gz, { force: true });
-  if (result.status !== 0) {
-    console.error(`FAILED PUT ${action.key}: ${result.stderr || result.error?.message}`);
-    return false;
+  try {
+    const result = await runAwsWithRetry(args, env);
+    if (result.status !== 0) {
+      console.error(`FAILED PUT ${action.key}: ${result.stderr}`);
+      return false;
+    }
+    return true;
+  } finally {
+    fs.rmSync(gz, { force: true });
   }
-  return true;
 }
 
-function uploadDelete(action, dryRun) {
+async function uploadDelete(action, dryRun, env) {
   if (dryRun) {
     console.log(`DELETE ${action.key}`);
     return true;
   }
-  const result = spawnSync('aws', [
+  const result = await runAwsWithRetry([
     's3', 'rm', `s3://${process.env.R2_BUCKET}/${action.key}`,
     '--endpoint-url', endpoint(), '--only-show-errors',
-  ], { env: awsEnv(), encoding: 'utf8' });
+  ], env);
   if (result.status !== 0) {
-    console.error(`FAILED DELETE ${action.key}: ${result.stderr || result.error?.message}`);
+    console.error(`FAILED DELETE ${action.key}: ${result.stderr}`);
     return false;
   }
   return true;
 }
 
-function run(actions, { dryRun = false } = {}) {
+async function run(actions, { dryRun = false, concurrency = DEFAULT_CONCURRENCY } = {}) {
   const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'r2-sync-'));
+  const env = awsEnv();
   let ok = 0;
   let failed = 0;
+  let nextIndex = 0;
+  const total = actions.length;
+  const workers = dryRun ? 1 : Math.min(Math.max(1, concurrency), Math.max(1, total));
   try {
-    for (const action of actions) {
-      const done = action.op === 'put' ? uploadPut(action, dryRun, staging) : uploadDelete(action, dryRun);
-      if (done) ok += 1;
-      else failed += 1;
-    }
+    const worker = async () => {
+      while (true) {
+        const index = nextIndex;
+        nextIndex += 1;
+        if (index >= total) return;
+        const action = actions[index];
+        const done = action.op === 'put'
+          ? await uploadPut(action, dryRun, staging, env, index)
+          : await uploadDelete(action, dryRun, env);
+        if (done) ok += 1;
+        else failed += 1;
+        if (!dryRun && total >= 250 && (ok + failed) % 250 === 0) {
+          console.log(`[R2] progress: ${ok + failed}/${total} (${ok} done, ${failed} failed)`);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: workers }, () => worker()));
   } finally {
     fs.rmSync(staging, { recursive: true, force: true });
   }
@@ -133,8 +184,12 @@ function run(actions, { dryRun = false } = {}) {
   return failed;
 }
 
-function main(argv) {
+async function main(argv) {
   const dryRun = argv.includes('--dry-run');
+  const concIndex = argv.indexOf('--concurrency');
+  const concurrency = concIndex >= 0 && argv[concIndex + 1]
+    ? Math.max(1, parseInt(argv[concIndex + 1], 10) || DEFAULT_CONCURRENCY)
+    : DEFAULT_CONCURRENCY;
   let actions;
   const dirIndex = argv.indexOf('--dir');
   if (argv.includes('--all')) {
@@ -155,16 +210,16 @@ function main(argv) {
       if (!process.env[name]) throw new Error(`Missing ${name}`);
     }
   }
-  return run(actions, { dryRun });
+  return run(actions, { dryRun, concurrency });
 }
 
 if (require.main === module) {
-  try {
-    process.exitCode = main(process.argv.slice(2)) > 0 ? 1 : 0;
-  } catch (error) {
-    console.error(error.message);
-    process.exitCode = 1;
-  }
+  main(process.argv.slice(2))
+    .then((failed) => { process.exitCode = failed > 0 ? 1 : 0; })
+    .catch((error) => {
+      console.error(error.message);
+      process.exitCode = 1;
+    });
 }
 
 module.exports = { parseNameStatus, keyFor, listAllFiles, listDirFiles };

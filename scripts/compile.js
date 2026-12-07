@@ -174,7 +174,24 @@ const HOT_DAYS = 7;
 const WARM_DAYS = 30;
 const b36 = n => Math.round(n).toString(36);
 
+function compactBuckets(buckets) {
+  if (buckets._s) return buckets;
+  let min = Infinity, max = 0, sum = 0, vol = 0, count = 0;
+  for (const o of Object.keys(buckets)) {
+    const { p, q } = buckets[o];
+    if (p < min) min = p;
+    if (p > max) max = p;
+    sum += p;
+    vol += q;
+    count++;
+  }
+  return { _s: true, min, max, sum, vol, count };
+}
+
 function dailySummary(buckets) {
+  if (buckets._s) {
+    return { min: buckets.min, max: buckets.max, avg: Math.floor(buckets.sum / buckets.count), vol: buckets.vol };
+  }
   let min = Infinity, max = 0, sum = 0, vol = 0, count = 0;
   for (const o of Object.keys(buckets)) {
     const { p, q } = buckets[o];
@@ -233,87 +250,35 @@ function regionSources(flavor) {
     }));
 }
 
-function compileFlavor(flavor, now = new Date()) {
-  const cutoffDate = new Date(now.getTime() - RETENTION_DAYS * 86400 * 1000).toISOString().slice(0, 10);
-  const dateStr = now.toISOString().slice(0, 10);
-  const versionTag = dateStr.replace(/-/g, '.');
-  const unixNow = Math.floor(now.getTime() / 1000);
-  const todayIdx = Math.floor(unixNow / 86400);
-
-  const mergedPartitions = {};
-  const latestScanByPartition = {};
-  let blocksMerged = 0;
-  let blocksExcluded = 0;
-  const latestRealmsByRegion = {};
-
-  for (const { region, flavorDir, prefix } of regionSources(flavor)) {
-  let latestRealms = latestRealmsByRegion[region] || null;
-  if (fs.existsSync(flavorDir)) {
-    const dateDirs = fs.readdirSync(flavorDir)
-      .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= cutoffDate)
-      .sort();
-
-    for (const dDir of dateDirs) {
-      const fullDateDir = path.join(flavorDir, dDir);
-      const blockFiles = fs.readdirSync(fullDateDir).filter(f => f.endsWith('.json')).sort();
-
-      for (const file of blockFiles) {
-        if (IsExcludedBlock(flavor, dDir, file, region)) {
-          blocksExcluded++;
-          continue;
-        }
-        try {
-          const block = JSON.parse(fs.readFileSync(path.join(fullDateDir, file), 'utf8'));
-          if (!block.rulesets) continue;
-          blocksMerged++;
-          if (block.connectedRealms && (!latestRealms || block.timestamp >= latestRealms.timestamp)) {
-            latestRealms = { timestamp: block.timestamp, map: block.connectedRealms };
-          }
-
-          for (const [rulesetKey, factions] of Object.entries(block.rulesets)) {
-            for (const [factionName, items] of Object.entries(factions)) {
-              const partitionKey = `${prefix}${rulesetKey}@${factionName}`;
-              if (!mergedPartitions[partitionKey]) mergedPartitions[partitionKey] = {};
-              const partition = mergedPartitions[partitionKey];
-
-              for (const [itemKey, entry] of Object.entries(items)) {
-                const obsTime = entry.time || block.timestamp;
-                if (block.stats?.status !== 'simulated' && entry.minPrice > 0 && Number.isFinite(obsTime)) {
-                  latestScanByPartition[partitionKey] = Math.max(latestScanByPartition[partitionKey] || 0, obsTime);
-                }
-                if (!partition[itemKey]) partition[itemKey] = { m: entry.minPrice, q: entry.totalQty, t: obsTime, days: {} };
-                const existing = partition[itemKey];
-                if (obsTime >= existing.t) {
-                  existing.m = entry.minPrice;
-                  existing.q = entry.totalQty;
-                  existing.t = obsTime;
-                }
-                // Every hourly snapshot is kept, in MarketSync's in-game granular format:
-                // days[scanDay][bucketOffset] = { p, q, t }. Scan day = floor(unix / 86400) and
-                // bucket offset = 30-minute slot within that day (0..47), as MarketSync computes them.
-                if (entry.minPrice > 0) {
-                  const dayIndex = Math.floor(obsTime / 86400);
-                  const offset = Math.floor((obsTime % 86400) / 1800);
-                  const dayBuckets = existing.days[dayIndex] || (existing.days[dayIndex] = {});
-                  const snap = dayBuckets[offset];
-                  if (!snap || obsTime >= snap.t) {
-                    dayBuckets[offset] = { p: entry.minPrice, q: entry.totalQty, t: obsTime };
-                  }
-                }
-              }
-            }
-          }
-        } catch (err) {
-          console.warn(`[Compiler] Error reading ${flavor}/${dDir}/${file}: ${err.message}`);
-        }
-      }
-    }
+function formatPartitionLua(partitionKey, items, todayIdx) {
+  // Lua 5.1 caps each function at 262143 constants, and every history string and key is one.
+  // Items are written in chunks, each inside its own function, so no single function overflows.
+  const CONSTANT_BUDGET = 150000;
+  const keys = Object.keys(items);
+  let body = `MarketSyncDataDB["${partitionKey}"] = MarketSyncDataDB["${partitionKey}"] or {}\n`;
+  let chunk = [];
+  let budget = 0;
+  const flush = () => {
+    if (chunk.length === 0) return;
+    body += `;(function(t)\n${chunk.join('')}end)(MarketSyncDataDB["${partitionKey}"])\n`;
+    chunk = [];
+    budget = 0;
+  };
+  for (const key of keys) {
+    const e = items[key];
+    const hist = tieredHistory(e.days, todayIdx);
+    // Rough constant cost: key, m, q, t, plus a key and value string per history entry.
+    const cost = 4 + 2 * hist.length;
+    if (budget + cost > CONSTANT_BUDGET) flush();
+    budget += cost;
+    chunk.push(`  t["${key}"] = { m = ${e.m}, q = ${e.q}, t = ${e.t}, h = { ${hist.join(', ')} } }\n`);
   }
+  flush();
+  body += `\n`;
+  return body;
+}
 
-  latestRealmsByRegion[region] = latestRealms;
-  }
-
-  // Generate Lua table
+function buildHeaderLua(flavor, dateStr, versionTag, unixNow, now, blocksMerged, blocksExcluded) {
   let lua = `-- ============================================================================\n`;
   lua += `-- MarketSyncData (${flavor}) - 90-Day Compiled Auction Dataset (${dateStr})\n`;
   lua += `-- ============================================================================\n`;
@@ -324,56 +289,185 @@ function compileFlavor(flavor, now = new Date()) {
   lua += `MarketSyncData.generatedAt = ${unixNow}\n`;
   lua += `MarketSyncData.version = "${versionTag}"\n`;
   lua += `MarketSyncData.flavor = "${flavor}"\n\n`;
+  return lua;
+}
 
-  // Header shared by the single file and every Forever pack.
-  const headerLua = lua;
-
-  // Lua 5.1 caps each function at 262143 constants, and every history string and key is one.
-  // Items are written in chunks, each inside its own function, so no single function overflows.
-  const CONSTANT_BUDGET = 150000;
-  let totalUniqueItems = 0;
-  const partitionLua = {};
-  for (const [partitionKey, items] of Object.entries(mergedPartitions)) {
-    if (!IsBuildablePartition(flavor, partitionKey)) continue;
-    const keys = Object.keys(items);
-    if (keys.length === 0) continue;
-    totalUniqueItems += keys.length;
-    let body = `MarketSyncDataDB["${partitionKey}"] = MarketSyncDataDB["${partitionKey}"] or {}\n`;
-    let chunk = [];
-    let budget = 0;
-    const flush = () => {
-      if (chunk.length === 0) return;
-      body += `;(function(t)\n${chunk.join('')}end)(MarketSyncDataDB["${partitionKey}"])\n`;
-      chunk = [];
-      budget = 0;
-    };
-    for (const key of keys) {
-      const e = items[key];
-      const hist = tieredHistory(e.days, todayIdx);
-      // Rough constant cost: key, m, q, t, plus a key and value string per history entry.
-      const cost = 4 + 2 * hist.length;
-      if (budget + cost > CONSTANT_BUDGET) flush();
-      budget += cost;
-      chunk.push(`  t["${key}"] = { m = ${e.m}, q = ${e.q}, t = ${e.t}, h = { ${hist.join(', ')} } }\n`);
+function compactOldDays(mergedPartitions, compactBeforeDayIdx) {
+  for (const partition of Object.values(mergedPartitions)) {
+    for (const item of Object.values(partition)) {
+      const days = item.days;
+      for (const dStr of Object.keys(days)) {
+        const d = Number(dStr);
+        if (d < compactBeforeDayIdx && !days[d]._s) {
+          days[d] = compactBuckets(days[d]);
+        }
+      }
     }
-    flush();
-    body += `\n`;
-    partitionLua[partitionKey] = body;
   }
+}
 
-  // Write to per-flavor build folder
+function compileFlavor(flavor, now = new Date()) {
+  const cutoffDate = new Date(now.getTime() - RETENTION_DAYS * 86400 * 1000).toISOString().slice(0, 10);
+  const dateStr = now.toISOString().slice(0, 10);
+  const versionTag = dateStr.replace(/-/g, '.');
+  const unixNow = Math.floor(now.getTime() / 1000);
+  const todayIdx = Math.floor(unixNow / 86400);
+
   const cfg = FLAVOR_CONFIG[flavor];
+  const splitPacks = flavor === 'forever' || flavor === 'classic' || flavor === 'retail';
   const buildAddonDir = path.join(BUILDS_DIR, cfg.label, 'MarketSyncData');
   if (!fs.existsSync(buildAddonDir)) fs.mkdirSync(buildAddonDir, { recursive: true });
-
-  // Copy Core.lua
   fs.copyFileSync(path.join(ADDON_DIR, 'Core.lua'), path.join(buildAddonDir, 'Core.lua'));
+
+  const packsDir = path.join(BUILDS_DIR, cfg.label, 'packs');
+  fs.rmSync(packsDir, { recursive: true, force: true });
+  if (splitPacks) fs.mkdirSync(packsDir, { recursive: true });
+
+  let blocksMerged = 0;
+  let blocksExcluded = 0;
+  let totalUniqueItems = 0;
+  const allPacks = [];
+  const allPartitions = [];
+  const latestRealmsByRegion = {};
+  const singleFileBodies = [];
+
+  // Process one region at a time and compact finished Warm/Cold days so memory stays bounded
+  // even across 90 days and all four regions (instead of holding every 30-min bucket in RAM).
+  for (const { region, flavorDir, prefix } of regionSources(flavor)) {
+    const mergedPartitions = {};
+    const latestScanByPartition = {};
+    let regionBlocksMerged = 0;
+    let regionBlocksExcluded = 0;
+    let latestRealms = null;
+
+    if (fs.existsSync(flavorDir)) {
+      const dateDirs = fs.readdirSync(flavorDir)
+        .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= cutoffDate)
+        .sort();
+
+      for (const dDir of dateDirs) {
+        const fullDateDir = path.join(flavorDir, dDir);
+        const blockFiles = fs.readdirSync(fullDateDir).filter(f => f.endsWith('.json')).sort();
+
+        for (const file of blockFiles) {
+          if (IsExcludedBlock(flavor, dDir, file, region)) {
+            regionBlocksExcluded++;
+            continue;
+          }
+          try {
+            const block = JSON.parse(fs.readFileSync(path.join(fullDateDir, file), 'utf8'));
+            if (!block.rulesets) continue;
+            regionBlocksMerged++;
+            if (block.connectedRealms && (!latestRealms || block.timestamp >= latestRealms.timestamp)) {
+              latestRealms = { timestamp: block.timestamp, map: block.connectedRealms };
+            }
+
+            for (const [rulesetKey, factions] of Object.entries(block.rulesets)) {
+              for (const [factionName, items] of Object.entries(factions)) {
+                const partitionKey = `${prefix}${rulesetKey}@${factionName}`;
+                if (!mergedPartitions[partitionKey]) mergedPartitions[partitionKey] = {};
+                const partition = mergedPartitions[partitionKey];
+
+                for (const [itemKey, entry] of Object.entries(items)) {
+                  const obsTime = entry.time || block.timestamp;
+                  if (block.stats?.status !== 'simulated' && entry.minPrice > 0 && Number.isFinite(obsTime)) {
+                    latestScanByPartition[partitionKey] = Math.max(latestScanByPartition[partitionKey] || 0, obsTime);
+                  }
+                  if (!partition[itemKey]) partition[itemKey] = { m: entry.minPrice, q: entry.totalQty, t: obsTime, days: {} };
+                  const existing = partition[itemKey];
+                  if (obsTime >= existing.t) {
+                    existing.m = entry.minPrice;
+                    existing.q = entry.totalQty;
+                    existing.t = obsTime;
+                  }
+                  // Every hourly snapshot is kept, in MarketSync's in-game granular format:
+                  // days[scanDay][bucketOffset] = { p, q, t }. Scan day = floor(unix / 86400) and
+                  // bucket offset = 30-minute slot within that day (0..47), as MarketSync computes them.
+                  if (entry.minPrice > 0) {
+                    const dayIndex = Math.floor(obsTime / 86400);
+                    const offset = Math.floor((obsTime % 86400) / 1800);
+                    const dayBuckets = existing.days[dayIndex] || (existing.days[dayIndex] = {});
+                    if (dayBuckets._s) {
+                      if (entry.minPrice < dayBuckets.min) dayBuckets.min = entry.minPrice;
+                      if (entry.minPrice > dayBuckets.max) dayBuckets.max = entry.minPrice;
+                      dayBuckets.sum += entry.minPrice;
+                      dayBuckets.vol += entry.totalQty;
+                      dayBuckets.count += 1;
+                    } else {
+                      const snap = dayBuckets[offset];
+                      if (!snap || obsTime >= snap.t) {
+                        dayBuckets[offset] = { p: entry.minPrice, q: entry.totalQty, t: obsTime };
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          } catch (err) {
+            console.warn(`[Compiler] Error reading ${flavor}/${dDir}/${file}: ${err.message}`);
+          }
+        }
+
+        // Compact days strictly older than this date directory minus 1 and outside the hot window.
+        const dirDayIdx = Math.floor(Date.parse(`${dDir}T00:00:00Z`) / 86400000);
+        const compactBefore = Math.min(dirDayIdx - 1, todayIdx - HOT_DAYS);
+        if (compactBefore > 0) compactOldDays(mergedPartitions, compactBefore);
+      }
+    }
+
+    blocksMerged += regionBlocksMerged;
+    blocksExcluded += regionBlocksExcluded;
+    latestRealmsByRegion[region] = latestRealms;
+
+    const partitionLua = {};
+    for (const partitionKey of Object.keys(mergedPartitions)) {
+      allPartitions.push(partitionKey);
+      const items = mergedPartitions[partitionKey];
+      delete mergedPartitions[partitionKey];
+      if (!IsBuildablePartition(flavor, partitionKey)) continue;
+      const count = Object.keys(items).length;
+      if (count === 0) continue;
+      totalUniqueItems += count;
+      partitionLua[partitionKey] = formatPartitionLua(partitionKey, items, todayIdx);
+    }
+
+    if (splitPacks) {
+      const regionRealms = latestRealms ? { [region]: latestRealms.map } : {};
+      const regionPacks = PlanPacks(flavor, Object.keys(partitionLua), regionRealms);
+      const headerLua = buildHeaderLua(flavor, dateStr, versionTag, unixNow, now, regionBlocksMerged, regionBlocksExcluded);
+      for (const pack of regionPacks) {
+        const packDir = path.join(packsDir, pack.name);
+        fs.mkdirSync(packDir, { recursive: true });
+        fs.writeFileSync(path.join(packDir, `${pack.name}.lua`), headerLua + pack.partitions.map(k => partitionLua[k]).join(''), 'utf8');
+        fs.writeFileSync(path.join(packDir, `${pack.name}.toc`), [
+          `## Interface: ${cfg.interfaces}`,
+          `## Title: ${pack.name}`,
+          `## Notes: MarketSync data pack for ${pack.notes}.`,
+          `## Author: MarketSync Team`,
+          `## Version: ${versionTag}`,
+          `## Dependencies: MarketSyncData`,
+          `## LoadOnDemand: 1`,
+          `## DefaultState: Enabled`,
+          `## AllowLoadGameType: ${cfg.allowLoadGameType}`,
+          `## X-Category: Auction & Economy`,
+          `## X-Part-Of: MarketSync`,
+          `## X-PackDate: ${dateStr}`,
+          // Login compares the character's market scan time, independently of Neutral data and build time.
+          `## X-PackLastSlot: ${latestScanByPartition[pack.own] || 0}`,
+          ``,
+          `${pack.name}.lua`,
+          ``
+        ].join('\n'), 'utf8');
+        allPacks.push(pack);
+      }
+    } else {
+      for (const body of Object.values(partitionLua)) singleFileBodies.push(body);
+    }
+  }
 
   // Forever, Classic and Retail are split into LoadOnDemand packs (see PlanPacks). The core
   // addon then holds only the loader and Index.lua, and the character's own pack is loaded
   // on demand. Anniversary and Classic Era keep the single MarketSyncData.lua.
-  const packs = PlanPacks(flavor, Object.keys(partitionLua), Object.fromEntries(Object.entries(latestRealmsByRegion).map(([r, v]) => [r, v && v.map])));
-  const splitPacks = flavor === 'forever' || flavor === 'classic' || flavor === 'retail';
   const tocContent = [
     `## Interface: ${cfg.interfaces}`,
     `## Title: MarketSyncData (${cfg.label})`,
@@ -395,52 +489,25 @@ function compileFlavor(flavor, now = new Date()) {
   ].join('\n');
   fs.writeFileSync(path.join(buildAddonDir, 'MarketSyncData.toc'), tocContent, 'utf8');
 
-  const packsDir = path.join(BUILDS_DIR, cfg.label, 'packs');
-  fs.rmSync(packsDir, { recursive: true, force: true });
-  const built = [];
+  const built = allPacks.map(p => p.name);
   if (splitPacks) {
     // Flavor is set before Core.lua runs, so the loader knows to load a pack before any pack is loaded.
     fs.writeFileSync(path.join(buildAddonDir, 'Flavor.lua'), `MarketSyncData = MarketSyncData or {}\nMarketSyncData.flavor = "${flavor}"\n`, 'utf8');
-    fs.writeFileSync(path.join(buildAddonDir, 'Index.lua'), BuildIndexLua(flavor, packs, Object.fromEntries(Object.entries(latestRealmsByRegion).map(([r, v]) => [r, v && v.map]))).lua, 'utf8');
+    fs.writeFileSync(path.join(buildAddonDir, 'Index.lua'), BuildIndexLua(flavor, allPacks, Object.fromEntries(Object.entries(latestRealmsByRegion).map(([r, v]) => [r, v && v.map]))).lua, 'utf8');
     fs.rmSync(path.join(buildAddonDir, 'MarketSyncData.lua'), { force: true });
-    fs.mkdirSync(packsDir, { recursive: true });
     if (flavor === 'forever') {
       for (const market of MARKETS.forever.markets.filter(m => m.live)) {
         for (const faction of MARKETS.forever.factions) {
-          if (!packs.some(p => p.own === `${market.ruleset}@${faction}`)) {
+          if (!allPacks.some(p => p.own === `${market.ruleset}@${faction}`)) {
             console.warn(`[Compiler] ${cfg.label}: no data for ${market.ruleset}@${faction}; no pack built.`);
           }
         }
       }
     }
-    for (const pack of packs) {
-      const packDir = path.join(packsDir, pack.name);
-      fs.mkdirSync(packDir, { recursive: true });
-      fs.writeFileSync(path.join(packDir, `${pack.name}.lua`), headerLua + pack.partitions.map(k => partitionLua[k]).join(''), 'utf8');
-      fs.writeFileSync(path.join(packDir, `${pack.name}.toc`), [
-        `## Interface: ${cfg.interfaces}`,
-        `## Title: ${pack.name}`,
-        `## Notes: MarketSync data pack for ${pack.notes}.`,
-        `## Author: MarketSync Team`,
-        `## Version: ${versionTag}`,
-        `## Dependencies: MarketSyncData`,
-        `## LoadOnDemand: 1`,
-        `## DefaultState: Enabled`,
-        `## AllowLoadGameType: ${cfg.allowLoadGameType}`,
-        `## X-Category: Auction & Economy`,
-        `## X-Part-Of: MarketSync`,
-        `## X-PackDate: ${dateStr}`,
-        // Login compares the character's market scan time, independently of Neutral data and build time.
-        `## X-PackLastSlot: ${latestScanByPartition[pack.own] || 0}`,
-        ``,
-        `${pack.name}.lua`,
-        ``
-      ].join('\n'), 'utf8');
-      built.push(pack.name);
-    }
     console.log(`[Compiler] ${cfg.label}: ${built.length} pack(s) -> ${packsDir}`);
   } else {
-    fs.writeFileSync(path.join(buildAddonDir, 'MarketSyncData.lua'), headerLua + Object.values(partitionLua).join(''), 'utf8');
+    const headerLua = buildHeaderLua(flavor, dateStr, versionTag, unixNow, now, blocksMerged, blocksExcluded);
+    fs.writeFileSync(path.join(buildAddonDir, 'MarketSyncData.lua'), headerLua + singleFileBodies.join(''), 'utf8');
   }
 
   console.log(`[Compiler] ${cfg.label}: ${blocksMerged} blocks merged -> ${totalUniqueItems} records.`);
@@ -451,7 +518,7 @@ function compileFlavor(flavor, now = new Date()) {
     blocksMerged,
     blocksExcluded,
     packs: built,
-    partitions: Object.keys(mergedPartitions),
+    partitions: allPartitions,
     totalUniqueItems
   };
 }
