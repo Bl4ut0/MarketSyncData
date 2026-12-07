@@ -1,0 +1,37 @@
+name: R2 Backfill (one-time)
+
+# Uploads every file under datasets/ to the R2 bucket. Run it once after the R2_* secrets
+# are set, and again only if the bucket needs rebuilding. Uploads overwrite existing keys.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: r2-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    name: Upload datasets to R2
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 240
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Upload All Datasets to R2
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: node scripts/r2-sync.js --all

@@ -1,0 +1,54 @@
+name: Timing reports
+
+# Daily best buy and sell hours per item, built from the whole archive (scripts/build-timing.js).
+# Commits datasets/timing/ and mirrors it to R2 once the R2_* secrets exist. It shares the
+# harvest concurrency group, so its push never overlaps an hourly commit.
+on:
+  schedule:
+    # Off the hourly harvest minutes (:12, :42) and the data packs run (07:10).
+    - cron: '40 7 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: harvest-group
+  cancel-in-progress: false
+
+jobs:
+  timing:
+    name: Build and commit timing reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      R2_ENABLED: ${{ secrets.R2_ACCESS_KEY_ID != '' && secrets.R2_SECRET_ACCESS_KEY != '' && secrets.CF_ACCOUNT_ID != '' }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Build Timing Reports
+        run: node scripts/build-timing.js
+
+      - name: Commit Timing Reports
+        run: |
+          git config --local user.name "MarketSync Harvester"
+          git config --local user.email "harvester@marketsync.local"
+          git add datasets/timing/
+          git diff --cached --name-status -- datasets/ > "$RUNNER_TEMP/r2-changes.txt"
+          git commit -m "chore(data): refresh best buy and sell timing reports ($(date -u +%Y-%m-%d))" || echo "No changes to commit"
+          git pull --rebase
+          git push
+
+      - name: Mirror Timing Reports to R2
+        if: env.R2_ENABLED == 'true'
+        # Git stays the source until the switch, so an R2 failure never fails this job.
+        continue-on-error: true
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: node scripts/r2-sync.js --list "$RUNNER_TEMP/r2-changes.txt"

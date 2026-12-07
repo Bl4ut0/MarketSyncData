@@ -29,6 +29,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      # R2 mirroring turns on once the R2_* secrets exist (see scripts/r2-sync.js).
+      R2_ENABLED: ${{ secrets.R2_ACCESS_KEY_ID != '' && secrets.R2_SECRET_ACCESS_KEY != '' && secrets.CF_ACCOUNT_ID != '' }}
 
     steps:
       - name: Checkout Repository
@@ -106,9 +109,22 @@ jobs:
           git config --local user.name "MarketSync Harvester"
           git config --local user.email "harvester@marketsync.local"
           git add datasets/
+          # Files this run adds, changes or removes; the R2 mirror step uploads exactly these.
+          git diff --cached --name-status -- datasets/ > "$RUNNER_TEMP/r2-changes.txt"
           TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M UTC")
           git commit -m "chore(data): record hourly auction dataset block ($TIMESTAMP)" || echo "No changes to commit"
           # Another run or a manual push may have moved master since checkout. The commit only
           # adds dataset files, so rebasing onto the latest master is safe.
           git pull --rebase
           git push
+
+      - name: Mirror Dataset Changes to R2
+        if: env.R2_ENABLED == 'true' && !inputs.diagnostic_only
+        # Git stays the source until the switch, so an R2 failure never fails the harvest.
+        continue-on-error: true
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: node scripts/r2-sync.js --list "$RUNNER_TEMP/r2-changes.txt"
