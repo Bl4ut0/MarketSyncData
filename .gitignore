@@ -20,3 +20,9 @@ tmp/
 # OS specific
 .DS_Store
 Thumbs.db
+
+# Data lives in R2, the system of record (scripts/r2-store.js). Only the hand-edited recipe
+# files under datasets/ stay in git.
+/datasets/**
+!/datasets/*/
+!/datasets/*/recipes.json
