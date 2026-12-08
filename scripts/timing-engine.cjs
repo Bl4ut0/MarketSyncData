@@ -1553,6 +1553,9 @@ function enrichEntry(entry, flavor, catalogItem, locale, isLocalizedCatalog = fa
 // client/src/lib/timingAnalytics.ts
 var TIMING_REPORT_VERSION = 1;
 var TIMING_MIN_CAPTURES = 24;
+var TIMING_RATIO_MIN = 0.5;
+var TIMING_RATIO_MAX = 2;
+var TIMING_MIN_DAY_CAPTURES = 3;
 var HOURS = 24;
 var WEEKDAYS = 7;
 var DAY_SECONDS = 86400;
@@ -1568,9 +1571,22 @@ function utcWeekday(timestamp) {
 function utcDayNumber(timestamp) {
   return Math.floor(timestamp / DAY_SECONDS);
 }
+function weekNumber(dayNumber) {
+  return Math.floor((dayNumber + 3) / WEEKDAYS);
+}
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+function cappedRatio(value, reference) {
+  return Math.min(TIMING_RATIO_MAX, Math.max(TIMING_RATIO_MIN, value / reference));
+}
 var TimingAccumulator = class {
   items = /* @__PURE__ */ new Map();
   timestamps = /* @__PURE__ */ new Set();
+  currentDay = null;
+  currentWeek = null;
   /**
    * `nameOf` is only called the first time an item is seen, so it can do the
    * catalog lookup without paying for it on every capture.
@@ -1578,9 +1594,13 @@ var TimingAccumulator = class {
   addCapture(timestamp, entries, nameOf) {
     if (this.timestamps.has(timestamp)) return;
     this.timestamps.add(timestamp);
-    const hour = utcHour(timestamp);
-    const weekday = utcWeekday(timestamp);
     const dayNumber = utcDayNumber(timestamp);
+    if (this.currentDay !== null && dayNumber !== this.currentDay) this.settleDay();
+    const week = weekNumber(dayNumber);
+    if (this.currentWeek !== null && week !== this.currentWeek) this.settleWeek();
+    this.currentDay = dayNumber;
+    this.currentWeek = week;
+    const hour = utcHour(timestamp);
     for (const entry of entries) {
       if (!(entry.minPrice > 0) || !Number.isFinite(entry.minPrice)) continue;
       let acc = this.items.get(entry.itemKey);
@@ -1588,40 +1608,77 @@ var TimingAccumulator = class {
         acc = {
           name: nameOf(entry.itemKey),
           captures: 0,
-          sum: 0,
+          medianSum: 0,
+          medianDays: 0,
           hourSum: emptyBuckets(HOURS),
           hourN: emptyBuckets(HOURS),
           daySum: emptyBuckets(WEEKDAYS),
           dayN: emptyBuckets(WEEKDAYS),
-          dayKeys: /* @__PURE__ */ new Set()
+          dayKeys: /* @__PURE__ */ new Set(),
+          today: [],
+          week: []
         };
         this.items.set(entry.itemKey, acc);
       }
-      acc.captures += 1;
-      acc.sum += entry.minPrice;
-      acc.hourSum[hour] += entry.minPrice;
-      acc.hourN[hour] += 1;
-      acc.daySum[weekday] += entry.minPrice;
-      acc.dayN[weekday] += 1;
-      acc.dayKeys.add(dayNumber);
+      acc.today.push({ price: entry.minPrice, hour });
     }
+  }
+  /** Each item's captures today, as capped ratios to the item's median for the day. */
+  settleDay() {
+    const dayNumber = this.currentDay;
+    if (dayNumber === null) return;
+    const weekday = utcWeekday(dayNumber * DAY_SECONDS);
+    for (const acc of this.items.values()) {
+      const today = acc.today;
+      if (today.length === 0) continue;
+      acc.today = [];
+      if (today.length < TIMING_MIN_DAY_CAPTURES) continue;
+      const dayMedian = median(today.map((capture) => capture.price));
+      if (!(dayMedian > 0)) continue;
+      for (const { price, hour } of today) {
+        acc.hourSum[hour] += cappedRatio(price, dayMedian);
+        acc.hourN[hour] += 1;
+      }
+      acc.captures += today.length;
+      acc.medianSum += dayMedian;
+      acc.medianDays += 1;
+      acc.dayKeys.add(dayNumber);
+      acc.week.push({ weekday, median: dayMedian });
+    }
+    this.currentDay = null;
+  }
+  /** Each item's daily medians this week, as capped ratios to the week's median. */
+  settleWeek() {
+    for (const acc of this.items.values()) {
+      const week = acc.week;
+      if (week.length === 0) continue;
+      acc.week = [];
+      if (week.length < 2) continue;
+      const weekMedian = median(week.map((day) => day.median));
+      for (const { weekday, median: dayMedian } of week) {
+        acc.daySum[weekday] += cappedRatio(dayMedian, weekMedian);
+        acc.dayN[weekday] += 1;
+      }
+    }
+    this.currentWeek = null;
   }
   get captureCount() {
     return this.timestamps.size;
   }
   /** Items with fewer captures than TIMING_MIN_CAPTURES are left out of the report. */
   build(meta) {
+    this.settleDay();
+    this.settleWeek();
     const ordered = [...this.timestamps].sort((a, b) => a - b);
     const items = {};
+    const pctOf = (sum, n) => n > 0 ? Math.round(sum / n * 100) : 0;
     for (const [itemKey, acc] of this.items) {
-      if (acc.captures < TIMING_MIN_CAPTURES) continue;
-      const meanPrice = Math.round(acc.sum / acc.captures);
-      const pctOf = (sum, n) => n > 0 && meanPrice > 0 ? Math.round(sum / n / meanPrice * 100) : 0;
+      if (acc.captures < TIMING_MIN_CAPTURES || acc.medianDays === 0) continue;
       items[itemKey] = {
         name: acc.name,
         captures: acc.captures,
         days: acc.dayKeys.size,
-        meanPrice,
+        meanPrice: Math.round(acc.medianSum / acc.medianDays),
         hourPct: acc.hourSum.map((sum, h) => pctOf(sum, acc.hourN[h])),
         hourSamples: acc.hourN.slice(),
         dayPct: acc.daySum.map((sum, d) => pctOf(sum, acc.dayN[d])),
