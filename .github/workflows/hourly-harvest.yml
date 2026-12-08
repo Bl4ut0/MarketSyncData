@@ -184,14 +184,3 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
         run: node scripts/r2-store.js delete-keys "$RUNNER_TEMP/retired-captures.txt"
-
-      # Report revisions that no index block references any more.
-      - name: Prune Stale Analytics Reports in R2
-        if: '!inputs.diagnostic_only'
-        continue-on-error: true
-        env:
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
-        run: node scripts/r2-store.js prune-analytics
