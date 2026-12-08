@@ -150,20 +150,8 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
         run: node scripts/r2-sync.js --dir "$RUNNER_TEMP/marketsync-prices" --prefix ""
 
-      # Captures older than 90 days leave the index once their day has a daily summary
-      # (scripts/build-summaries.js, built by the timing-reports workflow). The objects are deleted
-      # only after the shortened index is uploaded.
-      - name: Retire Captures Past 365 Days
-        id: retire
-        if: '!inputs.diagnostic_only'
-        continue-on-error: true
-        env:
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
-        run: node scripts/r2-store.js retire-captures --plan "$RUNNER_TEMP/retired-captures.txt"
-
+      # Captures older than 365 days are retired by the Worker's daily cron (server/src/retention),
+      # not here, so this run never edits an index that the Worker is also changing.
       # Every dataset file this run wrote: captures, indexes, catalogs and analytics reports. A
       # failure here fails the run, because R2 is the only copy.
       - name: Upload Dataset Changes to R2
@@ -174,13 +162,3 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
         run: node scripts/r2-store.js push-changes --since "$RUNNER_TEMP/r2-marker"
-
-      - name: Delete Retired Captures from R2
-        if: '!inputs.diagnostic_only && steps.retire.outcome == ''success'''
-        continue-on-error: true
-        env:
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
-        run: node scripts/r2-store.js delete-keys "$RUNNER_TEMP/retired-captures.txt"
