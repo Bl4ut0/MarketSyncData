@@ -1,17 +1,23 @@
 // Builds the item price shards that the /api/v1 price API reads (MarketSyncWeb
 // server/src/api/priceApi.ts). For every flavor and region it takes the newest live capture
-// and writes 64 shard files, shard = itemId % 64:
-//   <outDir>/prices/v1/<flavor>/<region>/shard-<n>.json
-// Shards are uploaded to R2 by scripts/r2-sync.js --dir (they are not committed to git: they
-// are rewritten hourly and would grow the repository fast).
+// and writes 16 shard files, shard = itemId % 16:
+//   <outDir>/prices/v2/<flavor>/<region>/shard-<n>.json
+// plus <outDir>/prices/v2/manifest.json, which records the capture each region flavor was built
+// from. Shards are uploaded to R2 by scripts/r2-sync.js --dir (they are not committed to git).
 //
-//   node scripts/build-prices.js [datasetsDir] [outDir]
+// R2's free tier allows 1M writes a month, so a run writes only what changed: a region flavor
+// whose newest capture is already in the previous manifest, or that has no priced items, is
+// skipped, and nothing at all is written when no region flavor changed.
+//
+//   node scripts/build-prices.js [datasetsDir] [outDir] [previousManifest]
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { enrichEntry, normalizeSnapshot, parseDatasetIndex } = require('./timing-engine.cjs');
 
-const SHARDS = 64;
+const SHARDS = 16;
+const VERSION = 2;
+const PREFIX = `prices/v${VERSION}`;
 const SAFE_SEGMENT = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 
 // Captures may be stored gzipped (R2 pulls); see scripts/json-io.js.
@@ -25,6 +31,18 @@ function readCatalog(dataDir, flavor) {
     if (error.code !== 'ENOENT') throw error;
     return {};
   }
+}
+
+/** The previous manifest, or an empty one when the file is missing, unreadable or another layout. */
+function readManifest(file) {
+  if (!file || !fs.existsSync(file)) return { version: VERSION, shards: SHARDS, regions: {} };
+  try {
+    const manifest = readJson(file);
+    if (manifest?.version === VERSION && manifest.shards === SHARDS && manifest.regions) return manifest;
+  } catch {
+    // Rebuild everything rather than trust a damaged manifest.
+  }
+  return { version: VERSION, shards: SHARDS, regions: {} };
 }
 
 /** Newest live capture per flavor and region. */
@@ -66,27 +84,48 @@ function buildRegionShards(dataDir, block, catalog) {
   return { shards, items, timestamp: snapshot.timestamp };
 }
 
+/** Returns the number of files written (shards plus the manifest); 0 when nothing changed. */
 function buildPrices(dataDir = process.env.DATASETS_DIR || path.join(__dirname, '../datasets'),
-                     outDir = path.join(os.tmpdir(), 'marketsync-prices')) {
+                     outDir = path.join(os.tmpdir(), 'marketsync-prices'),
+                     previousManifest = null) {
   // Every region's index, so the price API serves EU, KR and TW too.
   const index = readRegionIndexes(dataDir);
   const { blocks } = parseDatasetIndex(index, { includeSimulated: false });
+  const manifest = readManifest(previousManifest);
   let written = 0;
   for (const block of latestBlocks(blocks)) {
     if (!SAFE_SEGMENT.test(block.flavor)) continue;
+    const label = `${block.region}/${block.flavor}`;
+    const previous = manifest.regions[`${block.flavor}/${block.region}`];
+    if (previous && previous.capture === block.path) {
+      console.log(`[Prices] ${label}: unchanged since ${new Date(previous.timestamp * 1000).toISOString()}`);
+      continue;
+    }
     const catalog = readCatalog(dataDir, block.flavor);
     const { shards, items, timestamp } = buildRegionShards(dataDir, block, catalog);
-    const directory = path.join(outDir, 'prices', 'v1', block.flavor, block.region);
+    if (items === 0) {
+      console.log(`[Prices] ${label}: no priced items, skipped`);
+      continue;
+    }
+    const directory = path.join(outDir, ...PREFIX.split('/'), block.flavor, block.region);
     fs.mkdirSync(directory, { recursive: true });
-    shards.forEach((items, n) => {
-      const payload = { version: 1, flavor: block.flavor, region: block.region, timestamp, shard: n, shards: SHARDS, items };
+    shards.forEach((shardItems, n) => {
+      const payload = { version: VERSION, flavor: block.flavor, region: block.region, timestamp, shard: n, shards: SHARDS, items: shardItems };
       fs.writeFileSync(path.join(directory, `shard-${n}.json`), JSON.stringify(payload));
       written += 1;
     });
-    console.log(`[Prices] ${block.region}/${block.flavor}: ${items} items from ${new Date(timestamp * 1000).toISOString()}`);
+    manifest.regions[`${block.flavor}/${block.region}`] = { capture: block.path, timestamp, items };
+    console.log(`[Prices] ${label}: ${items} items from ${new Date(timestamp * 1000).toISOString()}`);
   }
+  if (written > 0) {
+    fs.mkdirSync(path.join(outDir, ...PREFIX.split('/')), { recursive: true });
+    manifest.updated = new Date().toISOString();
+    fs.writeFileSync(path.join(outDir, ...PREFIX.split('/'), 'manifest.json'), JSON.stringify(manifest, null, 2));
+    written += 1;
+  }
+  console.log(`[Prices] ${written} files to upload.`);
   return written;
 }
 
-if (require.main === module) buildPrices(process.argv[2], process.argv[3]);
-module.exports = { buildPrices };
+if (require.main === module) buildPrices(process.argv[2], process.argv[3], process.argv[4]);
+module.exports = { buildPrices, SHARDS, MANIFEST_KEY: `${PREFIX}/manifest.json` };

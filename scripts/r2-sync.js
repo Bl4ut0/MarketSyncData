@@ -50,6 +50,7 @@ function parseNameStatus(text) {
 
 function listDirFiles(dir, prefix) {
   const out = [];
+  if (!fs.existsSync(dir)) return out; // nothing was built (e.g. no price shard changed)
   const walk = (current) => {
     for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
       const full = path.join(current, entry.name);

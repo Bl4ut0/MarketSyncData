@@ -125,11 +125,20 @@ jobs:
         continue-on-error: true
         run: node scripts/prepare-analytics.js
 
+      # The price API reads these shards from R2; a failure here never fails the harvest. The
+      # previous manifest lets the build skip region flavors whose newest capture is unchanged, so a
+      # run without a new capture writes nothing (R2 free tier: 1M writes a month).
       - name: Build Item Price Shards
         if: '!inputs.diagnostic_only'
-        # The price API reads these shards from R2; a failure here never fails the harvest.
         continue-on-error: true
-        run: node scripts/build-prices.js datasets "$RUNNER_TEMP/marketsync-prices"
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: |
+          node scripts/r2-store.js pull-file prices/v2/manifest.json "$RUNNER_TEMP/prices-manifest.json"
+          node scripts/build-prices.js datasets "$RUNNER_TEMP/marketsync-prices" "$RUNNER_TEMP/prices-manifest.json"
 
       - name: Mirror Item Price Shards to R2
         if: '!inputs.diagnostic_only'
@@ -140,6 +149,21 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
         run: node scripts/r2-sync.js --dir "$RUNNER_TEMP/marketsync-prices" --prefix ""
+
+      # Captures older than 90 days leave the index once their day has a daily summary
+      # (scripts/build-summaries.js, built by the timing-reports workflow). The objects are deleted
+      # only after the shortened index is uploaded.
+      - name: Retire Captures Past 90 Days
+        id: retire
+        if: '!inputs.diagnostic_only'
+        continue-on-error: true
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: node scripts/r2-store.js retire-captures --plan "$RUNNER_TEMP/retired-captures.txt"
+
       # Every dataset file this run wrote: captures, indexes, catalogs and analytics reports. A
       # failure here fails the run, because R2 is the only copy.
       - name: Upload Dataset Changes to R2
@@ -150,6 +174,16 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
         run: node scripts/r2-store.js push-changes --since "$RUNNER_TEMP/r2-marker"
+
+      - name: Delete Retired Captures from R2
+        if: '!inputs.diagnostic_only && steps.retire.outcome == ''success'''
+        continue-on-error: true
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: node scripts/r2-store.js delete-keys "$RUNNER_TEMP/retired-captures.txt"
 
       # Report revisions that no index block references any more.
       - name: Prune Stale Analytics Reports in R2

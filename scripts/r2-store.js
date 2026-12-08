@@ -11,8 +11,16 @@
 //   node scripts/r2-store.js pull-analytics          the history samples prepare-analytics reads
 //   node scripts/r2-store.js pull-window [--days N]  capture folders of the last N days (default 92),
 //                                                    kept gzipped, plus indexes and catalogs
-//   node scripts/r2-store.js push-changes --since <file>   upload datasets/ files changed after <file>
+//   node scripts/r2-store.js push-changes --since <file>   upload datasets/ files changed after <file>;
+//                                                    index files go last, only once the rest is stored
 //   node scripts/r2-store.js prune-analytics         delete report revisions the index no longer uses
+//   node scripts/r2-store.js pull-file <key> <file>  download one key (gunzipped) to <file>, if present
+//   node scripts/r2-store.js pull-summaries          the daily summaries a pending weekly summary needs
+//   node scripts/r2-store.js retire-captures --plan <file>   drop captures past the hourly retention
+//                                                    from the indexes; list their keys in <file>
+//   node scripts/r2-store.js prune-summaries --plan <file>   drop dailies past the daily retention from
+//                                                    the summary indexes; list their keys in <file>
+//   node scripts/r2-store.js delete-keys <file>      delete the keys listed in <file> (after the upload)
 //   node scripts/r2-store.js verify [--fix]          every tracked datasets/ file must be in R2
 //   add --dry-run to list what would be pulled or pushed without calling aws
 //
@@ -73,9 +81,8 @@ function markPulled(file) {
   fs.utimesSync(file, PULLED_TIME, PULLED_TIME);
 }
 
-/** Downloads one key to its repo path, gunzipped. Returns false when R2 has no such key. */
-async function pullKey(key, staging) {
-  const target = path.join(ROOT, key);
+/** Downloads one key to its repo path (or `target`), gunzipped. Returns false when R2 has no such key. */
+async function pullKey(key, staging, target = path.join(ROOT, key)) {
   const temp = path.join(staging, `${Math.random().toString(36).slice(2)}.part`);
   const { code, stderr } = await runAws(['s3', 'cp', `s3://${process.env.R2_BUCKET}/${key}`, temp, '--only-show-errors']);
   if (code !== 0) {
@@ -122,12 +129,14 @@ function hourKey(prefix, flavor, when) {
   return `${prefix}/${flavor}/${iso.slice(0, 10)}/${iso.slice(11, 13)}-00.json`;
 }
 
-/** Index and catalog keys for every region. */
+/** Index, catalog and summary index keys for every region. */
 function metadataKeys() {
   const keys = [];
   for (const root of regionRoots()) {
     keys.push(`${root.prefix}/index.json`);
-    for (const flavor of root.flavors) keys.push(`${root.prefix}/${flavor}/catalog.json`);
+    for (const flavor of root.flavors) {
+      keys.push(`${root.prefix}/${flavor}/catalog.json`, `${root.prefix}/${flavor}/summary/index.json`);
+    }
   }
   return keys;
 }
@@ -230,6 +239,58 @@ function changedFiles(sinceMs, root = ROOT) {
     .sort();
 }
 
+/**
+ * Uploads data files first and index files (region and summary indexes) only once every data
+ * file is stored, so an index never lists a capture or summary that R2 does not have. Captures
+ * are retired on the strength of the summary index (retire-captures), so this order matters.
+ */
+function uploadChanges(paths, options = {}, upload = uploadList) {
+  const isIndex = (file) => file.endsWith('/index.json');
+  const data = paths.filter((file) => !isIndex(file));
+  const indexes = paths.filter(isIndex);
+  if (data.length) {
+    const status = upload(data, options);
+    if (status !== 0) {
+      if (indexes.length) console.error(`[R2] Data upload failed; ${indexes.length} index files were not uploaded.`);
+      return status;
+    }
+  }
+  return indexes.length || !data.length ? upload(indexes, options) : 0;
+}
+
+function writePlan(file, keys) {
+  fs.writeFileSync(file, keys.length ? keys.join('\n') + '\n' : '');
+}
+
+function readPlan(file) {
+  if (!fs.existsSync(file)) return [];
+  return fs.readFileSync(file, 'utf8').split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+}
+
+/** Deletes keys one by one (R2 deletes are free). Only datasets/ keys are accepted. */
+async function deleteKeys(keys, { dryRun = false } = {}) {
+  const bad = keys.filter((key) => !/^datasets\/[A-Za-z0-9_./-]+\.json$/.test(key) || key.includes('..'));
+  if (bad.length) throw new Error(`Refusing to delete keys outside datasets/: ${bad.slice(0, 3).join(', ')}`);
+  if (dryRun) {
+    for (const key of keys) console.log(`DELETE ${key}`);
+    return 0;
+  }
+  const results = await pool(keys, CONCURRENCY, async (key) => {
+    const { code, stderr } = await runAws(['s3', 'rm', `s3://${process.env.R2_BUCKET}/${key}`, '--only-show-errors']);
+    if (code !== 0) console.error(`[R2] Delete failed for ${key}: ${stderr.trim()}`);
+    return code === 0;
+  });
+  const failed = results.filter((ok) => !ok).length;
+  console.log(`[R2] Deleted ${keys.length - failed} keys, ${failed} failed.`);
+  return failed ? 1 : 0;
+}
+
+function planArg(argv, command) {
+  const index = argv.indexOf('--plan');
+  if (index < 0 || !argv[index + 1]) throw new Error(`${command} needs --plan <file>`);
+  return argv[index + 1];
+}
+
 function uploadList(paths, { dryRun = false } = {}) {
   if (paths.length === 0) {
     console.log('[R2] No dataset changes to upload.');
@@ -299,7 +360,7 @@ async function main(argv) {
       const sinceIndex = argv.indexOf('--since');
       if (sinceIndex < 0 || !argv[sinceIndex + 1]) throw new Error('push-changes needs --since <marker file>');
       const sinceMs = fs.statSync(argv[sinceIndex + 1]).mtimeMs;
-      return uploadList(changedFiles(sinceMs), { dryRun });
+      return uploadChanges(changedFiles(sinceMs), { dryRun });
     }
     case 'prune-analytics': {
       const file = path.join(ROOT, 'datasets', 'index.json');
@@ -319,13 +380,55 @@ async function main(argv) {
       console.log(`[R2] Pruned ${stale.length} stale analytics revisions.`);
       return 0;
     }
+    case 'pull-file': {
+      const [key, target] = argv.slice(1).filter((arg) => arg !== '--dry-run');
+      if (!key || !target) throw new Error('pull-file needs <key> <file>');
+      if (dryRun) { console.log(`PULL ${key} -> ${target}`); return 0; }
+      const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'r2-store-'));
+      try {
+        const found = await pullKey(key, staging, path.resolve(target));
+        console.log(found ? `[R2] Pulled ${key}.` : `[R2] ${key} is not in R2.`);
+      } finally {
+        fs.rmSync(staging, { recursive: true, force: true });
+      }
+      return 0;
+    }
+    case 'pull-summaries': {
+      const { pendingWeekDailyKeys } = require('./build-summaries');
+      const keys = pendingWeekDailyKeys().filter((key) => !fs.existsSync(path.join(ROOT, key)));
+      await pullKeys(keys, { dryRun, label: 'daily summaries for pending weeks' });
+      return 0;
+    }
+    case 'retire-captures': {
+      const plan = planArg(argv, command);
+      const { retireCaptures, HOURLY_DAYS } = require('./build-summaries');
+      const keys = retireCaptures();
+      writePlan(plan, keys);
+      console.log(`[R2] ${keys.length} captures older than ${HOURLY_DAYS} days are covered by daily summaries and retired.`);
+      return 0;
+    }
+    case 'prune-summaries': {
+      const plan = planArg(argv, command);
+      const { pruneDailySummaries, DAILY_DAYS } = require('./build-summaries');
+      const keys = pruneDailySummaries();
+      writePlan(plan, keys);
+      console.log(`[R2] ${keys.length} daily summaries older than ${DAILY_DAYS} days are covered by weekly summaries and pruned.`);
+      return 0;
+    }
+    case 'delete-keys': {
+      const file = argv[1];
+      if (!file) throw new Error('delete-keys needs <file>');
+      const keys = readPlan(file);
+      if (!keys.length) { console.log('[R2] Nothing to delete.'); return 0; }
+      return deleteKeys(keys, { dryRun });
+    }
     case 'verify': {
       const stored = new Set(listBucketKeys('datasets/'));
       const missing = trackedDataFiles().filter((file) => !stored.has(file));
       console.log(`[R2] ${stored.size} objects under datasets/; ${missing.length} tracked files missing from R2.`);
       for (const file of missing.slice(0, 20)) console.log(`[R2] Missing: ${file}`);
       if (missing.length && argv.includes('--fix')) {
-        if (uploadList(missing) !== 0) return 1;
+        if (uploadChanges(missing) !== 0) return 1;
         const after = new Set(listBucketKeys('datasets/'));
         const still = missing.filter((file) => !after.has(file));
         console.log(`[R2] After upload: ${still.length} still missing.`);
@@ -334,7 +437,7 @@ async function main(argv) {
       return missing.length ? 1 : 0;
     }
     default:
-      throw new Error('Usage: r2-store.js pull-state | pull-analytics | pull-window [--days N] | push-changes --since <file> | verify [--fix]');
+      throw new Error('Usage: r2-store.js pull-state | pull-analytics | pull-window [--days N] | push-changes --since <file> | prune-analytics | pull-file <key> <file> | pull-summaries | retire-captures --plan <file> | prune-summaries --plan <file> | delete-keys <file> | verify [--fix]');
   }
 }
 
@@ -344,4 +447,4 @@ if (require.main === module) {
     .catch((error) => { console.error(`[R2] ${error.message}`); process.exitCode = 1; });
 }
 
-module.exports = { changedFiles, hourCaptureKeys, metadataKeys, newestCaptureKeys, staleAnalyticsPrefixes, windowDates, regionRoots, PULLED_TIME };
+module.exports = { changedFiles, uploadChanges, readPlan, hourCaptureKeys, metadataKeys, newestCaptureKeys, staleAnalyticsPrefixes, windowDates, regionRoots, PULLED_TIME };

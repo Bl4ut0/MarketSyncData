@@ -37,10 +37,11 @@ fs.writeFileSync(path.join(dataDir, 'index.json'), JSON.stringify({
 }));
 
 const shards = buildPrices(dataDir, outDir);
-assert.strictEqual(shards, 64, 'one region and flavor writes 64 shard files');
+assert.strictEqual(shards, 17, 'one region and flavor writes 16 shard files and the manifest');
 
-const shard7 = JSON.parse(fs.readFileSync(path.join(outDir, 'prices', 'v1', 'forever', 'us', 'shard-7.json'), 'utf8'));
-assert.strictEqual(shard7.version, 1);
+const shard7 = JSON.parse(fs.readFileSync(path.join(outDir, 'prices', 'v2', 'forever', 'us', 'shard-7.json'), 'utf8'));
+assert.strictEqual(shard7.version, 2);
+assert.strictEqual(shard7.shards, 16);
 assert.strictEqual(shard7.flavor, 'forever');
 assert.strictEqual(shard7.region, 'us');
 assert.strictEqual(shard7.timestamp, timestamp);
@@ -48,11 +49,34 @@ assert.deepStrictEqual(shard7.items['647'].markets, { 'pvp|Horde': [25000, 3, 2]
 assert.ok(shard7.items['647'].name, 'item name comes from the catalog or the entry');
 assert.ok(!shard7.items['647:5241'], 'variant keys are left out');
 
-const shard8 = JSON.parse(fs.readFileSync(path.join(outDir, 'prices', 'v1', 'forever', 'us', 'shard-8.json'), 'utf8'));
+const shard8 = JSON.parse(fs.readFileSync(path.join(outDir, 'prices', 'v2', 'forever', 'us', 'shard-8.json'), 'utf8'));
 assert.deepStrictEqual(Object.keys(shard8.items), [], 'shard 8 has no items in this capture');
 
 assert.deepStrictEqual(shard7.items['711'].markets, { 'pvp|Horde': [900, 40, 9] }, '711 and 647 share shard 7');
-console.log('PASS price shards hold base items by itemId % 64 with market prices');
+console.log('PASS price shards hold base items by itemId % 16 with market prices');
+
+// The manifest records the capture; a second run against it writes nothing.
+const manifestFile = path.join(outDir, 'prices', 'v2', 'manifest.json');
+const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+assert.deepStrictEqual(manifest.regions['forever/us'], { capture: `datasets/${rel}`, timestamp, items: 2 });
+const again = fs.mkdtempSync(path.join(os.tmpdir(), 'msd-prices-again-'));
+assert.strictEqual(buildPrices(dataDir, again, manifestFile), 0, 'an unchanged capture writes no files');
+assert.deepStrictEqual(fs.readdirSync(again), [], 'not even the manifest');
+fs.rmSync(again, { recursive: true, force: true });
+console.log('PASS unchanged region flavors are skipped using the previous manifest');
+
+// A region flavor with no priced items writes nothing.
+const emptyRel = 'anniversary/2026-11-23/12-00.json';
+fs.mkdirSync(path.join(dataDir, 'anniversary', '2026-11-23'), { recursive: true });
+fs.writeFileSync(path.join(dataDir, emptyRel), JSON.stringify({ version: '1', flavor: 'anniversary', timestamp, region: 'us', status: 'ok', rulesets: {} }));
+const indexFile = path.join(dataDir, 'index.json');
+const index = JSON.parse(fs.readFileSync(indexFile, 'utf8'));
+index.blocks.push({ flavor: 'anniversary', date: '2026-11-23', hour: '12', path: `datasets/${emptyRel}`, items: 0, volume: 0, timestamp, simulated: false });
+fs.writeFileSync(indexFile, JSON.stringify(index));
+const emptyOut = fs.mkdtempSync(path.join(os.tmpdir(), 'msd-prices-empty-'));
+assert.strictEqual(buildPrices(dataDir, emptyOut, manifestFile), 0, 'an empty Anniversary capture writes nothing');
+fs.rmSync(emptyOut, { recursive: true, force: true });
+console.log('PASS region flavors without priced items are skipped');
 
 fs.rmSync(dataDir, { recursive: true, force: true });
 fs.rmSync(outDir, { recursive: true, force: true });
