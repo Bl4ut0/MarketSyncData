@@ -2,9 +2,8 @@ name: Timing reports and summaries
 
 # Daily, from the last 90 days of captures pulled from R2 (the system of record), for every region:
 # - best buy and sell hours per item (scripts/build-timing.js)
-# - daily and weekly price summaries (scripts/build-summaries.js), the long-term record once
-#   hourly captures are retired after 90 days; dailies older than 180 days are pruned once their
-#   week is summarised, weeklies are kept for good
+# - daily and weekly price summaries (scripts/build-summaries.js). Hourly captures are kept for a
+#   year, then retired once their day is summarised. Daily and weekly summaries are kept for good.
 # Everything is uploaded to R2; nothing is committed to git.
 on:
   schedule:
@@ -59,14 +58,6 @@ jobs:
       - name: Build Timing Reports
         run: node scripts/build-timing.js
 
-      - name: Prune Daily Summaries Past 180 Days
-        env:
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
-        run: node scripts/r2-store.js prune-summaries --plan "$RUNNER_TEMP/pruned-dailies.txt"
-
       # Summary indexes upload last, after every summary is stored (retire-captures trusts them).
       - name: Upload Reports and Summaries to R2
         env:
@@ -75,11 +66,3 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
         run: node scripts/r2-store.js push-changes --since "$RUNNER_TEMP/r2-marker"
-
-      - name: Delete Pruned Daily Summaries from R2
-        env:
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
-        run: node scripts/r2-store.js delete-keys "$RUNNER_TEMP/pruned-dailies.txt"

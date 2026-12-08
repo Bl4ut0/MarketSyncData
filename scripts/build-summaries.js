@@ -1,10 +1,9 @@
 // Daily and weekly price summaries, the long-term record once hourly captures age out.
 //
 // Retention tiers (R2 is the system of record, see scripts/r2-store.js):
-//   hourly captures   kept HOURLY_DAYS (90) days, then retired by `r2-store.js retire-captures`
+//   hourly captures   kept HOURLY_DAYS (365) days, then retired by `r2-store.js retire-captures`
 //                     once the day's summary is stored
-//   daily summaries   kept DAILY_DAYS (180) days, then pruned by `r2-store.js prune-summaries`
-//                     once the week's summary is stored
+//   daily summaries   kept for good (no pruning step runs)
 //   weekly summaries  kept for good
 //
 // Measured on US captures (2026-11-24): a day's summary is about 5% of that day's hourly
@@ -34,7 +33,7 @@ const regions = require('./regions');
 const { readJson } = require('./json-io');
 
 const ROOT = path.join(__dirname, '..');
-const HOURLY_DAYS = parseInt(process.env.HOURLY_RETENTION_DAYS || '90', 10);
+const HOURLY_DAYS = parseInt(process.env.HOURLY_RETENTION_DAYS || '365', 10);
 const DAILY_DAYS = parseInt(process.env.DAILY_RETENTION_DAYS || '180', 10);
 const DAY_MS = 86_400_000;
 

@@ -153,7 +153,7 @@ jobs:
       # Captures older than 90 days leave the index once their day has a daily summary
       # (scripts/build-summaries.js, built by the timing-reports workflow). The objects are deleted
       # only after the shortened index is uploaded.
-      - name: Retire Captures Past 90 Days
+      - name: Retire Captures Past 365 Days
         id: retire
         if: '!inputs.diagnostic_only'
         continue-on-error: true
