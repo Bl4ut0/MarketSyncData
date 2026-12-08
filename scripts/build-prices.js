@@ -14,9 +14,8 @@ const { enrichEntry, normalizeSnapshot, parseDatasetIndex } = require('./timing-
 const SHARDS = 64;
 const SAFE_SEGMENT = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 
-function readJson(file) {
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
-}
+// Captures may be stored gzipped (R2 pulls); see scripts/json-io.js.
+const { readJson, readRegionIndexes } = require('./json-io');
 
 function readCatalog(dataDir, flavor) {
   try {
@@ -69,7 +68,8 @@ function buildRegionShards(dataDir, block, catalog) {
 
 function buildPrices(dataDir = process.env.DATASETS_DIR || path.join(__dirname, '../datasets'),
                      outDir = path.join(os.tmpdir(), 'marketsync-prices')) {
-  const index = readJson(path.join(dataDir, 'index.json'));
+  // Every region's index, so the price API serves EU, KR and TW too.
+  const index = readRegionIndexes(dataDir);
   const { blocks } = parseDatasetIndex(index, { includeSimulated: false });
   let written = 0;
   for (const block of latestBlocks(blocks)) {

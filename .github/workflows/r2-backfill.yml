@@ -1,9 +1,16 @@
-name: R2 Backfill (one-time)
+name: R2 Backfill and Verify
 
-# Uploads every file under datasets/ to the R2 bucket. Run it once after the R2_* secrets
-# are set, and again only if the bucket needs rebuilding. Uploads overwrite existing keys.
+# R2 is the system of record. "verify" (default) checks that every data file still tracked in git
+# is stored in R2 and uploads any that are missing. "backfill" re-uploads every file under
+# datasets/ in the checkout, overwriting existing keys.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: verify (upload only missing files) or backfill (upload everything)
+        type: choice
+        options: [verify, backfill]
+        default: verify
 
 concurrency:
   group: r2-backfill
@@ -11,7 +18,7 @@ concurrency:
 
 jobs:
   backfill:
-    name: Upload datasets to R2
+    name: Verify or backfill datasets in R2
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -28,7 +35,17 @@ jobs:
         with:
           node-version: 22
 
+      - name: Verify Tracked Datasets Are in R2
+        if: inputs.mode != 'backfill'
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: node scripts/r2-store.js verify --fix
+
       - name: Upload All Datasets to R2
+        if: inputs.mode == 'backfill'
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}

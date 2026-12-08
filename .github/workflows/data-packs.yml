@@ -37,6 +37,17 @@ jobs:
       - name: Install Dependencies
         run: npm ci || npm install
 
+      # R2 is the system of record. The pack build reads the last 90 days (plus a 2-day margin),
+      # kept gzipped on disk; scripts/compile.js reads gzip directly.
+      - name: Pull 90-Day Window from R2
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: node scripts/r2-store.js pull-window --days 92
+
+      # The pipeline tests compile real packs, so they run after the window is pulled.
       - name: Run Pipeline Tests
         run: npm test
 

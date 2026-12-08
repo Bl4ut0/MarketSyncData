@@ -27,17 +27,29 @@ jobs:
   harvest:
     name: Harvest Hourly Auction Block
     runs-on: ubuntu-latest
+    # R2 is the system of record (scripts/r2-store.js). Data is no longer committed to git, so
+    # the job only reads the repository.
     permissions:
-      contents: write
-    env:
-      # R2 mirroring turns on once the R2_* secrets exist (see scripts/r2-sync.js).
-      R2_ENABLED: ${{ secrets.R2_ACCESS_KEY_ID != '' && secrets.R2_SECRET_ACCESS_KEY != '' && secrets.CF_ACCOUNT_ID != '' }}
+      contents: read
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+
+      # Each region's index and catalogs, the current and previous hour captures (hour check and
+      # harvest dedupe) and each newest capture (price shards). Pulled files are marked old, so the
+      # upload at the end sends only what this run writes.
+      - name: Pull Harvest State from R2
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: |
+          touch "$RUNNER_TEMP/r2-marker"
+          node scripts/r2-store.js pull-state
 
       - name: Check Current UTC Hour Status
         id: check
@@ -98,6 +110,16 @@ jobs:
           done
           [ "$ok" -gt 0 ]
 
+      - name: Pull Analytics Samples from R2
+        if: '!inputs.diagnostic_only'
+        continue-on-error: true
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: node scripts/r2-store.js pull-analytics
+
       - name: Publish Market Analytics Reports
         if: '!inputs.diagnostic_only'
         continue-on-error: true
@@ -110,7 +132,7 @@ jobs:
         run: node scripts/build-prices.js datasets "$RUNNER_TEMP/marketsync-prices"
 
       - name: Mirror Item Price Shards to R2
-        if: env.R2_ENABLED == 'true' && !inputs.diagnostic_only
+        if: '!inputs.diagnostic_only'
         continue-on-error: true
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -118,28 +140,24 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
         run: node scripts/r2-sync.js --dir "$RUNNER_TEMP/marketsync-prices" --prefix ""
-      - name: Commit Hourly Dataset Block
+      # Every dataset file this run wrote: captures, indexes, catalogs and analytics reports. A
+      # failure here fails the run, because R2 is the only copy.
+      - name: Upload Dataset Changes to R2
         if: '!inputs.diagnostic_only'
-        run: |
-          git config --local user.name "MarketSync Harvester"
-          git config --local user.email "harvester@marketsync.local"
-          git add datasets/
-          # Files this run adds, changes or removes; the R2 mirror step uploads exactly these.
-          git diff --cached --name-status -- datasets/ > "$RUNNER_TEMP/r2-changes.txt"
-          TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M UTC")
-          git commit -m "chore(data): record hourly auction dataset block ($TIMESTAMP)" || echo "No changes to commit"
-          # Another run or a manual push may have moved master since checkout. The commit only
-          # adds dataset files, so rebasing onto the latest master is safe.
-          git pull --rebase
-          git push
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: node scripts/r2-store.js push-changes --since "$RUNNER_TEMP/r2-marker"
 
-      - name: Mirror Dataset Changes to R2
-        if: env.R2_ENABLED == 'true' && !inputs.diagnostic_only
-        # Git stays the source until the switch, so an R2 failure never fails the harvest.
+      # Report revisions that no index block references any more.
+      - name: Prune Stale Analytics Reports in R2
+        if: '!inputs.diagnostic_only'
         continue-on-error: true
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
-        run: node scripts/r2-sync.js --list "$RUNNER_TEMP/r2-changes.txt"
+        run: node scripts/r2-store.js prune-analytics

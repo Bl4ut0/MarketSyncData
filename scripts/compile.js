@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const regions = require('./regions');
 
+const { readJson } = require('./json-io');
 const DATASETS_DIR = process.env.DATASETS_DIR || path.join(__dirname, '../datasets');
 const ADDON_DIR = path.join(__dirname, '../MarketSyncData');
 const DIST_DIR = process.env.MARKETSYNC_BUILD_DIR || path.join(__dirname, '../dist');
@@ -355,7 +356,8 @@ function compileFlavor(flavor, now = new Date()) {
             continue;
           }
           try {
-            const block = JSON.parse(fs.readFileSync(path.join(fullDateDir, file), 'utf8'));
+            // Captures arrive from R2 still gzipped (scripts/r2-store.js pull-window).
+            const block = readJson(path.join(fullDateDir, file));
             if (!block.rulesets) continue;
             regionBlocksMerged++;
             if (block.connectedRealms && (!latestRealms || block.timestamp >= latestRealms.timestamp)) {

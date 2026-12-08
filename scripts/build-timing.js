@@ -17,9 +17,8 @@ const {
 
 const SAFE_SEGMENT = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 
-function readJson(file) {
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
-}
+// Captures may be stored gzipped (R2 window pulls); see scripts/json-io.js.
+const { readJson, readRegionIndexes } = require('./json-io');
 
 function readCapture(dataDir, block) {
   const relativePath = block.path.slice('datasets/'.length);
@@ -97,7 +96,8 @@ function buildRegion(dataDir, outputDir, region, flavor, blocks) {
 
 function buildTiming(dataDir = process.env.DATASETS_DIR || path.join(__dirname, '../datasets'),
                      outputDir = dataDir) {
-  const index = readJson(path.join(dataDir, 'index.json'));
+  // Every region's index, so EU, KR and TW get timing reports too.
+  const index = readRegionIndexes(dataDir);
   const { blocks } = parseDatasetIndex(index, { includeSimulated: false });
   const groups = new Map();
   for (const block of blocks) {

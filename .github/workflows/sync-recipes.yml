@@ -1,0 +1,41 @@
+name: Sync recipe data to R2
+
+# Recipe files (datasets/<flavor>/recipes.json) are edited in git. R2 is the system of record
+# the website reads, so each change is uploaded when it lands on master.
+on:
+  push:
+    branches: [master]
+    paths: ['datasets/**/recipes.json']
+  workflow_dispatch:
+
+jobs:
+  sync:
+    name: Upload changed recipe files
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Upload Changed Recipes
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            git ls-files -- 'datasets/*recipes.json' 'datasets/**/recipes.json' | sed 's/^/A	/' > "$RUNNER_TEMP/recipes.txt"
+          else
+            git diff --name-status HEAD^ HEAD -- 'datasets/*recipes.json' 'datasets/**/recipes.json' > "$RUNNER_TEMP/recipes.txt"
+          fi
+          cat "$RUNNER_TEMP/recipes.txt"
+          node scripts/r2-sync.js --list "$RUNNER_TEMP/recipes.txt"

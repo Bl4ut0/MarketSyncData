@@ -12,9 +12,8 @@ const ENGINE_REVISION = createHash('sha256')
   .digest('hex');
 const SAFE_SEGMENT = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 
-function readJson(file) {
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
-}
+// Captures may be stored gzipped (R2 pulls); see scripts/json-io.js.
+const { readJson } = require('./json-io');
 
 function readCapture(dataDir, block) {
   const relativePath = block.path.slice('datasets/'.length);
