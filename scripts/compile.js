@@ -449,7 +449,7 @@ function compileFlavor(flavor, now = new Date()) {
           `## Version: ${versionTag}`,
           `## Dependencies: MarketSyncData`,
           `## LoadOnDemand: 1`,
-          `## DefaultState: Enabled`,
+          `## DefaultState: Disabled`,
           `## AllowLoadGameType: ${cfg.allowLoadGameType}`,
           `## X-Category: Auction & Economy`,
           `## X-Part-Of: MarketSync`,
