@@ -55,6 +55,39 @@ async function runBatches(values, fn) {
   }
 }
 
+function parseWowheadTooltipItem(data) {
+  const name = typeof data?.name === 'string' ? data.name.trim() : '';
+  if (!name) return null;
+  const tooltip = typeof data?.tooltip === 'string' ? data.tooltip : '';
+  const scMatch = /<!--scstart(\d+):(\d+)-->/.exec(tooltip);
+  const ilvlMatch = /<!--ilvl-->(\d+)/.exec(tooltip);
+  const rlvlMatch = /<!--rlvl-->(\d+)/.exec(tooltip);
+  const itemClass = scMatch ? Number(scMatch[1]) : 15;
+  const itemSubclass = scMatch ? Number(scMatch[2]) : 0;
+  const quality = Number.isInteger(data.quality) && data.quality >= 0 ? data.quality : undefined;
+  return {
+    name,
+    itemClass,
+    itemSubclass,
+    ...(quality !== undefined ? { quality } : {}),
+    ...(ilvlMatch ? { itemLevel: Number(ilvlMatch[1]) } : {}),
+    ...(rlvlMatch ? { reqLevel: Number(rlvlMatch[1]) } : {}),
+  };
+}
+
+async function fetchForeverWowheadItem(id) {
+  try {
+    const res = await fetch(`https://nether.wowhead.com/forever/tooltip/item/${id}`, {
+      headers: { 'User-Agent': 'MarketSyncData/1.0' },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    return parseWowheadTooltipItem(await res.json());
+  } catch {
+    return null;
+  }
+}
+
 async function updateItemCatalog({ client, flavor, region, partitions, datasetsDir, now }) {
   const namespace = STATIC_NAMESPACES[flavor];
   const observed = observedItemIds(partitions);
@@ -65,6 +98,9 @@ async function updateItemCatalog({ client, flavor, region, partitions, datasetsD
   const previous = fs.existsSync(output) ? JSON.parse(fs.readFileSync(output, 'utf8')) : {};
   const items = { ...previous.items };
   const missing = { ...previous.missing };
+  for (const id of Object.keys(missing)) {
+    if (items[id]?.name) delete missing[id];
+  }
   const today = now.toISOString().slice(0, 10);
   const unresolved = observed.filter((id) => !items[id]?.name && missing[id] !== today);
   if (!unresolved.length) return;
@@ -114,10 +150,22 @@ async function updateItemCatalog({ client, flavor, region, partitions, datasetsD
         items[id] = item;
         enriched += 1;
         delete missing[id];
-      } else missing[id] = today;
+        return;
+      }
     } catch (error) {
-      if (error?.statusCode === 404) missing[id] = today;
+      if (error?.statusCode !== 404) return;
     }
+    // Forever server-hotfixed items often 404 in Blizzard's static API; fall back to Forever Wowhead.
+    if (flavor === 'forever') {
+      const whItem = await fetchForeverWowheadItem(id);
+      if (whItem) {
+        items[id] = { ...items[id], ...whItem };
+        enriched += 1;
+        delete missing[id];
+        return;
+      }
+    }
+    missing[id] = today;
   });
 
   const resolved = observed.filter((id) => items[id]?.name).length;
@@ -127,4 +175,4 @@ async function updateItemCatalog({ client, flavor, region, partitions, datasetsD
   fs.writeFileSync(output, JSON.stringify({ ...previous, version: 1, flavor, items, missing }) + '\n', 'utf8');
 }
 
-module.exports = { compactItem, updateItemCatalog };
+module.exports = { compactItem, parseWowheadTooltipItem, updateItemCatalog };
