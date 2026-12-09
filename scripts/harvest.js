@@ -323,6 +323,14 @@ async function harvestClassic(client, unixNow) {
     const auctions = await readAuctions("[Classic] " + slug, () => client.wowClassic.auctions(id));
     captureMarket(result, slug, "CrossFaction", auctions, undefined, unixNow);
   }
+  // Mists of Pandaria Classic lists stackable goods (herbs, ore, flasks, food…) on one
+  // region-wide commodities market, not on the connected-realm houses above. It is kept as
+  // its own "region@Commodities" market, as for Retail. Classic packs are built from the
+  // @CrossFaction markets only, so the addon packs are unchanged. When the region has no
+  // commodities data the market is left out rather than recorded as a failed market.
+  const commodities = await readAuctions("[Classic] Region Commodities", () => client.wowClassic.commodities());
+  if (commodities.rows.length) captureMarket(result, "region", "Commodities", { rows: [] }, commodities, unixNow);
+  else console.log("[Classic Progression] No region commodities this run" + (commodities.error ? " (" + commodities.error + ")" : "") + ".");
   return result;
 }
 
@@ -455,4 +463,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { harvest, harvestFactionRealms, aggregateAuctionListings, pruneOldBlocks, connectedRealmRecord, harvestsFromApi };
+module.exports = { harvest, harvestClassic, harvestFactionRealms, aggregateAuctionListings, pruneOldBlocks, connectedRealmRecord, harvestsFromApi };

@@ -65,14 +65,29 @@ const CONSUMABLE_TYPES = {
 };
 // Items the catalog lacks are classified from their icon (MarketSyncWeb shared/src/items.ts).
 const CONSUMABLE_SUBCATEGORY_TYPES = { potions: 'potion', 'food-drink': 'food-drink', scrolls: 'scroll' };
+// Item class 8, Item Enhancement (armor kits and the like in later editions).
+const ITEM_ENHANCEMENT_CLASS = 8;
+// Raid consumables the game files under Trade Goods, by item ID.
+const EXTRA_CONSUMABLES = {
+  20520: 'other', // Dark Rune
+  12662: 'other', // Demonic Rune
+  20746: 'other', // Lesser Wizard Oil
+  20747: 'other', // Lesser Mana Oil
+};
+// Work orders filed as consumables; not something a player uses.
+const NOT_CONSUMABLE_NAME = /^Craftsman's Writ:/;
 
 /** The consumable type of an item, or null when it is not a consumable. */
-function consumableType(catalogItem, enriched) {
+function consumableType(catalogItem, enriched, itemId) {
+  const name = catalogItem?.name ?? enriched?.name ?? '';
+  if (NOT_CONSUMABLE_NAME.test(name)) return null;
+  if (EXTRA_CONSUMABLES[itemId]) return EXTRA_CONSUMABLES[itemId];
   if (catalogItem && Number.isInteger(catalogItem.itemClass)) {
+    if (catalogItem.itemClass === ITEM_ENHANCEMENT_CLASS) return 'item-enhancement';
     if (catalogItem.itemClass !== 0) return null;
     return CONSUMABLE_TYPES[catalogItem.itemSubclass] ?? 'other';
   }
-  if (enriched.ahCategory !== 'consumables') return null;
+  if (enriched?.ahCategory !== 'consumables') return null;
   return CONSUMABLE_SUBCATEGORY_TYPES[enriched.ahSubcategory] ?? 'other';
 }
 
@@ -97,7 +112,7 @@ function buildRegionShards(dataDir, block, catalog) {
           item = { name: enriched.name, markets: {} };
           shard[entry.itemKey] = item;
           items += 1;
-          const type = consumableType(catalog[entry.itemId], enriched);
+          const type = consumableType(catalog[entry.itemId], enriched, entry.itemId);
           // Shares the markets object, so later markets of the item land in both files.
           if (type) consumables[entry.itemKey] = { name: item.name, type, markets: item.markets };
         }

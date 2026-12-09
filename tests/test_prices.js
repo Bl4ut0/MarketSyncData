@@ -69,6 +69,11 @@ assert.strictEqual(consumableType({ itemClass: 0, itemSubclass: 99 }, {}), 'othe
 assert.strictEqual(consumableType({ itemClass: 7, itemSubclass: 9 }, { ahCategory: 'consumables' }), null);
 assert.strictEqual(consumableType(undefined, { ahCategory: 'consumables', ahSubcategory: 'food-drink' }), 'food-drink');
 assert.strictEqual(consumableType(undefined, { ahCategory: 'trade-goods' }), null);
+assert.strictEqual(consumableType({ itemClass: 8, itemSubclass: 14, name: 'Heavy Armor Kit' }, {}), 'item-enhancement');
+assert.strictEqual(consumableType({ itemClass: 7, itemSubclass: 11, name: 'Dark Rune' }, {}, 20520), 'other');
+assert.strictEqual(consumableType({ itemClass: 7, itemSubclass: 12, name: 'Lesser Wizard Oil' }, {}, 20746), 'other');
+assert.strictEqual(consumableType({ itemClass: 7, itemSubclass: 11, name: 'Runecloth' }, {}, 14047), null);
+assert.strictEqual(consumableType({ itemClass: 0, itemSubclass: 8, name: "Craftsman's Writ: Runecloth Bag" }, {}, 22600), null);
 console.log('PASS consumables.json lists priced consumables with their type');
 
 // The manifest records the capture; a second run against it writes nothing.

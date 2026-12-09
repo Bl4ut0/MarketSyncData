@@ -7,7 +7,7 @@
     "harvest": "node scripts/harvest.js",
     "compile": "node scripts/compile.js",
     "package": "node scripts/package.js",
-    "test": "node tests/test_pipeline.js && node tests/test_lua_core.js && node tests/test_connected_realms.js && node tests/test_pack_markets.js && node tests/test_pack_split.js && node tests/test_harvest_flavors.js && node tests/test_upload_packs.js && node tests/test_regions.js && node tests/test_pack_descriptions.js && node tests/test_timing.js && node tests/test_r2_sync.js && node tests/test_prices.js && node tests/test_r2_store.js && node tests/test_summaries.js"
+    "test": "node tests/test_pipeline.js && node tests/test_lua_core.js && node tests/test_connected_realms.js && node tests/test_pack_markets.js && node tests/test_pack_split.js && node tests/test_harvest_flavors.js && node tests/test_upload_packs.js && node tests/test_regions.js && node tests/test_pack_descriptions.js && node tests/test_timing.js && node tests/test_r2_sync.js && node tests/test_prices.js && node tests/test_r2_store.js && node tests/test_summaries.js && node tests/test_classic_commodities.js"
   },
   "keywords": [
     "world-of-warcraft",
