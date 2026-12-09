@@ -2,8 +2,9 @@
 // server/src/api/priceApi.ts). For every flavor and region it takes the newest live capture
 // and writes 16 shard files, shard = itemId % 16:
 //   <outDir>/prices/v2/<flavor>/<region>/shard-<n>.json
-// plus <outDir>/prices/v2/manifest.json, which records the capture each region flavor was built
-// from. Shards are uploaded to R2 by scripts/r2-sync.js --dir (they are not committed to git).
+// plus <outDir>/prices/v2/<flavor>/<region>/consumables.json, every priced consumable with
+// its type (GET /api/v1/consumables), and <outDir>/prices/v2/manifest.json, which records the
+// capture each region flavor was built from. Shards are uploaded to R2 by scripts/r2-sync.js --dir (they are not committed to git).
 //
 // R2's free tier allows 1M writes a month, so a run writes only what changed: a region flavor
 // whose newest capture is already in the previous manifest, or that has no priced items, is
@@ -57,10 +58,29 @@ function latestBlocks(blocks) {
   return [...latest.values()];
 }
 
+// Consumable subclasses (item class 0), the same ids in every edition.
+const CONSUMABLE_TYPES = {
+  0: 'explosive', 1: 'potion', 2: 'elixir', 3: 'flask', 4: 'scroll', 5: 'food-drink',
+  6: 'item-enhancement', 7: 'bandage', 8: 'other', 9: 'vantus-rune', 14: 'device',
+};
+// Items the catalog lacks are classified from their icon (MarketSyncWeb shared/src/items.ts).
+const CONSUMABLE_SUBCATEGORY_TYPES = { potions: 'potion', 'food-drink': 'food-drink', scrolls: 'scroll' };
+
+/** The consumable type of an item, or null when it is not a consumable. */
+function consumableType(catalogItem, enriched) {
+  if (catalogItem && Number.isInteger(catalogItem.itemClass)) {
+    if (catalogItem.itemClass !== 0) return null;
+    return CONSUMABLE_TYPES[catalogItem.itemSubclass] ?? 'other';
+  }
+  if (enriched.ahCategory !== 'consumables') return null;
+  return CONSUMABLE_SUBCATEGORY_TYPES[enriched.ahSubcategory] ?? 'other';
+}
+
 function buildRegionShards(dataDir, block, catalog) {
   const relativePath = block.path.slice('datasets/'.length);
   const snapshot = normalizeSnapshot(readJson(path.join(dataDir, relativePath)), block.flavor);
   const shards = Array.from({ length: SHARDS }, () => ({}));
+  const consumables = {};
   let items = 0;
   for (const partition of Object.values(snapshot.partitions)) {
     if (!SAFE_SEGMENT.test(partition.key)) continue;
@@ -73,15 +93,19 @@ function buildRegionShards(dataDir, block, catalog) {
         const shard = shards[entry.itemId % SHARDS];
         let item = shard[entry.itemKey];
         if (!item) {
-          item = { name: enrichEntry(entry, block.flavor, catalog[entry.itemId]).name, markets: {} };
+          const enriched = enrichEntry(entry, block.flavor, catalog[entry.itemId]);
+          item = { name: enriched.name, markets: {} };
           shard[entry.itemKey] = item;
           items += 1;
+          const type = consumableType(catalog[entry.itemId], enriched);
+          // Shares the markets object, so later markets of the item land in both files.
+          if (type) consumables[entry.itemKey] = { name: item.name, type, markets: item.markets };
         }
         item.markets[`${partition.key}|${faction}`] = [entry.minPrice, entry.totalQty, entry.listings];
       }
     }
   }
-  return { shards, items, timestamp: snapshot.timestamp };
+  return { shards, consumables, items, timestamp: snapshot.timestamp };
 }
 
 /** Returns the number of files written (shards plus the manifest); 0 when nothing changed. */
@@ -102,7 +126,7 @@ function buildPrices(dataDir = process.env.DATASETS_DIR || path.join(__dirname, 
       continue;
     }
     const catalog = readCatalog(dataDir, block.flavor);
-    const { shards, items, timestamp } = buildRegionShards(dataDir, block, catalog);
+    const { shards, consumables, items, timestamp } = buildRegionShards(dataDir, block, catalog);
     if (items === 0) {
       console.log(`[Prices] ${label}: no priced items, skipped`);
       continue;
@@ -114,8 +138,11 @@ function buildPrices(dataDir = process.env.DATASETS_DIR || path.join(__dirname, 
       fs.writeFileSync(path.join(directory, `shard-${n}.json`), JSON.stringify(payload));
       written += 1;
     });
+    const consumablePayload = { version: VERSION, flavor: block.flavor, region: block.region, timestamp, items: consumables };
+    fs.writeFileSync(path.join(directory, 'consumables.json'), JSON.stringify(consumablePayload));
+    written += 1;
     manifest.regions[`${block.flavor}/${block.region}`] = { capture: block.path, timestamp, items };
-    console.log(`[Prices] ${label}: ${items} items from ${new Date(timestamp * 1000).toISOString()}`);
+    console.log(`[Prices] ${label}: ${items} items (${Object.keys(consumables).length} consumables) from ${new Date(timestamp * 1000).toISOString()}`);
   }
   if (written > 0) {
     fs.mkdirSync(path.join(outDir, ...PREFIX.split('/')), { recursive: true });
@@ -128,4 +155,4 @@ function buildPrices(dataDir = process.env.DATASETS_DIR || path.join(__dirname, 
 }
 
 if (require.main === module) buildPrices(process.argv[2], process.argv[3], process.argv[4]);
-module.exports = { buildPrices, SHARDS, MANIFEST_KEY: `${PREFIX}/manifest.json` };
+module.exports = { buildPrices, consumableType, SHARDS, MANIFEST_KEY: `${PREFIX}/manifest.json` };

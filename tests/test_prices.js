@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { buildPrices } = require('../scripts/build-prices.js');
+const { buildPrices, consumableType } = require('../scripts/build-prices.js');
 
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'msd-prices-'));
 const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'msd-prices-out-'));
@@ -24,6 +24,7 @@ fs.writeFileSync(path.join(dataDir, rel), JSON.stringify({
         '647': { minPrice: 25000, maxPrice: 26000, totalQty: 3, listings: 2 },
         '711': { minPrice: 900, maxPrice: 950, totalQty: 40, listings: 9 },
         '647:5241': { minPrice: 20000, maxPrice: 21000, totalQty: 1, listings: 1 },
+        '118': { minPrice: 150, maxPrice: 300, totalQty: 20, listings: 4 },
       },
     },
   },
@@ -32,12 +33,12 @@ fs.writeFileSync(path.join(dataDir, 'index.json'), JSON.stringify({
   lastUpdated: null,
   blocks: [{
     flavor: 'forever', date: '2026-11-23', hour: '12', path: `datasets/${rel}`,
-    items: 3, volume: 43, timestamp, simulated: false,
+    items: 4, volume: 63, timestamp, simulated: false,
   }],
 }));
 
 const shards = buildPrices(dataDir, outDir);
-assert.strictEqual(shards, 17, 'one region and flavor writes 16 shard files and the manifest');
+assert.strictEqual(shards, 18, 'one region and flavor writes 16 shard files, consumables.json and the manifest');
 
 const shard7 = JSON.parse(fs.readFileSync(path.join(outDir, 'prices', 'v2', 'forever', 'us', 'shard-7.json'), 'utf8'));
 assert.strictEqual(shard7.version, 2);
@@ -55,10 +56,25 @@ assert.deepStrictEqual(Object.keys(shard8.items), [], 'shard 8 has no items in t
 assert.deepStrictEqual(shard7.items['711'].markets, { 'pvp|Horde': [900, 40, 9] }, '711 and 647 share shard 7');
 console.log('PASS price shards hold base items by itemId % 16 with market prices');
 
+// Consumables: Minor Healing Potion (118) is listed with its type; 647 and 711 are not
+// consumables and are left out.
+const consumables = JSON.parse(fs.readFileSync(path.join(outDir, 'prices', 'v2', 'forever', 'us', 'consumables.json'), 'utf8'));
+assert.strictEqual(consumables.version, 2);
+assert.strictEqual(consumables.timestamp, timestamp);
+assert.deepStrictEqual(Object.keys(consumables.items), ['118']);
+assert.strictEqual(consumables.items['118'].type, 'potion');
+assert.deepStrictEqual(consumables.items['118'].markets, { 'pvp|Horde': [150, 20, 4] });
+assert.strictEqual(consumableType({ itemClass: 0, itemSubclass: 3 }, {}), 'flask');
+assert.strictEqual(consumableType({ itemClass: 0, itemSubclass: 99 }, {}), 'other');
+assert.strictEqual(consumableType({ itemClass: 7, itemSubclass: 9 }, { ahCategory: 'consumables' }), null);
+assert.strictEqual(consumableType(undefined, { ahCategory: 'consumables', ahSubcategory: 'food-drink' }), 'food-drink');
+assert.strictEqual(consumableType(undefined, { ahCategory: 'trade-goods' }), null);
+console.log('PASS consumables.json lists priced consumables with their type');
+
 // The manifest records the capture; a second run against it writes nothing.
 const manifestFile = path.join(outDir, 'prices', 'v2', 'manifest.json');
 const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
-assert.deepStrictEqual(manifest.regions['forever/us'], { capture: `datasets/${rel}`, timestamp, items: 2 });
+assert.deepStrictEqual(manifest.regions['forever/us'], { capture: `datasets/${rel}`, timestamp, items: 3 });
 const again = fs.mkdtempSync(path.join(os.tmpdir(), 'msd-prices-again-'));
 assert.strictEqual(buildPrices(dataDir, again, manifestFile), 0, 'an unchanged capture writes no files');
 assert.deepStrictEqual(fs.readdirSync(again), [], 'not even the manifest');
