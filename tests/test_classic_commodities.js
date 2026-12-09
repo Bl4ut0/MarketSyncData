@@ -33,4 +33,8 @@ function client({ commodities }) {
   assert.deepStrictEqual(Object.keys(failing.partitions), ['atiesh']);
   assert.strictEqual(failing.markets.region, undefined, 'no failed market is recorded');
   console.log('PASS a region without Classic commodities leaves the market out');
+
+  const linksOnly = await harvestClassic(client({ commodities: async () => ({ _links: { self: { href: 'x' } } }) }), 1_796_760_000);
+  assert.deepStrictEqual(Object.keys(linksOnly.partitions), ['atiesh']);
+  console.log('PASS a links-only commodities answer (no auctions) is treated as empty');
 })().catch((error) => { console.error(error); process.exit(1); });
