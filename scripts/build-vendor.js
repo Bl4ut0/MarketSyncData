@@ -1,124 +1,99 @@
-// Builds the vendor sell prices for one edition, from the Blizzard item records (Forever only for now).
+// Builds the vendor sell prices for one edition from the game's item table, offline.
 //
-// Run this on your own PC once per game patch, not in the hourly harvest. It reads the item IDs
-// from the edition's catalog, asks the Blizzard game data API for each item's record, and keeps
-// the vendor sell price (what an NPC vendor pays for the item, in copper). Items that vendors do
-// not buy are left out. The result is datasets/<flavor>/vendor.json, which the site reads as a
-// static file; upload it to R2 with r2-sync (see the note at the bottom).
+// Input: the ItemSparse table of the edition's game build, as CSV (wago.tools exports it per build:
+//   https://wago.tools/db2/ItemSparse/csv?build=<version>). Its SellPrice column is what an NPC
+// vendor pays for the item, in copper. Items with SellPrice 0 are left out.
 //
-// Credentials come from the environment, never from the repo:
-//   BLIZZARD_CLIENT_ID, BLIZZARD_CLIENT_SECRET   (your own Blizzard developer client)
-//   BLIZZARD_REGION (default us)
+// Output: datasets/<flavor>/vendor.json, a small static file the site reads from R2 and shows as
+// "Vendor pays". Run it once per game patch, on your own PC; it is not part of the hourly harvest.
 //
-// Resumable: items already in vendor.json are skipped, so an interrupted run can be restarted.
+// Usage: node scripts/build-vendor.js <ItemSparse.csv> <build-version> [flavor=forever]
+//   e.g. node scripts/build-vendor.js ItemSparse.csv 1.60.1.71346 forever
 //
-// Usage: node scripts/build-vendor.js [flavor=forever] [--limit N]
+// Not included: "sold by a vendor" (vendor stock and its price). The table's BuyPrice is set for
+// items no vendor sells too, so it cannot be used for that; it needs a vendor-stock source.
 const fs = require('fs');
 const path = require('path');
-const { createClient } = require('@pinta365/blizzard_api');
 
-const FLAVOR = (process.argv[2] && !process.argv[2].startsWith('--')) ? process.argv[2] : 'forever';
-const LIMIT = (() => {
-  const i = process.argv.indexOf('--limit');
-  return i > -1 ? Number(process.argv[i + 1]) : Infinity;
-})();
-const STATIC_NAMESPACE = { forever: 'static-forever' }[FLAVOR];
-if (!STATIC_NAMESPACE) throw new Error(`Vendor prices are built for forever only for now (got ${FLAVOR}).`);
-
-const REGION = (process.env.BLIZZARD_REGION || 'us').toLowerCase();
-const CLIENT_ID = process.env.BLIZZARD_CLIENT_ID;
-const CLIENT_SECRET = process.env.BLIZZARD_CLIENT_SECRET;
 const DATASETS_DIR = process.env.DATASETS_DIR || path.join(__dirname, '..', 'datasets');
-const CONCURRENCY = 8;
-const RETRIES = 4;
+const SUPPORTED_FLAVORS = ['forever'];
 
-function readCatalogIds(flavor) {
-  const file = path.join(DATASETS_DIR, flavor, 'catalog.json');
-  if (!fs.existsSync(file)) {
-    throw new Error(`No catalog at ${file}. Pull it first: node scripts/r2-store.js pull-file datasets/${flavor}/catalog.json "${file}"`);
+// One CSV line into fields, honouring double quotes ("a, b" is one field; "" is a quote).
+function parseCsvLine(line) {
+  const fields = [];
+  let field = '';
+  let quoted = false;
+  for (let i = 0; i < line.length; i += 1) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') { field += '"'; i += 1; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') { fields.push(field); field = ''; }
+    else field += ch;
   }
-  const catalog = JSON.parse(fs.readFileSync(file, 'utf8'));
-  // Base items only: variant keys (e.g. "647:5241") are not part of the price API.
-  return Object.keys(catalog.items ?? {}).filter((id) => /^\d+$/.test(id)).map(Number).sort((a, b) => a - b);
+  fields.push(field);
+  return fields;
 }
 
-function readExisting(file) {
-  if (!fs.existsSync(file)) return { version: 1, flavor: FLAVOR, generatedAt: null, sellPrices: {}, checked: {} };
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
-}
-
-// A vendor sell price is a positive whole number of copper. Blizzard reports 0 for items no vendor buys.
-function sellPriceOf(record) {
-  const price = record?.sell_price;
+// A vendor sell price is a positive whole number of copper.
+function sellPriceOf(value) {
+  const price = typeof value === 'string' ? Number(value.trim()) : value;
   return Number.isSafeInteger(price) && price > 0 ? price : 0;
 }
 
-async function fetchItem(client, id) {
-  const origin = `https://${REGION}.api.blizzard.com`;
-  const url = `${origin}/data/wow/item/${id}?namespace=${STATIC_NAMESPACE}-${REGION}`;
-  for (let attempt = 0; ; attempt += 1) {
-    try {
-      return await client.requestHref(url);
-    } catch (error) {
-      if (error?.statusCode === 404) return null;
-      const retryable = error?.statusCode === 429 || error?.statusCode >= 500 || !error?.statusCode;
-      if (!retryable || attempt >= RETRIES) throw error;
-      await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** attempt));
-    }
+// Sell prices by item ID from ItemSparse CSV text.
+function sellPricesFromCsv(text) {
+  const lines = text.split(/\r?\n/).filter((line) => line.length > 0);
+  if (lines.length < 2) throw new Error('The CSV has no rows.');
+  const header = parseCsvLine(lines[0]);
+  const idCol = header.indexOf('ID');
+  const sellCol = header.indexOf('SellPrice');
+  if (idCol < 0 || sellCol < 0) throw new Error('Expected ID and SellPrice columns. Is this the ItemSparse table?');
+  const sellPrices = {};
+  for (const line of lines.slice(1)) {
+    const fields = parseCsvLine(line);
+    const id = Number(fields[idCol]);
+    const price = sellPriceOf(fields[sellCol]);
+    if (Number.isSafeInteger(id) && id > 0 && price > 0) sellPrices[String(id)] = price;
   }
+  return sellPrices;
 }
 
-async function main() {
-  if (!CLIENT_ID || !CLIENT_SECRET) {
-    throw new Error('Set BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET in this terminal first.');
-  }
-  const ids = readCatalogIds(FLAVOR);
-  const output = path.join(DATASETS_DIR, FLAVOR, 'vendor.json');
-  const data = readExisting(output);
-  const todo = ids.filter((id) => !(String(id) in data.checked)).slice(0, LIMIT);
-  console.log(`[Vendor] ${FLAVOR}: ${ids.length} catalog items, ${Object.keys(data.checked).length} already checked, ${todo.length} to look up.`);
-
-  const client = createClient({ region: REGION, clientId: CLIENT_ID, clientSecret: CLIENT_SECRET });
-  let failed = 0;
-  let next = 0;
-  let sinceSave = 0;
-  const save = () => {
-    data.generatedAt = Math.floor(Date.now() / 1000);
-    fs.mkdirSync(path.dirname(output), { recursive: true });
-    fs.writeFileSync(output, JSON.stringify(data));
-    sinceSave = 0;
+function buildVendorFile({ csvText, build, flavor }) {
+  if (!SUPPORTED_FLAVORS.includes(flavor)) throw new Error(`Vendor prices are built for ${SUPPORTED_FLAVORS.join(', ')} only for now (got ${flavor}).`);
+  const sellPrices = sellPricesFromCsv(csvText);
+  return {
+    version: 1,
+    flavor,
+    source: { table: 'ItemSparse', build },
+    generatedAt: Math.floor(Date.now() / 1000),
+    sellPrices,
   };
+}
 
-  async function worker() {
-    while (next < todo.length) {
-      const id = todo[next++];
-      try {
-        const record = await fetchItem(client, id);
-        data.checked[String(id)] = 1;
-        const price = sellPriceOf(record);
-        if (price > 0) data.sellPrices[String(id)] = price;
-      } catch (error) {
-        failed += 1;
-        console.warn(`  item ${id}: ${error?.message ?? error}`);
-      }
-      sinceSave += 1;
-      if (sinceSave >= 200) save();
-    }
+function main() {
+  const [csvPath, build, flavorArg] = process.argv.slice(2);
+  if (!csvPath || !build) {
+    throw new Error('Usage: node scripts/build-vendor.js <ItemSparse.csv> <build-version> [flavor=forever]');
   }
-
-  await Promise.all(Array.from({ length: CONCURRENCY }, worker));
-  save();
-  console.log(`[Vendor] ${FLAVOR}: ${Object.keys(data.sellPrices).length} items with a vendor sell price, ${failed} failed this run.`);
+  const flavor = flavorArg ?? 'forever';
+  const data = buildVendorFile({ csvText: fs.readFileSync(csvPath, 'utf8'), build, flavor });
+  const output = path.join(DATASETS_DIR, flavor, 'vendor.json');
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  fs.writeFileSync(output, JSON.stringify(data));
+  console.log(`[Vendor] ${flavor} ${build}: ${Object.keys(data.sellPrices).length} items with a vendor sell price.`);
   console.log(`[Vendor] Wrote ${output}`);
-  if (failed) console.log('[Vendor] Run it again to retry the failed items.');
 }
 
 if (require.main === module) {
-  main().catch((error) => {
+  try {
+    main();
+  } catch (error) {
     console.error(`[Vendor] ${error.message}`);
     process.exit(1);
-  });
+  }
 }
 
-module.exports = { sellPriceOf };
-
+module.exports = { parseCsvLine, sellPriceOf, sellPricesFromCsv, buildVendorFile };
