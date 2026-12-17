@@ -1,5 +1,5 @@
 {
-  "$comment": "CurseForge projects for the MarketSyncData core addon and every data pack. A null curseforgeProjectId means the project does not exist yet; the upload job skips that pack and says so. gameVersions names the CurseForge game versions each flavor is tagged with (typeId narrows a name that exists for several game types).",
+  "$comment": "CurseForge projects for MarketSyncData. Set uploadEnabled to false to skip a deleted or rejected project while retaining its ID for later reinstatement.",
   "game": "wow",
   "gameVersions": {
     "forever": {
@@ -47,7 +47,9 @@
       "classicEra": "ClassicEra",
       "classic": "Classic",
       "retail": "Retail"
-    }
+    },
+    "uploadEnabled": false,
+    "disabledReason": "CurseForge returns HTTP 403 error 1151 (deleted project)."
   },
   "projects": [
     {
@@ -126,19 +128,25 @@
       "pack": "MarketSyncData_Classic_azuresong",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Azuresong",
-      "curseforgeProjectId": 1848221
+      "curseforgeProjectId": 1848221,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_benediction",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Benediction",
-      "curseforgeProjectId": 1848222
+      "curseforgeProjectId": 1848222,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_bloodsail-buccaneers",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Bloodsail Buccaneers",
-      "curseforgeProjectId": 1848223
+      "curseforgeProjectId": 1848223,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_earthfury",
@@ -156,49 +164,65 @@
       "pack": "MarketSyncData_Classic_faerlina",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Faerlina",
-      "curseforgeProjectId": 1848233
+      "curseforgeProjectId": 1848233,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_grobbulus",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Grobbulus",
-      "curseforgeProjectId": 1848240
+      "curseforgeProjectId": 1848240,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_maladath",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Maladath",
-      "curseforgeProjectId": 1848246
+      "curseforgeProjectId": 1848246,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_mankrik",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Mankrik",
-      "curseforgeProjectId": 1848247
+      "curseforgeProjectId": 1848247,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_myzrael",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Myzrael",
-      "curseforgeProjectId": 1848248
+      "curseforgeProjectId": 1848248,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_old-blanchy",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Old Blanchy",
-      "curseforgeProjectId": 1848249
+      "curseforgeProjectId": 1848249,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_pagle",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Pagle",
-      "curseforgeProjectId": 1848250
+      "curseforgeProjectId": 1848250,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_remulos-au",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Remulos (AU)",
-      "curseforgeProjectId": 1848251
+      "curseforgeProjectId": 1848251,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_skyfury",
@@ -210,25 +234,33 @@
       "pack": "MarketSyncData_Classic_sulfuras",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Sulfuras",
-      "curseforgeProjectId": 1848253
+      "curseforgeProjectId": 1848253,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_westfall",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Westfall",
-      "curseforgeProjectId": 1848254
+      "curseforgeProjectId": 1848254,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_whitemane",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Whitemane",
-      "curseforgeProjectId": 1848255
+      "curseforgeProjectId": 1848255,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_windseeker",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Windseeker",
-      "curseforgeProjectId": 1848256
+      "curseforgeProjectId": 1848256,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_yojamba-au",
@@ -240,61 +272,81 @@
       "pack": "MarketSyncData_Retail_us",
       "flavor": "retail",
       "displayName": "MarketSync Data: Retail US Commodities",
-      "curseforgeProjectId": 1848259
+      "curseforgeProjectId": 1848259,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_eu_normal_Alliance",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever EU Normal (Alliance)",
-      "curseforgeProjectId": 1848260
+      "curseforgeProjectId": 1848260,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_eu_normal_Horde",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever EU Normal (Horde)",
-      "curseforgeProjectId": 1848261
+      "curseforgeProjectId": 1848261,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_eu_pvp_Alliance",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever EU PvP (Alliance)",
-      "curseforgeProjectId": 1848262
+      "curseforgeProjectId": 1848262,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_eu_pvp_Horde",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever EU PvP (Horde)",
-      "curseforgeProjectId": 1848263
+      "curseforgeProjectId": 1848263,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_eu_roleplay_Alliance",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever EU Roleplay (Alliance)",
-      "curseforgeProjectId": 1848264
+      "curseforgeProjectId": 1848264,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_eu_roleplay_Horde",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever EU Roleplay (Horde)",
-      "curseforgeProjectId": 1848265
+      "curseforgeProjectId": 1848265,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_eu_roleplaypvp_Alliance",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever EU Roleplay PvP (Alliance)",
-      "curseforgeProjectId": 1848266
+      "curseforgeProjectId": 1848266,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_eu_roleplaypvp_Horde",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever EU Roleplay PvP (Horde)",
-      "curseforgeProjectId": 1848268
+      "curseforgeProjectId": 1848268,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Retail_eu",
       "flavor": "retail",
       "displayName": "MarketSync Data: Retail EU Commodities",
-      "curseforgeProjectId": 1848269
+      "curseforgeProjectId": 1848269,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_amnennar",
@@ -312,13 +364,17 @@
       "pack": "MarketSyncData_Classic_eu_auberdine",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Auberdine (EU)",
-      "curseforgeProjectId": 1848272
+      "curseforgeProjectId": 1848272,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_chromie",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Chromie (EU)",
-      "curseforgeProjectId": 1848273
+      "curseforgeProjectId": 1848273,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_earthshaker",
@@ -330,31 +386,41 @@
       "pack": "MarketSyncData_Classic_eu_everlook",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Everlook (EU)",
-      "curseforgeProjectId": 1848275
+      "curseforgeProjectId": 1848275,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_firemaw",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Firemaw (EU)",
-      "curseforgeProjectId": 1848276
+      "curseforgeProjectId": 1848276,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_flamegor",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Flamegor (EU)",
-      "curseforgeProjectId": 1848277
+      "curseforgeProjectId": 1848277,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_garalon",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Garalon (EU)",
-      "curseforgeProjectId": 1848278
+      "curseforgeProjectId": 1848278,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_gehennas",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Gehennas (EU)",
-      "curseforgeProjectId": 1848279
+      "curseforgeProjectId": 1848279,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_giantstalker",
@@ -366,13 +432,17 @@
       "pack": "MarketSyncData_Classic_eu_golemagg",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Golemagg (EU)",
-      "curseforgeProjectId": 1848281
+      "curseforgeProjectId": 1848281,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_hydraxian-waterlords",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Hydraxian Waterlords (EU)",
-      "curseforgeProjectId": 1848283
+      "curseforgeProjectId": 1848283,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_jindo",
@@ -384,13 +454,17 @@
       "pack": "MarketSyncData_Classic_eu_lakeshire",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Lakeshire (EU)",
-      "curseforgeProjectId": 1848285
+      "curseforgeProjectId": 1848285,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_mandokir",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Mandokir (EU)",
-      "curseforgeProjectId": 1848286
+      "curseforgeProjectId": 1848286,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_mograine",
@@ -402,7 +476,9 @@
       "pack": "MarketSyncData_Classic_eu_nethergarde-keep",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Nethergarde Keep (EU)",
-      "curseforgeProjectId": 1848288
+      "curseforgeProjectId": 1848288,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_patchwerk",
@@ -414,19 +490,25 @@
       "pack": "MarketSyncData_Classic_eu_pyrewood-village",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Pyrewood Village (EU)",
-      "curseforgeProjectId": 1848292
+      "curseforgeProjectId": 1848292,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_razorfen",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Razorfen (EU)",
-      "curseforgeProjectId": 1848293
+      "curseforgeProjectId": 1848293,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_sulfuron",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Sulfuron (EU)",
-      "curseforgeProjectId": 1848294
+      "curseforgeProjectId": 1848294,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_thekal",
@@ -438,7 +520,9 @@
       "pack": "MarketSyncData_Classic_eu_transcendence",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Transcendence (EU)",
-      "curseforgeProjectId": 1848296
+      "curseforgeProjectId": 1848296,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_eu_venoxis",
@@ -450,31 +534,41 @@
       "pack": "MarketSyncData_Forever_kr_normal_Alliance",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever KR Normal (Alliance)",
-      "curseforgeProjectId": 1848299
+      "curseforgeProjectId": 1848299,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_kr_normal_Horde",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever KR Normal (Horde)",
-      "curseforgeProjectId": 1848300
+      "curseforgeProjectId": 1848300,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_kr_pvp_Alliance",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever KR PvP (Alliance)",
-      "curseforgeProjectId": 1848301
+      "curseforgeProjectId": 1848301,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_kr_pvp_Horde",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever KR PvP (Horde)",
-      "curseforgeProjectId": 1848302
+      "curseforgeProjectId": 1848302,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Retail_kr",
       "flavor": "retail",
       "displayName": "MarketSync Data: Retail KR Commodities",
-      "curseforgeProjectId": 1848303
+      "curseforgeProjectId": 1848303,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_kr_frostmourne",
@@ -492,7 +586,9 @@
       "pack": "MarketSyncData_Classic_kr_lokholar",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Lokholar (KR)",
-      "curseforgeProjectId": 1848307
+      "curseforgeProjectId": 1848307,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_kr_ragnaros",
@@ -504,37 +600,49 @@
       "pack": "MarketSyncData_Classic_kr_shimmering-flats",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Shimmering Flats (KR)",
-      "curseforgeProjectId": 1848310
+      "curseforgeProjectId": 1848310,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_tw_normal_Alliance",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever TW Normal (Alliance)",
-      "curseforgeProjectId": 1848312
+      "curseforgeProjectId": 1848312,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_tw_normal_Horde",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever TW Normal (Horde)",
-      "curseforgeProjectId": 1848314
+      "curseforgeProjectId": 1848314,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_tw_pvp_Alliance",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever TW PvP (Alliance)",
-      "curseforgeProjectId": 1848315
+      "curseforgeProjectId": 1848315,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Forever_tw_pvp_Horde",
       "flavor": "forever",
       "displayName": "MarketSync Data: Forever TW PvP (Horde)",
-      "curseforgeProjectId": 1848316
+      "curseforgeProjectId": 1848316,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Retail_tw",
       "flavor": "retail",
       "displayName": "MarketSync Data: Retail TW Commodities",
-      "curseforgeProjectId": 1848317
+      "curseforgeProjectId": 1848317,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_tw_arathi-basin",
@@ -552,7 +660,9 @@
       "pack": "MarketSyncData_Classic_tw_ivus",
       "flavor": "classic",
       "displayName": "MarketSync Data: Classic Ivus (TW)",
-      "curseforgeProjectId": 1848320
+      "curseforgeProjectId": 1848320,
+      "uploadEnabled": false,
+      "disabledReason": "CurseForge returns HTTP 403 error 1151 (rejected project)."
     },
     {
       "pack": "MarketSyncData_Classic_tw_maraudon",

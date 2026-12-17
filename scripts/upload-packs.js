@@ -4,8 +4,7 @@
  * (<pack>-<date>.zip) to its own project.
  *
  * Reads scripts/curseforge-packs.json. A pack uploads only when its project ID is filled
- * in; anything else is skipped with a message, so the workflow can run before every
- * project exists. Game versions come from the CurseForge versions API by name.
+ * in and `uploadEnabled` is not false; disabled projects stay listed but are skipped. Game versions come from the CurseForge versions API by name.
  *
  * Usage: node scripts/upload-packs.js YYYY-MM-DD
  * Needs CURSEFORGE_TOKEN (or CF_API_TOKEN) in the environment.
@@ -65,7 +64,9 @@ function planUploads(manifest, distDir, dateStr, summary) {
       displayName: `${manifest.core.displayName} ${label} ${dateStr}`,
       projectId: manifest.core.curseforgeProjectId,
       zip: path.join(distDir, `MSData-${label}-${dateStr}.zip`),
-      skip: items > 0 ? null : 'no data in this build',
+      skip: manifest.core.uploadEnabled === false
+        ? (manifest.core.disabledReason || 'upload disabled in curseforge-packs.json')
+        : items > 0 ? null : 'no data in this build',
     });
   }
   for (const project of manifest.projects) {
@@ -74,7 +75,9 @@ function planUploads(manifest, distDir, dateStr, summary) {
       displayName: `${project.displayName} ${dateStr}`,
       projectId: project.curseforgeProjectId,
       zip: path.join(distDir, `${project.pack}-${dateStr}.zip`),
-      skip: project.curseforgeProjectId ? null : 'no CurseForge project ID in curseforge-packs.json',
+      skip: project.uploadEnabled === false
+        ? (project.disabledReason || 'upload disabled in curseforge-packs.json')
+        : project.curseforgeProjectId ? null : 'no CurseForge project ID in curseforge-packs.json',
     });
   }
   for (const row of plan) {
