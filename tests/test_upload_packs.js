@@ -45,19 +45,28 @@ test('version names resolve to IDs, narrowed by game type where needed', () => {
 test('the plan uploads what exists and says why everything else is skipped', () => {
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'msd-upload-'));
   const date = '2026-12-03';
-  for (const f of ['MSData-Forever', 'MSData-Classic', 'MSData-Anniversary', 'MarketSyncData_Forever_pvp_Horde', 'MarketSyncData_Classic_pagle']) {
+  for (const f of ['MSData-Forever', 'MSData-Classic', 'MSData-Anniversary', 'MarketSyncData_Forever_pvp_Horde', 'MarketSyncData_Classic_pagle', 'MarketSyncData_Classic_earthfury']) {
     fs.writeFileSync(path.join(dist, `${f}-${date}.zip`), 'x');
   }
   const summary = { flavors: { forever: { totalUniqueItems: 5 }, classic: { totalUniqueItems: 5 }, anniversary: { totalUniqueItems: 0 } } };
   const plan = Object.fromEntries(planUploads(manifest, dist, date, summary).map((r) => [r.name, r]));
-  assert.strictEqual(plan['MarketSyncData (Forever)'].skip, null);
-  assert.strictEqual(plan['MarketSyncData (Classic)'].skip, null);
-  assert.strictEqual(plan['MarketSyncData (Anniversary)'].skip, 'no data in this build');
-  assert.strictEqual(plan['MarketSyncData (Retail)'].skip, 'no data in this build');
+  assert.strictEqual(plan['MarketSyncData (Forever)'].skip, manifest.core.uploadEnabled === false ? manifest.core.disabledReason : null);
+  assert.strictEqual(plan['MarketSyncData (Classic)'].skip, manifest.core.uploadEnabled === false ? manifest.core.disabledReason : null);
+  assert.strictEqual(plan['MarketSyncData (Anniversary)'].skip, manifest.core.uploadEnabled === false ? manifest.core.disabledReason : 'no data in this build');
+  assert.strictEqual(plan['MarketSyncData (Retail)'].skip, manifest.core.uploadEnabled === false ? manifest.core.disabledReason : 'no data in this build');
   assert.strictEqual(plan.MarketSyncData_Forever_pvp_Horde.skip, null);
   assert.strictEqual(plan.MarketSyncData_Forever_pvp_Alliance.skip, 'no archive for this date');
-  assert.strictEqual(plan.MarketSyncData_Classic_pagle.skip, null, 'Pagle has a project and an archive');
+  const pagleEntry = manifest.projects.find((p) => p.pack === 'MarketSyncData_Classic_pagle');
+  assert.strictEqual(plan.MarketSyncData_Classic_pagle.skip, pagleEntry.uploadEnabled === false ? pagleEntry.disabledReason : null, 'Pagle respects uploadEnabled flag');
+  const earthfuryEntry = manifest.projects.find((p) => p.pack === 'MarketSyncData_Classic_earthfury');
+  assert.strictEqual(plan.MarketSyncData_Classic_earthfury.skip, earthfuryEntry.uploadEnabled === false ? earthfuryEntry.disabledReason : null, 'Earthfury respects uploadEnabled flag');
   assert.match(plan.MarketSyncData_Forever_hardcore_Horde.skip, /no CurseForge project ID/, 'Hardcore is skipped until its project exists');
+
+  // Verify core uploads when core.uploadEnabled is true
+  const enabledManifest = { ...manifest, core: { ...manifest.core, uploadEnabled: true } };
+  const enabledPlan = Object.fromEntries(planUploads(enabledManifest, dist, date, summary).map((r) => [r.name, r]));
+  assert.strictEqual(enabledPlan['MarketSyncData (Forever)'].skip, null);
+  assert.strictEqual(enabledPlan['MarketSyncData (Anniversary)'].skip, 'no data in this build');
   fs.rmSync(dist, { recursive: true, force: true });
 });
 
