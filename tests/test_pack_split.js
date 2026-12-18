@@ -35,8 +35,11 @@ console.log(`PASS ${packs.length} Forever packs: the 8 US packs and the regional
 for (const name of packs) {
   const toc = fs.readFileSync(path.join(packsDir, name, `${name}.toc`), 'utf8');
   assert.ok(toc.includes('## LoadOnDemand: 1'), `${name} must be LoadOnDemand`);
-  assert.ok(toc.includes('## Dependencies: MarketSyncData'), `${name} must depend on the core loader`);
+  assert.ok(toc.includes('## Dependencies: MarketSync\n') || /## Dependencies: MarketSync\r?$/m.test(toc), `${name} must depend on MarketSync`);
+  assert.ok(toc.includes('## OptionalDeps: MarketSyncData'), `${name} may optionally load after MarketSyncData`);
+  assert.ok(toc.includes('## DefaultState: Enabled'), `${name} must be enabled by default (LoadOnDemand keeps RAM at 0 until loaded)`);
   const lua = fs.readFileSync(path.join(packsDir, name, `${name}.lua`), 'utf8');
+  assert.ok(lua.includes('MarketSyncData = MarketSyncData or {}'), `${name} must initialize MarketSyncData table for standalone loading`);
   const [, region, ruleset, faction] = name.match(FOREVER_PACK);
   const pre = region ? `${region}_` : '';
   const keys = [...lua.matchAll(/MarketSyncDataDB\["([^"]+)"\] = MarketSyncDataDB/g)].map(m => m[1]).sort();
@@ -71,7 +74,7 @@ for (const name of classicPacks) {
   if (regional) assert.ok(keys[0].startsWith(regional[1] + '_'), `${name} holds its own region's house`);
   else assert.strictEqual(keys[0], name.replace('MarketSyncData_Classic_', '') + '@CrossFaction', `${name} holds only its own realm`);
   const toc = fs.readFileSync(path.join(classic, 'packs', name, `${name}.toc`), 'utf8');
-  assert.ok(toc.includes('## LoadOnDemand: 1') && toc.includes('## Dependencies: MarketSyncData'), `${name} is a LoadOnDemand pack`);
+  assert.ok(toc.includes('## LoadOnDemand: 1') && (toc.includes('## Dependencies: MarketSync\n') || /## Dependencies: MarketSync\r?$/m.test(toc)) && toc.includes('## DefaultState: Enabled'), `${name} is a standalone LoadOnDemand pack`);
 }
 const classicIndex = fs.readFileSync(path.join(classic, 'MarketSyncData', 'Index.lua'), 'utf8');
 if (classicPacks.includes('MarketSyncData_Classic_pagle')) {

@@ -286,6 +286,7 @@ function buildHeaderLua(flavor, dateStr, versionTag, unixNow, now, blocksMerged,
   lua += `-- Generated: ${now.toISOString()}\n`;
   lua += `-- Retention Window: ${RETENTION_DAYS} days | Blocks Merged: ${blocksMerged} | Excluded: ${blocksExcluded}\n`;
   lua += `-- ============================================================================\n\n`;
+  lua += `MarketSyncData = MarketSyncData or {}\n`;
   lua += `MarketSyncDataDB = MarketSyncDataDB or {}\n`;
   lua += `MarketSyncData.generatedAt = ${unixNow}\n`;
   lua += `MarketSyncData.version = "${versionTag}"\n`;
@@ -447,9 +448,10 @@ function compileFlavor(flavor, now = new Date()) {
           `## Notes: MarketSync data pack for ${pack.notes}.`,
           `## Author: MarketSync Team`,
           `## Version: ${versionTag}`,
-          `## Dependencies: MarketSyncData`,
+          `## Dependencies: MarketSync`,
+          `## OptionalDeps: MarketSyncData`,
           `## LoadOnDemand: 1`,
-          `## DefaultState: Disabled`,
+          `## DefaultState: Enabled`,
           `## AllowLoadGameType: ${cfg.allowLoadGameType}`,
           `## X-Category: Auction & Economy`,
           `## X-Part-Of: MarketSync`,
