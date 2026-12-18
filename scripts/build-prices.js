@@ -222,4 +222,4 @@ function buildPrices(dataDir = process.env.DATASETS_DIR || path.join(__dirname, 
 }
 
 if (require.main === module) buildPrices(process.argv[2], process.argv[3], process.argv[4], process.argv[5]);
-module.exports = { buildPrices, consumableType, mergeHistory, SHARDS, HISTORY_HOURS, MANIFEST_KEY: `${PREFIX}/manifest.json` };
+module.exports = { buildPrices, buildRegionShards, consumableType, mergeHistory, SHARDS, HISTORY_HOURS, MANIFEST_KEY: `${PREFIX}/manifest.json` };
