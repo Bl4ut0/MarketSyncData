@@ -393,6 +393,30 @@ async function main(argv) {
       }
       return 0;
     }
+    case 'pull-history': {
+      // The previous history shard of every region and edition in a price manifest, so the hourly
+      // build can add the new capture to each (scripts/build-prices.js).
+      const [manifestFile, target] = argv.slice(1);
+      if (!manifestFile || !target) throw new Error('pull-history needs <manifest file> <dir>');
+      if (dryRun) { console.log(`PULL history shards into ${target}`); return 0; }
+      const manifest = fs.existsSync(manifestFile) ? readJson(manifestFile) : { regions: {} };
+      const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'r2-history-'));
+      let pulled = 0;
+      try {
+        for (const key of Object.keys(manifest.regions ?? {})) {
+          const [flavor, region] = key.split('/');
+          if (!flavor || !region || !/^[A-Za-z0-9_-]+$/.test(flavor) || !/^[a-z]{2}$/.test(region)) continue;
+          for (let n = 0; n < 16; n += 1) {
+            const shardKey = `prices/v2/history/${flavor}/${region}/shard-${n}.json`;
+            if (await pullKey(shardKey, staging, path.join(path.resolve(target), shardKey))) pulled += 1;
+          }
+        }
+      } finally {
+        fs.rmSync(staging, { recursive: true, force: true });
+      }
+      console.log(`[R2] Pulled ${pulled} history shards.`);
+      return 0;
+    }
     case 'pull-summaries': {
       const { pendingWeekDailyKeys } = require('./build-summaries');
       const keys = pendingWeekDailyKeys().filter((key) => !fs.existsSync(path.join(ROOT, key)));
@@ -437,7 +461,7 @@ async function main(argv) {
       return missing.length ? 1 : 0;
     }
     default:
-      throw new Error('Usage: r2-store.js pull-state | pull-analytics | pull-window [--days N] | push-changes --since <file> | prune-analytics | pull-file <key> <file> | pull-summaries | retire-captures --plan <file> | prune-summaries --plan <file> | delete-keys <file> | verify [--fix]');
+      throw new Error('Usage: r2-store.js pull-state | pull-analytics | pull-window [--days N] | push-changes --since <file> | prune-analytics | pull-file <key> <file> | pull-history <manifest> <dir> | pull-summaries | retire-captures --plan <file> | prune-summaries --plan <file> | delete-keys <file> | verify [--fix]');
   }
 }
 

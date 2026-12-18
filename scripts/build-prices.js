@@ -91,10 +91,16 @@ function consumableType(catalogItem, enriched, itemId) {
   return CONSUMABLE_SUBCATEGORY_TYPES[enriched.ahSubcategory] ?? 'other';
 }
 
+// Per-item price history: each hourly capture adds one point per item and market, kept for
+// HISTORY_HOURS so the item chart's 24-hour window is always served from one small shard.
+const HISTORY_HOURS = Number(process.env.HISTORY_HOURS || 36);
+const HISTORY_PREFIX = `${PREFIX}/history`;
+
 function buildRegionShards(dataDir, block, catalog) {
   const relativePath = block.path.slice('datasets/'.length);
   const snapshot = normalizeSnapshot(readJson(path.join(dataDir, relativePath)), block.flavor);
   const shards = Array.from({ length: SHARDS }, () => ({}));
+  const history = Array.from({ length: SHARDS }, () => ({}));
   const consumables = {};
   let items = 0;
   for (const partition of Object.values(snapshot.partitions)) {
@@ -116,17 +122,52 @@ function buildRegionShards(dataDir, block, catalog) {
           // Shares the markets object, so later markets of the item land in both files.
           if (type) consumables[entry.itemKey] = { name: item.name, type, markets: item.markets };
         }
-        item.markets[`${partition.key}|${faction}`] = [entry.minPrice, entry.totalQty, entry.listings];
+        const marketKey = `${partition.key}|${faction}`;
+        item.markets[marketKey] = [entry.minPrice, entry.totalQty, entry.listings];
+        const row = history[entry.itemId % SHARDS];
+        (row[entry.itemKey] ??= {})[marketKey] = [entry.minPrice, entry.maxPrice ?? entry.minPrice, entry.totalQty, entry.listings];
       }
     }
   }
-  return { shards, consumables, items, timestamp: snapshot.timestamp };
+  return { shards, history, consumables, items, timestamp: snapshot.timestamp };
+}
+
+/**
+ * One history shard after a new capture: the previous rows still inside the retention window,
+ * plus this capture's rows. previous is the shard file as last written, or null.
+ */
+function mergeHistory(previous, incoming, timestamp, hours = HISTORY_HOURS) {
+  const cutoff = timestamp - hours * 3600;
+  const items = {};
+  for (const [itemKey, entry] of Object.entries(previous?.items ?? {})) {
+    for (const [marketKey, rows] of Object.entries(entry.m ?? {})) {
+      const kept = rows.filter((row) => row[0] >= cutoff && row[0] < timestamp);
+      if (kept.length) (items[itemKey] ??= { m: {} }).m[marketKey] = kept;
+    }
+  }
+  for (const [itemKey, markets] of Object.entries(incoming)) {
+    for (const [marketKey, [minPrice, maxPrice, totalQty, listings]] of Object.entries(markets)) {
+      const rows = ((items[itemKey] ??= { m: {} }).m[marketKey] ??= []);
+      rows.push([timestamp, minPrice, maxPrice, totalQty, listings]);
+    }
+  }
+  return { version: 1, items };
+}
+
+function readHistoryShard(file) {
+  if (!file || !fs.existsSync(file)) return null;
+  try {
+    return readJson(file);
+  } catch {
+    return null; // Start this shard again rather than trust a damaged file.
+  }
 }
 
 /** Returns the number of files written (shards plus the manifest); 0 when nothing changed. */
 function buildPrices(dataDir = process.env.DATASETS_DIR || path.join(__dirname, '../datasets'),
                      outDir = path.join(os.tmpdir(), 'marketsync-prices'),
-                     previousManifest = null) {
+                     previousManifest = null,
+                     historyIn = null) {
   // Every region's index, so the price API serves EU, KR and TW too.
   const index = readRegionIndexes(dataDir);
   const { blocks } = parseDatasetIndex(index, { includeSimulated: false });
@@ -141,7 +182,7 @@ function buildPrices(dataDir = process.env.DATASETS_DIR || path.join(__dirname, 
       continue;
     }
     const catalog = readCatalog(dataDir, block.flavor);
-    const { shards, consumables, items, timestamp } = buildRegionShards(dataDir, block, catalog);
+    const { shards, history, consumables, items, timestamp } = buildRegionShards(dataDir, block, catalog);
     if (items === 0) {
       console.log(`[Prices] ${label}: no priced items, skipped`);
       continue;
@@ -151,6 +192,17 @@ function buildPrices(dataDir = process.env.DATASETS_DIR || path.join(__dirname, 
     shards.forEach((shardItems, n) => {
       const payload = { version: VERSION, flavor: block.flavor, region: block.region, timestamp, shard: n, shards: SHARDS, items: shardItems };
       fs.writeFileSync(path.join(directory, `shard-${n}.json`), JSON.stringify(payload));
+      written += 1;
+    });
+    // History: merge this capture into each shard's previous file (pulled by r2-store pull-history).
+    const historyDir = path.join(outDir, ...HISTORY_PREFIX.split('/'), block.flavor, block.region);
+    fs.mkdirSync(historyDir, { recursive: true });
+    history.forEach((incoming, n) => {
+      const previous = historyIn
+        ? readHistoryShard(path.join(historyIn, ...HISTORY_PREFIX.split('/'), block.flavor, block.region, `shard-${n}.json`))
+        : null;
+      const merged = mergeHistory(previous, incoming, timestamp);
+      fs.writeFileSync(path.join(historyDir, `shard-${n}.json`), JSON.stringify(merged));
       written += 1;
     });
     const consumablePayload = { version: VERSION, flavor: block.flavor, region: block.region, timestamp, items: consumables };
@@ -169,5 +221,5 @@ function buildPrices(dataDir = process.env.DATASETS_DIR || path.join(__dirname, 
   return written;
 }
 
-if (require.main === module) buildPrices(process.argv[2], process.argv[3], process.argv[4]);
-module.exports = { buildPrices, consumableType, SHARDS, MANIFEST_KEY: `${PREFIX}/manifest.json` };
+if (require.main === module) buildPrices(process.argv[2], process.argv[3], process.argv[4], process.argv[5]);
+module.exports = { buildPrices, consumableType, mergeHistory, SHARDS, HISTORY_HOURS, MANIFEST_KEY: `${PREFIX}/manifest.json` };

@@ -138,7 +138,8 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET || 'marketsync-data' }}
         run: |
           node scripts/r2-store.js pull-file prices/v2/manifest.json "$RUNNER_TEMP/prices-manifest.json"
-          node scripts/build-prices.js datasets "$RUNNER_TEMP/marketsync-prices" "$RUNNER_TEMP/prices-manifest.json"
+          node scripts/r2-store.js pull-history "$RUNNER_TEMP/prices-manifest.json" "$RUNNER_TEMP/history-in"
+          node scripts/build-prices.js datasets "$RUNNER_TEMP/marketsync-prices" "$RUNNER_TEMP/prices-manifest.json" "$RUNNER_TEMP/history-in"
 
       - name: Mirror Item Price Shards to R2
         if: '!inputs.diagnostic_only'

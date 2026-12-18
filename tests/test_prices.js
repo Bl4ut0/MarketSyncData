@@ -3,7 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { buildPrices, consumableType } = require('../scripts/build-prices.js');
+const { buildPrices, consumableType, mergeHistory, HISTORY_HOURS } = require('../scripts/build-prices.js');
 
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'msd-prices-'));
 const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'msd-prices-out-'));
@@ -38,7 +38,7 @@ fs.writeFileSync(path.join(dataDir, 'index.json'), JSON.stringify({
 }));
 
 const shards = buildPrices(dataDir, outDir);
-assert.strictEqual(shards, 18, 'one region and flavor writes 16 shard files, consumables.json and the manifest');
+assert.strictEqual(shards, 34, 'one region and flavor writes 16 price shards, 16 history shards, consumables.json and the manifest');
 
 const shard7 = JSON.parse(fs.readFileSync(path.join(outDir, 'prices', 'v2', 'forever', 'us', 'shard-7.json'), 'utf8'));
 assert.strictEqual(shard7.version, 2);
@@ -98,6 +98,22 @@ const emptyOut = fs.mkdtempSync(path.join(os.tmpdir(), 'msd-prices-empty-'));
 assert.strictEqual(buildPrices(dataDir, emptyOut, manifestFile), 0, 'an empty Anniversary capture writes nothing');
 fs.rmSync(emptyOut, { recursive: true, force: true });
 console.log('PASS region flavors without priced items are skipped');
+
+// History: the item's point for this capture, with min, max, quantity and listings.
+const history7 = JSON.parse(fs.readFileSync(path.join(outDir, 'prices', 'v2', 'history', 'forever', 'us', 'shard-7.json'), 'utf8'));
+assert.deepStrictEqual(history7.items['647'].m['pvp|Horde'], [[timestamp, 25000, 26000, 3, 2]]);
+assert.ok(!history7.items['647:5241'], 'variants have no history');
+console.log('PASS each capture adds one history point per item and market');
+
+// Rolling merge: the previous rows stay while inside the window, older ones go, and the same
+// timestamp is not added twice.
+const older = timestamp - (HISTORY_HOURS + 1) * 3600;
+const earlier = timestamp - 3600;
+const previous = { version: 1, items: { '647': { m: { 'pvp|Horde': [[older, 1, 1, 1, 1], [earlier, 20000, 21000, 2, 1], [timestamp, 9, 9, 9, 9]] } } } };
+const merged = mergeHistory(previous, { '647': { 'pvp|Horde': [25000, 26000, 3, 2] } }, timestamp);
+assert.deepStrictEqual(merged.items['647'].m['pvp|Horde'], [[earlier, 20000, 21000, 2, 1], [timestamp, 25000, 26000, 3, 2]]);
+assert.deepStrictEqual(mergeHistory(null, {}, timestamp), { version: 1, items: {} });
+console.log('PASS history keeps the retention window and drops older points');
 
 fs.rmSync(dataDir, { recursive: true, force: true });
 fs.rmSync(outDir, { recursive: true, force: true });
