@@ -71,6 +71,7 @@ jobs:
             dist/*.zip
             dist/compile-summary.json
           if-no-files-found: error
+          retention-days: 1
 
   release:
     name: Publish GitHub release
