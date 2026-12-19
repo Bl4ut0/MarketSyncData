@@ -95,30 +95,41 @@ function aggregateAuctionListings(auctions = [], commodities = [], timestamp = M
     const qty = listing?.quantity ?? 1;
     if (!Number.isSafeInteger(item?.id) || item.id <= 0 || !Number.isSafeInteger(qty) || qty <= 0) continue;
     const isPrice = (value) => Number.isSafeInteger(value) && value > 0;
-    const stackPrice = isPrice(listing.buyout) ? listing.buyout : listing.bid;
-    const unitPrice = isPrice(listing.unit_price)
+    const hasBuyout = isPrice(listing.unit_price) || isPrice(listing.buyout);
+    const buyoutUnitPrice = isPrice(listing.unit_price)
       ? listing.unit_price
-      : isPrice(stackPrice) ? Math.max(1, Math.floor(stackPrice / qty)) : 0;
-    if (!unitPrice) continue;
+      : isPrice(listing.buyout) ? Math.max(1, Math.floor(listing.buyout / qty)) : 0;
+    const bidUnitPrice = !hasBuyout && isPrice(listing.bid)
+      ? Math.max(1, Math.floor(listing.bid / qty))
+      : 0;
+    if (!buyoutUnitPrice && !bidUnitPrice) continue;
 
     const variant = item.id === 82800 && Number.isSafeInteger(item.pet_species_id) && item.pet_species_id > 0
       ? item.pet_species_id : (item.rand ?? item.modifiers?.[0]?.value);
     const key = Number.isSafeInteger(variant) && variant !== 0 ? `${item.id}:${variant}` : String(item.id);
 
-    if (!itemMap[key]) {
-      itemMap[key] = {
-        minPrice: unitPrice,
-        maxPrice: unitPrice,
-        totalQty: qty,
-        listings: 1,
+    let entry = itemMap[key];
+    if (!entry) {
+      entry = {
+        minPrice: 0,
+        maxPrice: 0,
+        totalQty: 0,
+        listings: 0,
         time: timestamp
       };
-    } else {
-      const entry = itemMap[key];
-      if (unitPrice < entry.minPrice) entry.minPrice = unitPrice;
-      if (unitPrice > entry.maxPrice) entry.maxPrice = unitPrice;
+      itemMap[key] = entry;
+    }
+
+    if (buyoutUnitPrice > 0) {
+      entry.minPrice = entry.minPrice > 0 ? Math.min(entry.minPrice, buyoutUnitPrice) : buyoutUnitPrice;
+      entry.maxPrice = Math.max(entry.maxPrice, buyoutUnitPrice);
       entry.totalQty += qty;
       entry.listings += 1;
+    } else {
+      entry.bidMinPrice = entry.bidMinPrice > 0 ? Math.min(entry.bidMinPrice, bidUnitPrice) : bidUnitPrice;
+      entry.bidMaxPrice = Math.max(entry.bidMaxPrice ?? 0, bidUnitPrice);
+      entry.bidQty = (entry.bidQty ?? 0) + qty;
+      entry.bidListings = (entry.bidListings ?? 0) + 1;
     }
   }
 
@@ -161,10 +172,20 @@ function captureMarket(result, partition, house, auctions, commodities = { rows:
   for (const [key, entry] of Object.entries(entries)) {
     const existing = market[key];
     if (existing) {
-      existing.minPrice = Math.min(existing.minPrice, entry.minPrice);
-      existing.maxPrice = Math.max(existing.maxPrice, entry.maxPrice);
-      existing.totalQty += entry.totalQty;
-      existing.listings += entry.listings;
+      if (entry.minPrice > 0) {
+        existing.minPrice = existing.minPrice > 0 ? Math.min(existing.minPrice, entry.minPrice) : entry.minPrice;
+        existing.maxPrice = Math.max(existing.maxPrice, entry.maxPrice);
+        existing.totalQty += entry.totalQty;
+        existing.listings += entry.listings;
+      }
+      if (entry.bidMinPrice > 0) {
+        existing.bidMinPrice = existing.bidMinPrice > 0
+          ? Math.min(existing.bidMinPrice, entry.bidMinPrice)
+          : entry.bidMinPrice;
+        existing.bidMaxPrice = Math.max(existing.bidMaxPrice ?? 0, entry.bidMaxPrice);
+        existing.bidQty = (existing.bidQty ?? 0) + (entry.bidQty ?? 0);
+        existing.bidListings = (existing.bidListings ?? 0) + (entry.bidListings ?? 0);
+      }
     } else {
       market[key] = entry;
       result.totalItems += 1;

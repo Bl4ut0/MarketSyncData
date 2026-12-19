@@ -31,6 +31,9 @@ async function runTests() {
     { id: 101, item: { id: 13464 }, buyout: 25000, quantity: 2 },
     { id: 102, item: { id: 13464 }, buyout: 30000, quantity: 2 },
     { id: 103, item: { id: 14344 }, bid: 220000, quantity: 1 },
+    { id: 108, item: { id: 10025 }, bid: 200, quantity: 1 },
+    { id: 109, item: { id: 10025 }, buyout: 21000, bid: 15000, quantity: 1 },
+    { id: 110, item: { id: 10025 }, buyout: 45300, quantity: 1 },
     { id: 104, item: { id: 19999, modifiers: [{ type: 1, value: 832 }] }, buyout: 5000, quantity: 1 },
     { id: 105, item: { id: 2447 }, unit_price: 15, quantity: 30 },
     { id: 106, item: { id: 82800, pet_species_id: 159 }, buyout: 500, quantity: 1 },
@@ -45,6 +48,22 @@ async function runTests() {
   assert.strictEqual(aggregated['13464'].minPrice, 12500);
   assert.strictEqual(aggregated['13464'].maxPrice, 15000);
   assert.strictEqual(aggregated['13464'].totalQty, 4);
+  assert.strictEqual(aggregated['13464'].bidMinPrice, undefined);
+  assert.strictEqual(aggregated['14344'].minPrice, 0);
+  assert.strictEqual(aggregated['14344'].totalQty, 0);
+  assert.strictEqual(aggregated['14344'].listings, 0);
+  assert.strictEqual(aggregated['14344'].bidMinPrice, 220000);
+  assert.strictEqual(aggregated['14344'].bidMaxPrice, 220000);
+  assert.strictEqual(aggregated['14344'].bidQty, 1);
+  assert.strictEqual(aggregated['14344'].bidListings, 1);
+  assert.strictEqual(aggregated['10025'].minPrice, 21000);
+  assert.strictEqual(aggregated['10025'].maxPrice, 45300);
+  assert.strictEqual(aggregated['10025'].totalQty, 2);
+  assert.strictEqual(aggregated['10025'].listings, 2);
+  assert.strictEqual(aggregated['10025'].bidMinPrice, 200);
+  assert.strictEqual(aggregated['10025'].bidMaxPrice, 200);
+  assert.strictEqual(aggregated['10025'].bidQty, 1);
+  assert.strictEqual(aggregated['10025'].bidListings, 1);
   assert.strictEqual(aggregated['19999:832'].minPrice, 5000);
   assert.strictEqual(aggregated['13463'].minPrice, 8500);
   assert.strictEqual(aggregated['13463'].totalQty, 60);

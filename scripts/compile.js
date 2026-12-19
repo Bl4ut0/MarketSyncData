@@ -372,8 +372,9 @@ function compileFlavor(flavor, now = new Date()) {
                 const partition = mergedPartitions[partitionKey];
 
                 for (const [itemKey, entry] of Object.entries(items)) {
+                  if (!(entry.minPrice > 0)) continue;
                   const obsTime = entry.time || block.timestamp;
-                  if (block.stats?.status !== 'simulated' && entry.minPrice > 0 && Number.isFinite(obsTime)) {
+                  if (block.stats?.status !== 'simulated' && Number.isFinite(obsTime)) {
                     latestScanByPartition[partitionKey] = Math.max(latestScanByPartition[partitionKey] || 0, obsTime);
                   }
                   if (!partition[itemKey]) partition[itemKey] = { m: entry.minPrice, q: entry.totalQty, t: obsTime, days: {} };
