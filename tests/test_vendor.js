@@ -27,3 +27,8 @@ console.log('PASS sell prices come from the SellPrice column only, with items th
 
 assert.throws(() => sellPricesFromCsv('Name,Other\nx,y'), /ID and SellPrice/);
 console.log('PASS a CSV without the item columns is refused');
+
+const { applyVendorHotfixes } = require('../scripts/build-vendor.js');
+assert.deepStrictEqual(applyVendorHotfixes('forever', { '279271': 80000, '858': 25 }), { '279271': 5000, '858': 25 });
+assert.deepStrictEqual(applyVendorHotfixes('classic', { '279271': 80000 }), { '279271': 80000 });
+console.log('PASS Forever Felblood Soul Bag hotfix applies 50s without touching other flavors');

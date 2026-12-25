@@ -61,9 +61,25 @@ function sellPricesFromCsv(text) {
   return sellPrices;
 }
 
+const HOTFIX_SELL_PRICES = {
+  forever: {
+    279271: 5000, // Felblood Soul Bag: 8g -> 50s (Blizzard hotfix)
+  },
+};
+
+function applyVendorHotfixes(flavor, sellPrices) {
+  const hotfixes = HOTFIX_SELL_PRICES[flavor];
+  if (!hotfixes) return sellPrices;
+  const fixed = { ...sellPrices };
+  for (const [id, copper] of Object.entries(hotfixes)) {
+    if (fixed[id] !== undefined) fixed[id] = copper;
+  }
+  return fixed;
+}
+
 function buildVendorFile({ csvText, build, flavor }) {
   if (!SUPPORTED_FLAVORS.includes(flavor)) throw new Error(`Vendor prices are built for ${SUPPORTED_FLAVORS.join(', ')} only for now (got ${flavor}).`);
-  const sellPrices = sellPricesFromCsv(csvText);
+  const sellPrices = applyVendorHotfixes(flavor, sellPricesFromCsv(csvText));
   return {
     version: 1,
     flavor,
@@ -96,4 +112,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { parseCsvLine, sellPriceOf, sellPricesFromCsv, buildVendorFile };
+module.exports = { parseCsvLine, sellPriceOf, sellPricesFromCsv, applyVendorHotfixes, buildVendorFile };
